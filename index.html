@@ -512,6 +512,19 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
 .trade-flag{display:block;width:max-content;margin:3px auto 0;font-size:9px;font-weight:800;padding:0 6px;border-radius:8px;background:var(--l-bg);color:var(--l-tx);border:1px solid var(--l-bd)}
 .cbam-warn{padding:8px 10px;border-radius:8px;background:var(--c-bg);border:1.5px solid var(--c-bd);color:var(--c-tx);font-size:12px;font-weight:800;line-height:1.45;margin-bottom:8px;word-break:keep-all}
 .cbam-warn-sub{font-size:10.8px;font-weight:600;margin-top:4px}
+.cbam-basis{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 11px;margin-bottom:8px;border-radius:8px;border:2px solid #2563eb;background:var(--surface-2);color:var(--ink);word-break:keep-all}
+.cbam-basis span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.cbam-basis b{font-size:16px;font-weight:900}
+.cbam-basis button{margin-left:auto;font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px;border:1px solid #2563eb;background:transparent;color:#2563eb;cursor:pointer}
+html[data-theme="dark"] .cbam-basis button{color:#93c5fd;border-color:#93c5fd}
+.basis-head{font-size:15.5px;font-weight:900;color:var(--ink);padding-bottom:7px;word-break:keep-all}
+.basis-tbl{width:100%;border-collapse:collapse;word-break:keep-all}
+.basis-tbl th,.basis-tbl td{border:1px solid var(--line-soft);padding:5px 7px;text-align:left;vertical-align:top}
+.basis-tbl th{width:30%;color:var(--ink)}
+.basis-tbl th small{display:inline-block;margin-left:4px;font-size:9px;padding:0 5px;border-radius:7px;background:#2563eb;color:#fff}
+.basis-tbl tr.on th,.basis-tbl tr.on td{background:var(--l-bg)}
+.basis-fx{font-size:13px;font-weight:800;color:var(--ink);padding:2px 0;word-break:keep-all}
+.cbam-ef td small{display:block;font-size:10px;color:var(--muted)}
 .cbam-ctrls{display:grid;grid-template-columns:2.4fr repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
 @media (max-width:640px){body:not(.force-landscape) .cbam-ctrls{grid-template-columns:1fr 1fr}body:not(.force-landscape) .cbam-ctrls .wide{grid-column:1/-1}}
 .mat-card{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 11px;border-radius:8px;border:1px solid var(--line);border-left:5px solid var(--mc);background:var(--surface-2);margin-bottom:8px;font-size:11.5px;color:var(--ink-2);line-height:1.45}
@@ -726,6 +739,7 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
             <h2>EU CBAM 톤당 비용 (CN코드·재질별, 2027~2034)</h2>
             <button class="subtab" id="src-btn" type="button">ⓘ 출처·산식</button>
           </div>
+          <div class="cbam-basis" id="cbam-basis"></div>
           <div class="cbam-warn" id="cbam-premise"></div>
           <div class="cbam-ctrls">
             <div class="field wide"><label for="cbam-cn">CN코드 (재질)</label><select id="cbam-cn"></select></div>
@@ -742,6 +756,11 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
         <div class="card">
           <div class="card-hd"><h2>CN코드별 재질 식별표</h2><span class="chip-note">행을 누르면 위 표가 바뀝니다</span></div>
           <div class="table-scroll" id="cbam-codes"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h2>코드별 배출계수 비교 (tCO₂/t)</h2><span class="chip-note">굵은 값: EU 기본값 · 아래: 할증 적용 후</span></div>
+          <div class="table-scroll" id="cbam-ef"></div>
+          <div class="chip-note" style="margin-top:6px">8708 하류제품의 기본값은 확인되지 않아 표에 없습니다.</div>
         </div>
         <div class="cp-mark">Copyright © YMK</div>
       </div>
@@ -1860,8 +1879,9 @@ function openCbamPop(){
   const r = DATA.fx?.rates, fx = r?.KRW && r?.EUR ? +(r.KRW / r.EUR).toFixed(1) : 1435;
   document.getElementById("cbam-pop-body").innerHTML =
     `<div><h4 style="margin-top:0">CBAM(탄소국경조정제도)이란</h4>
-     <p style="margin:0 0 6px">EU가 수입품 생산 때 나온 탄소 배출량만큼 CBAM 인증서를 사도록 하는 제도입니다. 철강·알루미늄은 2026년부터 적용 중이고, 조향 부품(CN 8708 94)은 2028년 확대 대상안에 포함되어 있습니다(최종 확정 전).</p>
-     <div class="cbam-warn">⚠ ${esc(CBAM.premise)}</div></div>
+     <p style="margin:0 0 6px">EU가 수입품 생산 때 나온 탄소 배출량만큼 CBAM 인증서를 사도록 하는 제도입니다. 철강·알루미늄은 2026년부터 적용 중이고, 조향(8708 94)·제동(8708 30) 부품은 타협안에 포함되어 2028년부터 적용 예정입니다(정식 채택 전).</p>
+     <div class="cbam-warn">⚠ ${esc(CBAM.premise)}</div>
+     <div style="font-weight:800;color:var(--ink)">산정 기준: ${esc(CBAM.basis.headline)}</div></div>
      <div><h4 style="margin-top:0">톤당 비용 요약 (백만원)</h4>
      <div style="margin-bottom:6px">${matTag(c)} <b>CN ${esc(c.cn)}</b> · ${esc(c.material)}</div>
      <table class="cbam-tbl"><thead><tr><th>수출국</th>${years.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
@@ -1911,7 +1931,7 @@ function drawCbam(){
       }).join("") + `</tr>`).join("") + `</tbody></table>`;
 
   document.getElementById("cbam-foot").textContent =
-    `${numFmt(ton, ton % 1 ? 2 : 0)}톤 기준 · 단위 ${isKrw ? "백만원" : "€"} · '27년은 현행 대상 철강·알루미늄 품목 기준이며 조향 부품(8708 94)은 '28년부터 확대 예정`;
+    `${numFmt(ton, ton % 1 ? 2 : 0)}톤 기준 · 단위 ${isKrw ? "백만원" : "€"} · '27년은 현행 대상 소재 품목 기준이며 8708 완성 부품은 '28년부터 적용 예정`;
   document.querySelectorAll("#cbam-codes tbody tr").forEach((tr, i) => tr.classList.toggle("on", CBAM.codes[i] === c));
 }
 
@@ -1924,12 +1944,28 @@ function cbamPrice(){
   return { ...p, stale: p.ok === false || age > 100 };
 }
 
+/* 산정 기준: 정의 · 계산식 · 현재 값으로 푼 예시 */
+function basisHtml(cp){
+  const b = CBAM.basis, c = CBAM.codes[0], dv = c.dv.KR, m = CBAM.markup["2027"], f = CBAM.factors["2027"], bm = cbamBm(c, "KR", "2027");
+  return `<div class="basis-head">${esc(b.headline)}</div>
+    <table class="basis-tbl"><tbody>${b.terms.map(([k, v, on]) => `<tr class="${on ? "on" : ""}"><th>${esc(k)}${on ? "<small>적용</small>" : ""}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+    <h4>계산식</h4>${b.formulas.map(x => `<div class="basis-fx">${esc(x)}</div>`).join("")}
+    <p style="margin:6px 0">예) 한국산 CN ${esc(c.cn)}, 2027년 1톤: max(0, ${dv} × ${1 + m} − ${f} × ${bm}) = ${(dv * (1 + m) - f * bm).toFixed(3)} tCO₂ × ${esc(cp.price)}€ = <b>€${numFmt(cbamEurPerTon(c, "KR", "2027", cp.price), 1)}</b></p>`;
+}
+
 function initCbam(){
   if(!CBAM) return;
   const cp = cbamPrice(), f = DATA.fx || {};
   document.getElementById("cbam-auto").innerHTML =
     `가격: ${esc(cp.label)} (발표 ${esc(cp.published)} · 확인 ${esc(cp.checked_at)}) · 환율: ECB ${esc(f.date || "-")}` +
     (cp.stale || f.stale ? ` · <b style="color:#c2410c">⚠ 갱신 확인 필요</b>` : "");
+  document.getElementById("cbam-basis").innerHTML = `<span>산정 기준</span><b>${esc(CBAM.basis.headline)}</b><button type="button" id="basis-btn">정의·계산식 보기</button>`;
+  document.getElementById("basis-btn").addEventListener("click", () => document.getElementById("src-bg").classList.add("open"));
+  document.getElementById("cbam-ef").innerHTML = `<table class="cbam-tbl cbam-ef"><thead><tr><th>CN코드</th>` +
+    CBAM.exporters.map(ex => `<th>${inlineFlagHtml(ex)} ${esc(DATA.countries[ex].name)}</th>`).join("") + `<th>Column B<small>벤치마크</small></th></tr></thead><tbody>` +
+    CBAM.codes.map(c => `<tr><td><b>${esc(c.cn)}</b> ${matTag(c)}</td>` +
+      CBAM.exporters.map(ex => `<td><b>${c.dv[ex].toFixed(3)}</b><small>'27 ${(c.dv[ex] * (1 + CBAM.markup["2027"])).toFixed(3)}</small><small>'28~ ${(c.dv[ex] * (1 + CBAM.markup["2028"])).toFixed(3)}</small></td>`).join("") +
+      `<td>${c.bm_by_country ? `<small>1차 1.485</small><small>2차 0.148</small>` : typeof c.bm === "number" ? c.bm.toFixed(3) : `<small>'27 ${c.bm["2027"]}</small><small>'28~ ${c.bm["2028"]}</small>`}</td></tr>`).join("") + `</tbody></table>`;
   document.getElementById("cbam-premise").innerHTML = `⚠ ${esc(CBAM.premise)}<div class="cbam-warn-sub">${esc(CBAM.downstream_note)}</div>`;
   const sel = document.getElementById("cbam-cn");
   const keep = Math.max(0, sel.selectedIndex);
@@ -1946,6 +1982,7 @@ function initCbam(){
 
   const groups = [...new Set(CBAM.sources.map(s => s.group))];
   document.getElementById("src-body").innerHTML =
+    basisHtml(cp) +
     `<h4>산식·가정 (${esc(cp.label)} 인증서 가격 ${esc(cp.price)}€, 발표 ${esc(cp.published)})</h4><ul>${CBAM.assumptions.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` +
     groups.map(g => `<h4>${esc(g)} 출처</h4><ul>${CBAM.sources.filter(s => s.group === g).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join("")}</ul>`).join("") +
     `<h4>확인 필요</h4><p style="margin:0">${esc(CBAM.unverified)}</p><p>기준일: ${esc(CBAM.as_of)}</p>`;
