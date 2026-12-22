@@ -605,6 +605,7 @@ body.force-landscape .modal-backdrop{
 <script>
 const ORDER = ["KR", "US", "MX", "PL", "IN", "CN"];
 let DATA = null;
+let WORLD_MAP = null;
 let MODAL_STATE = { imp: "US", exp: "KR", subtab: "fta" };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -795,207 +796,217 @@ const HIGHLIGHT_COUNTRIES = `
   <path class="country-poly" data-imp="KR" d="M1032,260 L1044,258 L1048,280 L1037,285 L1032,272 Z"/>
 `;
 
-/* ===== 프리미엄 리뉴얼 지도 SVG 렌더링 ===== */
+/* ===== 프리미엄 리뉴얼 실제 세계지도(Natural Earth) SVG 렌더링 ===== */
 function renderMap(){
   const svg = document.getElementById("tariff-map");
   const imp = DATA.importers;
 
+  // 실제 Natural Earth 110m 세계지도 + 6개 거점 실제 국경선
+  const bgLand = WORLD_MAP?.bg
+    ? `<path d="${WORLD_MAP.bg}"/>`
+    : WORLD_BG_PATHS;
+  const hlLand = WORLD_MAP?.highlights
+    ? Object.entries(WORLD_MAP.highlights).map(([code, d]) => `<path class="country-poly" data-imp="${code}" d="${d}"/>`).join("")
+    : HIGHLIGHT_COUNTRIES;
+  const krInsetPath = WORLD_MAP?.kr_inset
+    ? `<path class="country-poly" data-imp="KR" d="${WORLD_MAP.kr_inset}"/>`
+    : `<path class="country-poly" data-imp="KR" d="M1146,396 L1174,388 L1202,400 L1218,440 L1228,488 L1216,540 L1188,568 L1154,578 L1132,566 L1130,524 L1122,474 L1128,430 Z"/>`;
+
   // 은은한 위경도 그리드
   const gridLines = [];
-  for(let y = 120; y <= 600; y += 96){
-    gridLines.push(`<line x1="20" y1="${y}" x2="1260" y2="${y}" stroke="#cbd5e1" stroke-width="0.55" stroke-dasharray="3 5" opacity="0.55"/>`);
+  for(let y = 110; y <= 600; y += 98){
+    gridLines.push(`<line x1="12" y1="${y}" x2="1268" y2="${y}" stroke="#cbd5e1" stroke-width="0.55" stroke-dasharray="3 5" opacity="0.5"/>`);
   }
   for(let x = 160; x <= 1160; x += 200){
-    gridLines.push(`<line x1="${x}" y1="20" x2="${x}" y2="635" stroke="#cbd5e1" stroke-width="0.55" stroke-dasharray="3 5" opacity="0.55"/>`);
+    gridLines.push(`<line x1="${x}" y1="12" x2="${x}" y2="642" stroke="#cbd5e1" stroke-width="0.55" stroke-dasharray="3 5" opacity="0.5"/>`);
   }
 
   const groups = [];
 
-  // 1) 미국 (US) — 글래스 카드 + 플로우 커넥터 + 좌측 구성표
+  // 1) 미국 (US, 실제 중심 286.6, 230.1) — 모바일 가독성 확대 카드
   const usExps = ["KR", "MX", "PL", "IN", "CN"];
   groups.push(`
-    <polygon points="246,126 516,126 352,246" fill="url(#flow-down)"/>
+    <polygon points="228,130 508,130 296,226" fill="url(#flow-down)"/>
     <g filter="url(#card-shadow)">
-      <rect x="234" y="18" width="294" height="110" rx="12" fill="rgba(255,255,255,0.94)" stroke="#93c5fd" stroke-width="1.4"/>
-      <rect x="234" y="18" width="294" height="24" rx="12" fill="url(#hdr-navy)"/>
-      <rect x="234" y="30" width="294" height="12" fill="url(#hdr-navy)"/>
-      <text x="246" y="34" font-size="11" font-weight="800" fill="#ffffff">미국 수입 (U.S · FOB)</text>
-      <text x="518" y="34" font-size="9.5" font-weight="700" fill="#fde68a" text-anchor="end">Sec.232 · Sec.301 · USMCA</text>
-      ${renderCardRateRow("US", usExps, 246, 52, 55, true)}
+      <rect x="208" y="12" width="322" height="118" rx="12" fill="rgba(255,255,255,0.95)" stroke="#60a5fa" stroke-width="1.6"/>
+      <rect x="208" y="12" width="322" height="26" rx="12" fill="url(#hdr-navy)"/>
+      <rect x="208" y="25" width="322" height="13" fill="url(#hdr-navy)"/>
+      <text x="220" y="29.5" font-size="12" font-weight="900" fill="#ffffff">미국 수입 (U.S · FOB)</text>
+      <text x="520" y="29.5" font-size="10" font-weight="700" fill="#fde68a" text-anchor="end">Sec.232 · 301 · USMCA</text>
+      ${renderCardRateRow("US", usExps, 222, 48, 60, true)}
     </g>
     <g class="hub-click" data-imp="US">
-      <circle cx="348" cy="256" r="17" fill="#ffffff" fill-opacity="0.88" stroke="#0f2554" stroke-width="1.5"/>
-      <use href="#ico-office" x="336" y="244" width="24" height="24"/>
-      <rect x="368" y="245" width="44" height="22" rx="6" fill="#0f2554" fill-opacity="0.9"/>
-      <text class="hub-label" x="390" y="260" font-size="12.5" font-weight="900" fill="#fde047" text-anchor="middle">U.S</text>
+      <circle cx="286" cy="230" r="16" fill="#ffffff" fill-opacity="0.92" stroke="#0f2554" stroke-width="1.6"/>
+      <use href="#ico-office" x="275" y="219" width="22" height="22"/>
+      <rect x="305" y="219" width="44" height="22" rx="6" fill="#0f2554" fill-opacity="0.93"/>
+      <text class="hub-label" x="327" y="234" font-size="12.5" font-weight="900" fill="#fde047" text-anchor="middle">U.S</text>
     </g>
   `);
 
-  // 좌측 미국 관세 구성 요약표 (프리미엄 카드화 · 말줄임 없음)
+  // 좌측 미국 관세 구성 요약표 (가독성 강화 · 말줄임 0건)
   const usShortDesc = {
-    KR: "MFN 포함 총액상한 (한미 합의)",
-    MX: "충족 0% / 미충족 2.5+232(25%)",
-    PL: "총 15% 정액 (미-EU 합의)",
+    KR: "MFN 포함 총액상한(한미)",
+    MX: "충족 0% / 미충족 2.5+232",
+    PL: "총 15% 정액 (미-EU)",
     IN: "2.5% + Sec.232 25%",
-    CN: "2.5% + 232(25%) + 301(25%)"
+    CN: "2.5% + 232(25) + 301(25)"
   };
   const usTableRows = usExps.map((ex, i) => {
     const r = imp.US.routes[ex];
-    const y = 242 + i * 28;
+    const y = 250 + i * 30;
     const col = statusColor(r.status);
     return `
       <g class="us-row" data-imp="US" data-exp="${ex}">
-        <rect x="10" y="${y}" width="224" height="27" fill="${i % 2 ? "#f8fafc" : "#ffffff"}" stroke="#e2e8f0" stroke-width="0.9"/>
-        <text x="29" y="${y + 17.5}" font-size="10.4" font-weight="800" fill="#0f172a" text-anchor="middle">${DATA.countries[ex].name}</text>
-        <rect x="49" y="${y + 4.5}" width="46" height="18" rx="9" fill="${col}"/>
-        <text x="72" y="${y + 16.5}" font-size="9.4" font-weight="900" fill="#ffffff" text-anchor="middle">${esc(r.short_rate || r.display_rate)}</text>
-        <text x="101" y="${y + 17}" font-size="9.0" font-weight="700" fill="#334155">${esc(usShortDesc[ex] || r.composition)}</text>
+        <rect x="8" y="${y}" width="232" height="29" fill="${i % 2 ? "#f8fafc" : "#ffffff"}" stroke="#e2e8f0" stroke-width="0.9"/>
+        <text x="29" y="${y + 18.5}" font-size="11.2" font-weight="800" fill="#0f172a" text-anchor="middle">${DATA.countries[ex].name}</text>
+        <rect x="50" y="${y + 4.5}" width="50" height="20" rx="10" fill="${col}"/>
+        <text x="75" y="${y + 18}" font-size="10.2" font-weight="900" fill="#ffffff" text-anchor="middle">${esc(r.short_rate || r.display_rate)}</text>
+        <text x="106" y="${y + 18}" font-size="9.7" font-weight="700" fill="#334155">${esc(usShortDesc[ex] || r.composition)}</text>
       </g>
     `;
   }).join("");
   groups.push(`
     <g filter="url(#card-shadow)">
-      <rect x="10" y="214" width="224" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-      <rect x="10" y="214" width="224" height="28" rx="10" fill="url(#hdr-amber)"/>
-      <rect x="10" y="228" width="224" height="14" fill="url(#hdr-amber)"/>
-      <text x="29" y="232" font-size="9.8" font-weight="800" fill="#fff" text-anchor="middle">수출국</text>
-      <text x="72" y="232" font-size="9.8" font-weight="800" fill="#fff" text-anchor="middle">관세율</text>
-      <text x="165" y="232" font-size="9.8" font-weight="800" fill="#fff" text-anchor="middle">미국 관세 구성 (클릭)</text>
+      <rect x="8" y="220" width="232" height="182" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+      <rect x="8" y="220" width="232" height="30" rx="10" fill="url(#hdr-amber)"/>
+      <rect x="8" y="235" width="232" height="15" fill="url(#hdr-amber)"/>
+      <text x="29" y="239.5" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">수출국</text>
+      <text x="75" y="239.5" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">관세율</text>
+      <text x="170" y="239.5" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">미국 관세 구성 (클릭)</text>
       ${usTableRows}
     </g>
   `);
 
-  // 2) 폴란드 (PL / EU) — 블루 글래스 카드 + CBAM 배지
+  // 2) 폴란드 (PL / EU, 실제 중심 692.3, 179.4) — 블루 글래스 카드 + CBAM 배지
   const plExps = ["KR", "US", "MX", "IN", "CN"];
   groups.push(`
-    <polygon points="586,128 848,128 698,200" fill="url(#flow-down)"/>
+    <polygon points="576,132 856,132 692,179" fill="url(#flow-down)"/>
     <g filter="url(#card-shadow)">
-      <rect x="560" y="18" width="328" height="114" rx="12" fill="rgba(255,255,255,0.95)" stroke="#2563eb" stroke-width="1.6"/>
-      <rect x="560" y="18" width="328" height="24" rx="12" fill="url(#hdr-navy)"/>
-      <rect x="560" y="30" width="328" height="12" fill="url(#hdr-navy)"/>
-      <text x="572" y="34" font-size="11" font-weight="800" fill="#ffffff">폴란드 · EU 수입 (NNP · CIF)</text>
-      <text x="878" y="34" font-size="9.4" font-weight="700" fill="#93c5fd" text-anchor="end">인도-EU FTA 적용 시 0%</text>
-      ${renderCardRateRow("PL", plExps, 572, 54, 52, true)}
-      <!-- CBAM 세련된 배지 -->
+      <rect x="546" y="12" width="354" height="120" rx="12" fill="rgba(255,255,255,0.96)" stroke="#2563eb" stroke-width="1.7"/>
+      <rect x="546" y="12" width="354" height="26" rx="12" fill="url(#hdr-navy)"/>
+      <rect x="546" y="25" width="354" height="13" fill="url(#hdr-navy)"/>
+      <text x="558" y="29.5" font-size="12" font-weight="900" fill="#ffffff">폴란드 · EU 수입 (NNP · CIF)</text>
+      <text x="890" y="29.5" font-size="10" font-weight="700" fill="#93c5fd" text-anchor="end">인도-EU FTA 시 0%</text>
+      ${renderCardRateRow("PL", plExps, 558, 49, 57, true)}
       <g class="cbam-btn" data-imp="PL" data-subtab="cbam">
-        <rect x="832" y="48" width="48" height="74" rx="8" fill="#0f2554" stroke="#38bdf8" stroke-width="1.3"/>
-        <text x="856" y="65" font-size="9.5" font-weight="900" fill="#38bdf8" text-anchor="middle">CBAM</text>
-        <circle cx="856" cy="86" r="11" fill="#ffffff"/>
-        <text x="856" y="89.5" font-size="8.8" font-weight="900" fill="#0f2554" text-anchor="middle">CO₂</text>
-        <text x="856" y="112" font-size="7.8" font-weight="700" fill="#bae6fd" text-anchor="middle">상세 ›</text>
+        <rect x="842" y="45" width="50" height="79" rx="9" fill="#0f2554" stroke="#38bdf8" stroke-width="1.4"/>
+        <text x="867" y="63" font-size="10" font-weight="900" fill="#38bdf8" text-anchor="middle">CBAM</text>
+        <circle cx="867" cy="86" r="12" fill="#ffffff"/>
+        <text x="867" y="89.5" font-size="9.5" font-weight="900" fill="#0f2554" text-anchor="middle">CO₂</text>
+        <text x="867" y="114" font-size="8.4" font-weight="700" fill="#bae6fd" text-anchor="middle">상세 ›</text>
       </g>
     </g>
     <g class="hub-click" data-imp="PL">
-      <circle cx="696" cy="206" r="14" fill="#ffffff" fill-opacity="0.9" stroke="#0f2554" stroke-width="1.4"/>
-      <use href="#ico-plant" x="685" y="196" width="22" height="19"/>
-      <rect x="713" y="196" width="66" height="20" rx="6" fill="#0f2554" fill-opacity="0.9"/>
-      <text class="hub-label" x="746" y="210" font-size="11" font-weight="900" fill="#fde047" text-anchor="middle">POLAND</text>
+      <circle cx="692" cy="179" r="14" fill="#ffffff" fill-opacity="0.93" stroke="#0f2554" stroke-width="1.5"/>
+      <use href="#ico-plant" x="681" y="169" width="22" height="19"/>
+      <rect x="709" y="169" width="68" height="21" rx="6" fill="#0f2554" fill-opacity="0.93"/>
+      <text class="hub-label" x="743" y="183.5" font-size="11.5" font-weight="900" fill="#fde047" text-anchor="middle">POLAND</text>
     </g>
   `);
 
-  // 3) 중국 (CN) — 우측 상단 글래스 카드
+  // 3) 중국 (CN, 실제 중심 985.8, 246.3) — 우측 상단 글래스 카드
   const cnExps = ["KR", "US", "MX", "PL", "IN"];
   groups.push(`
-    <polygon points="942,128 1228,128 1004,256" fill="url(#flow-down)"/>
+    <polygon points="940,130 1244,130 986,242" fill="url(#flow-down)"/>
     <g filter="url(#card-shadow)">
-      <rect x="926" y="18" width="318" height="110" rx="12" fill="rgba(255,255,255,0.95)" stroke="#93c5fd" stroke-width="1.4"/>
-      <rect x="926" y="18" width="318" height="24" rx="12" fill="url(#hdr-navy)"/>
-      <rect x="926" y="30" width="318" height="12" fill="url(#hdr-navy)"/>
-      <text x="938" y="34" font-size="11" font-weight="800" fill="#ffffff">중국 수입 (NNC · CIF)</text>
-      <text x="1234" y="34" font-size="9.5" font-weight="700" fill="#bae6fd" text-anchor="end">MFN 6% (FTA 양허제외)</text>
-      ${renderCardRateRow("CN", cnExps, 942, 52, 58, true)}
+      <rect x="916" y="12" width="352" height="118" rx="12" fill="rgba(255,255,255,0.96)" stroke="#60a5fa" stroke-width="1.6"/>
+      <rect x="916" y="12" width="352" height="26" rx="12" fill="url(#hdr-navy)"/>
+      <rect x="916" y="25" width="352" height="13" fill="url(#hdr-navy)"/>
+      <text x="928" y="29.5" font-size="12" font-weight="900" fill="#ffffff">중국 수입 (NNC · CIF)</text>
+      <text x="1258" y="29.5" font-size="10" font-weight="700" fill="#bae6fd" text-anchor="end">MFN 6% (FTA 제외)</text>
+      ${renderCardRateRow("CN", cnExps, 932, 48, 65, true)}
     </g>
     <g class="hub-click" data-imp="CN">
-      <circle cx="990" cy="272" r="15" fill="#ffffff" fill-opacity="0.9" stroke="#0f2554" stroke-width="1.4"/>
-      <use href="#ico-plant" x="979" y="262" width="22" height="19"/>
-      <rect x="916" y="262" width="56" height="20" rx="6" fill="#0f2554" fill-opacity="0.9"/>
-      <text class="hub-label" x="944" y="276" font-size="11" font-weight="900" fill="#fde047" text-anchor="middle">CHINA</text>
+      <circle cx="986" cy="246" r="15" fill="#ffffff" fill-opacity="0.93" stroke="#0f2554" stroke-width="1.5"/>
+      <use href="#ico-plant" x="975" y="236" width="22" height="19"/>
+      <rect x="910" y="236" width="58" height="21" rx="6" fill="#0f2554" fill-opacity="0.93"/>
+      <text class="hub-label" x="939" y="250.5" font-size="11.5" font-weight="900" fill="#fde047" text-anchor="middle">CHINA</text>
     </g>
   `);
 
-  // 4) 멕시코 (MX) — 좌측 하단 에메랄드 글래스 카드
+  // 4) 멕시코 (MX, 실제 중심 274.6, 294.6) — 좌측 하단 에메랄드 글래스 카드
   const mxExps = ["KR", "US", "PL", "IN", "CN"];
   groups.push(`
-    <polygon points="316,348 214,492 478,492" fill="url(#flow-up)"/>
+    <polygon points="278,314 206,478 490,478" fill="url(#flow-up)"/>
     <g class="hub-click" data-imp="MX">
-      <circle cx="298" cy="328" r="14" fill="#ffffff" fill-opacity="0.9" stroke="#0f2554" stroke-width="1.4"/>
-      <use href="#ico-plant" x="287" y="318" width="22" height="19"/>
-      <rect x="315" y="318" width="64" height="20" rx="6" fill="#0f2554" fill-opacity="0.9"/>
-      <text class="hub-label" x="347" y="332" font-size="11" font-weight="900" fill="#fde047" text-anchor="middle">MEXICO</text>
+      <circle cx="275" cy="295" r="14" fill="#ffffff" fill-opacity="0.93" stroke="#0f2554" stroke-width="1.5"/>
+      <use href="#ico-plant" x="264" y="285" width="22" height="19"/>
+      <rect x="292" y="285" width="68" height="21" rx="6" fill="#0f2554" fill-opacity="0.93"/>
+      <text class="hub-label" x="326" y="299.5" font-size="11.5" font-weight="900" fill="#fde047" text-anchor="middle">MEXICO</text>
     </g>
     <g filter="url(#card-shadow)">
-      <rect x="196" y="492" width="302" height="114" rx="12" fill="rgba(255,255,255,0.95)" stroke="#34d399" stroke-width="1.6"/>
-      <rect x="196" y="492" width="302" height="24" rx="12" fill="#065f46"/>
-      <rect x="196" y="504" width="302" height="12" fill="#065f46"/>
-      <text x="208" y="508" font-size="11" font-weight="800" fill="#ffffff">멕시코 수입 (NNM · CIF)</text>
-      <text x="488" y="508" font-size="9.4" font-weight="700" fill="#a7f3d0" text-anchor="end">PROSEC / IMMEX · USMCA 0%</text>
-      ${renderCardRateRow("MX", mxExps, 210, 526, 56, true)}
+      <rect x="184" y="478" width="324" height="122" rx="12" fill="rgba(255,255,255,0.96)" stroke="#10b981" stroke-width="1.7"/>
+      <rect x="184" y="478" width="324" height="26" rx="12" fill="#065f46"/>
+      <rect x="184" y="491" width="324" height="13" fill="#065f46"/>
+      <text x="196" y="495.5" font-size="12" font-weight="900" fill="#ffffff">멕시코 수입 (NNM · CIF)</text>
+      <text x="498" y="495.5" font-size="9.8" font-weight="700" fill="#a7f3d0" text-anchor="end">PROSEC / IMMEX · USMCA 0%</text>
+      ${renderCardRateRow("MX", mxExps, 198, 515, 60, true)}
     </g>
   `);
 
-  // 5) 인도 (IN) — 중앙 하단 앰버 글래스 카드 + 관세 산식 통합
+  // 5) 인도 (IN, 실제 중심 898.5, 302.7) — 중앙 하단 앰버 글래스 카드
   const inExps = ["KR", "US", "MX", "PL", "CN"];
   groups.push(`
-    <polygon points="870,368 564,458 874,458" fill="url(#flow-warm)"/>
+    <polygon points="894,324 550,446 870,446" fill="url(#flow-warm)"/>
     <g class="hub-click" data-imp="IN">
-      <circle cx="872" cy="326" r="14" fill="#ffffff" fill-opacity="0.9" stroke="#0f2554" stroke-width="1.4"/>
-      <use href="#ico-plant" x="861" y="316" width="22" height="19"/>
-      <rect x="802" y="316" width="52" height="20" rx="6" fill="#0f2554" fill-opacity="0.9"/>
-      <text class="hub-label" x="828" y="330" font-size="11" font-weight="900" fill="#fde047" text-anchor="middle">INDIA</text>
+      <circle cx="898" cy="303" r="14" fill="#ffffff" fill-opacity="0.93" stroke="#0f2554" stroke-width="1.5"/>
+      <use href="#ico-plant" x="887" y="293" width="22" height="19"/>
+      <rect x="826" y="293" width="54" height="21" rx="6" fill="#0f2554" fill-opacity="0.93"/>
+      <text class="hub-label" x="853" y="307.5" font-size="11.5" font-weight="900" fill="#fde047" text-anchor="middle">INDIA</text>
     </g>
     <g filter="url(#card-shadow)">
-      <rect x="526" y="458" width="366" height="182" rx="12" fill="rgba(255,255,255,0.96)" stroke="#fb923c" stroke-width="1.6"/>
-      <rect x="526" y="458" width="366" height="24" rx="12" fill="#9a3412"/>
-      <rect x="526" y="470" width="366" height="12" fill="#9a3412"/>
-      <text x="538" y="474" font-size="11" font-weight="800" fill="#ffffff">인도 수입 (NNI · CIF)</text>
-      <text x="882" y="474" font-size="9.4" font-weight="700" fill="#fed7aa" text-anchor="end">IGST(부가세) 환급 제외 실효 16.5%</text>
-      ${renderCardRateRow("IN", inExps, 548, 492, 66, true)}
+      <rect x="520" y="446" width="376" height="196" rx="12" fill="rgba(255,255,255,0.96)" stroke="#f97316" stroke-width="1.7"/>
+      <rect x="520" y="446" width="376" height="26" rx="12" fill="#9a3412"/>
+      <rect x="520" y="459" width="376" height="13" fill="#9a3412"/>
+      <text x="532" y="463.5" font-size="12" font-weight="900" fill="#ffffff">인도 수입 (NNI · CIF)</text>
+      <text x="886" y="463.5" font-size="10" font-weight="700" fill="#fed7aa" text-anchor="end">IGST(부가세) 환급 제외 실효 16.5%</text>
+      ${renderCardRateRow("IN", inExps, 540, 482, 69, true)}
       <g class="hub-click" data-imp="IN">
-        <rect x="538" y="574" width="342" height="56" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
-        <text x="548" y="591" font-size="10.2" font-weight="800" fill="#0f172a">① BCD(기본) 15%  +  ② SWS(사회보장) 1.5% (BCD×10%)  =  실효 16.5%</text>
-        <text x="548" y="607" font-size="10" font-weight="700" fill="#7c2d12">③ IGST(부가세) 20.97% ((116.5%)×18%) · 총 37.5%이나 환급대상 제외</text>
-        <text x="548" y="622" font-size="9.4" font-weight="700" fill="#64748b">※ 한-인도 CEPA·APTA 양허 제외 품목 (클릭하여 상세 보기)</text>
+        <rect x="532" y="570" width="352" height="62" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.1"/>
+        <text x="542" y="588" font-size="10.8" font-weight="800" fill="#0f172a">① BCD(기본) 15% + ② SWS(사회보장) 1.5% = 실효 16.5%</text>
+        <text x="542" y="605" font-size="10.4" font-weight="700" fill="#7c2d12">③ IGST 20.97% ((116.5%)×18%) · 총 37.5% 중 환급대상 제외</text>
+        <text x="542" y="622" font-size="9.8" font-weight="700" fill="#64748b">※ 한-인도 CEPA·APTA 양허 제외 품목 (탭하여 상세 보기)</text>
       </g>
     </g>
   `);
 
-  // 6) 한국 (KR) — 우측 하단 확대 카드 (한반도 + 좌측 5개국 플로우)
+  // 6) 한국 (KR, 실제 중심 1067.2, 242.6) — 우측 하단 실제 50m 대한민국 확대 카드
   const krExps = ["US", "MX", "PL", "IN", "CN"];
   const krRows = krExps.map((ex, i) => {
     const r = imp.KR.routes[ex];
-    const y = 392 + i * 44;
+    const y = 384 + i * 48;
     const col = statusColor(r.status);
     return `
       <g class="rate-node" data-imp="KR" data-exp="${ex}">
-        <rect x="920" y="${y - 4}" width="134" height="32" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-        <use href="#flag-${ex}" x="926" y="${y}" width="34" height="23"/>
-        <rect class="flag-ring" x="926" y="${y}" width="34" height="23" rx="3" fill="none" stroke="transparent"/>
-        <text x="965" y="${y + 15.5}" font-size="10" font-weight="800" fill="#334155">${DATA.countries[ex].name}</text>
-        <rect class="rate-pill" x="998" y="${y + 1}" width="48" height="21" rx="10.5" fill="${col}"/>
-        <text x="1022" y="${y + 15.5}" font-size="10.8" font-weight="900" fill="#fff" text-anchor="middle">${esc(r.display_rate)}</text>
-        <line x1="1055" y1="${y + 12}" x2="1076" y2="${y + 12}" stroke="#1d4ed8" stroke-width="1.8"/>
-        <polygon points="1080,${y + 12} 1072,${y + 8} 1072,${y + 16}" fill="#1d4ed8"/>
+        <rect x="916" y="${y - 4}" width="144" height="36" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+        <use href="#flag-${ex}" x="922" y="${y + 1}" width="36" height="24"/>
+        <rect class="flag-ring" x="922" y="${y + 1}" width="36" height="24" rx="3" fill="none" stroke="transparent"/>
+        <text x="964" y="${y + 17.5}" font-size="11.2" font-weight="800" fill="#1e293b">${DATA.countries[ex].name}</text>
+        <rect class="rate-pill" x="1002" y="${y + 2}" width="52" height="23" rx="11.5" fill="${col}"/>
+        <text x="1028" y="${y + 17.5}" font-size="11.8" font-weight="900" fill="#fff" text-anchor="middle">${esc(r.display_rate)}</text>
+        <line x1="1061" y1="${y + 14}" x2="1080" y2="${y + 14}" stroke="#1d4ed8" stroke-width="2"/>
+        <polygon points="1084,${y + 14} 1076,${y + 9.5} 1076,${y + 18.5}" fill="#1d4ed8"/>
       </g>
     `;
   }).join("");
   groups.push(`
-    <polygon points="1044,274 1080,348 1262,348" fill="url(#flow-down)"/>
+    <polygon points="1067,252 1086,336 1268,336" fill="url(#flow-down)"/>
     <g filter="url(#card-shadow)">
-      <rect x="912" y="346" width="354" height="294" rx="12" fill="rgba(255,255,255,0.96)" stroke="#1d4ed8" stroke-width="1.6"/>
-      <rect x="912" y="346" width="354" height="26" rx="12" fill="url(#hdr-navy)"/>
-      <rect x="912" y="360" width="354" height="12" fill="url(#hdr-navy)"/>
-      <text x="924" y="363" font-size="11.2" font-weight="800" fill="#ffffff">한국 수입 (NNK 국내공장 · CIF)</text>
-      <text x="1256" y="363" font-size="9.5" font-weight="700" fill="#fde68a" text-anchor="end">기본 8% · FTA 0% · 중 APTA 4%</text>
+      <rect x="908" y="336" width="362" height="306" rx="12" fill="rgba(255,255,255,0.96)" stroke="#1d4ed8" stroke-width="1.7"/>
+      <rect x="908" y="336" width="362" height="28" rx="12" fill="url(#hdr-navy)"/>
+      <rect x="908" y="350" width="362" height="14" fill="url(#hdr-navy)"/>
+      <text x="920" y="354.5" font-size="12" font-weight="900" fill="#ffffff">한국 수입 (NNK · CIF)</text>
+      <text x="1260" y="354.5" font-size="10" font-weight="700" fill="#fde68a" text-anchor="end">기본 8% · FTA 0% · APTA 4%</text>
 
-      <!-- 확대 한반도 영역 -->
-      <rect x="1082" y="382" width="174" height="248" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-      <path class="country-poly" data-imp="KR" d="M1146,396 L1174,388 L1202,400 L1218,440 L1228,488 L1216,540 L1188,568 L1154,578 L1132,566 L1130,524 L1122,474 L1128,430 Z"/>
+      <!-- 실제 대한민국 50m 확대 지도 박스 -->
+      <rect x="1086" y="374" width="174" height="258" rx="10" fill="#eef4fb" stroke="#cbd5e1" stroke-width="1.1"/>
+      ${krInsetPath}
       <g class="hub-click" data-imp="KR">
-        <use href="#ico-plant" x="1144" y="418" width="24" height="21"/>
-        <use href="#ico-plant" x="1194" y="500" width="22" height="19"/>
-        <rect x="1116" y="588" width="106" height="24" rx="7" fill="#0f2554"/>
-        <text class="hub-label" x="1169" y="604" font-size="12" font-weight="900" fill="#fde047" text-anchor="middle">KOREA (NNK)</text>
-        <text x="1169" y="623" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">클릭하여 FTA·원산지 상세</text>
+        <use href="#ico-plant" x="1142" y="424" width="24" height="21"/>
+        <use href="#ico-plant" x="1186" y="498" width="22" height="19"/>
+        <rect x="1116" y="592" width="114" height="24" rx="7" fill="#0f2554"/>
+        <text class="hub-label" x="1173" y="608" font-size="12" font-weight="900" fill="#fde047" text-anchor="middle">KOREA (NNK)</text>
+        <text x="1173" y="626" font-size="9.2" font-weight="700" fill="#64748b" text-anchor="middle">클릭하여 원산지 상세</text>
       </g>
       ${krRows}
     </g>
@@ -1004,20 +1015,20 @@ function renderMap(){
   // 좌측 하단 '관세 시뮬레이션' 세련된 퀵 런처 카드
   groups.push(`
     <g class="sim-badge" id="map-sim-btn" filter="url(#card-shadow)">
-      <rect x="14" y="568" width="166" height="68" rx="12" fill="#ffffff" stroke="#0f2554" stroke-width="1.8"/>
-      <text x="97" y="596" font-size="13" font-weight="900" fill="#0f2554" text-anchor="middle">🧮 관세 시뮬레이션</text>
-      <text x="97" y="614" font-size="9.8" font-weight="700" fill="#64748b" text-anchor="middle">역내산 충족/미충족 비교</text>
-      <text x="97" y="627" font-size="9.2" font-weight="800" fill="#2563eb" text-anchor="middle">실시간 환율 자동 계산 ›</text>
+      <rect x="8" y="564" width="166" height="74" rx="12" fill="#ffffff" stroke="#0f2554" stroke-width="1.9"/>
+      <text x="91" y="593" font-size="13.5" font-weight="900" fill="#0f2554" text-anchor="middle">🧮 관세 시뮬레이션</text>
+      <text x="91" y="612" font-size="10.2" font-weight="700" fill="#64748b" text-anchor="middle">역내산 충족/미충족 비교</text>
+      <text x="91" y="627" font-size="9.8" font-weight="800" fill="#2563eb" text-anchor="middle">실시간 환율 계산 ›</text>
     </g>
   `);
 
   svg.innerHTML = `
     ${SVG_DEFS}
     <g>${gridLines.join("")}</g>
-    <g fill="var(--map-land)" stroke="var(--map-stroke)" stroke-width="0.85" filter="url(#land-shadow)">
-      ${WORLD_BG_PATHS}
+    <g fill="var(--map-land)" stroke="var(--map-stroke)" stroke-width="0.65" filter="url(#land-shadow)">
+      ${bgLand}
     </g>
-    <g>${HIGHLIGHT_COUNTRIES}</g>
+    <g>${hlLand}</g>
     <g>${groups.join("")}</g>
   `;
 
@@ -1031,7 +1042,7 @@ function renderMap(){
   if(simBtn) simBtn.addEventListener("click", () => switchTab("sim"));
 }
 
-/* 카드 내부 수출국 국기 + 국가명 + 관세율 필 행 */
+/* 카드 내부 수출국 국기 + 국가명 + 관세율 필 행 (모바일 가독성 확대판) */
 function renderCardRateRow(impCode, expList, startX, startY, stepX, showName){
   const imp = DATA.importers[impCode];
   return expList.map((ex, i) => {
@@ -1039,15 +1050,15 @@ function renderCardRateRow(impCode, expList, startX, startY, stepX, showName){
     const r = imp.routes[ex];
     const col = statusColor(r.status);
     const label = r.short_rate || r.display_rate;
-    const pillW = label.length >= 6 ? 49 : 44;
+    const pillW = label.length >= 6 ? 54 : 48;
     const isCond = r.status === "cond";
     return `
       <g class="rate-node" data-imp="${impCode}" data-exp="${ex}">
-        ${showName ? `<text x="${x + 18}" y="${startY + 4}" font-size="9.6" font-weight="800" fill="#475569" text-anchor="middle">${DATA.countries[ex].name}</text>` : ""}
-        <use href="#flag-${ex}" x="${x}" y="${startY + 10}" width="36" height="24"/>
-        <rect class="flag-ring" x="${x}" y="${startY + 10}" width="36" height="24" rx="3" fill="none" stroke="transparent"/>
-        <rect class="rate-pill" x="${x + 18 - pillW/2}" y="${startY + 40}" width="${pillW}" height="21" rx="10.5" fill="${col}" ${isCond ? 'stroke="#fde047" stroke-width="1.3"' : ''}/>
-        <text x="${x + 18}" y="${startY + 54}" font-size="${label.length >= 6 ? "9.2" : "10.8"}" font-weight="900" fill="#fff" text-anchor="middle">${esc(label)}</text>
+        ${showName ? `<text x="${x + 20}" y="${startY + 4}" font-size="10.5" font-weight="800" fill="#334155" text-anchor="middle">${DATA.countries[ex].name}</text>` : ""}
+        <use href="#flag-${ex}" x="${x}" y="${startY + 10}" width="40" height="27"/>
+        <rect class="flag-ring" x="${x}" y="${startY + 10}" width="40" height="27" rx="3" fill="none" stroke="transparent"/>
+        <rect class="rate-pill" x="${x + 20 - pillW/2}" y="${startY + 43}" width="${pillW}" height="24" rx="12" fill="${col}" ${isCond ? 'stroke="#fde047" stroke-width="1.5"' : ''}/>
+        <text x="${x + 20}" y="${startY + 59}" font-size="${label.length >= 6 ? "10" : "12"}" font-weight="900" fill="#fff" text-anchor="middle">${esc(label)}</text>
       </g>
     `;
   }).join("");
@@ -1436,6 +1447,9 @@ async function loadData(){
     let d = null, c = null;
     try{ const r1 = await fetch("data.json" + q, { cache: "no-store" }); if(r1.ok) d = await r1.json(); }catch(_){}
     try{ const r2 = await fetch("config.json" + q, { cache: "no-store" }); if(r2.ok) c = await r2.json(); }catch(_){}
+    if(!WORLD_MAP){
+      try{ const r3 = await fetch("world-map.json"); if(r3.ok) WORLD_MAP = await r3.json(); }catch(_){}
+    }
     if(!d && !c) throw new Error("데이터 파일 로드 실패");
     DATA = d || c;
     if(c){
