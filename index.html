@@ -276,12 +276,16 @@ table.mx tbody th{background:var(--surface-2);text-align:left;padding-left:10px;
   font:inherit;font-size:13px;padding:7px 9px;
   border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);
 }
+.sim-kpi-top3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
 .sim-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+@media (max-width:720px){.sim-kpi-top3{grid-template-columns:1fr}}
 .sim-kpi{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:9px;padding:9px 11px}
 .sim-kpi.highlight{background:var(--l-bg);border-color:var(--l-bd)}
-.sim-kpi .k-lb{font-size:11px;color:var(--muted);font-weight:700}
-.sim-kpi .k-vl{font-size:18px;font-weight:900;color:var(--ink);margin-top:2px}
-.sim-kpi .k-sub{font-size:11px;color:var(--ink-2);margin-top:2px}
+.sim-kpi.nonfta{background:var(--w-bg);border-color:var(--w-bd)}
+.sim-kpi .k-lb{font-size:10.8px;color:var(--muted);font-weight:800;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.sim-kpi .k-badge{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;background:rgba(15,23,42,.08);color:var(--ink-2)}
+.sim-kpi .k-vl{font-size:18px;font-weight:900;color:var(--ink);margin-top:3px;line-height:1.15}
+.sim-kpi .k-sub{font-size:10.8px;color:var(--ink-2);margin-top:3px;line-height:1.35}
 .sim-detail-list{margin:0;padding-left:16px;font-size:12px;line-height:1.55;color:var(--ink-2)}
 
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -493,10 +497,10 @@ body.force-landscape .modal-backdrop{
                   <select id="sim-hs"></select>
                 </div>
                 <div class="field">
-                  <label for="sim-cond">역내산율 · 협정 시나리오</label>
+                  <label for="sim-cond">계산 기준 시나리오 (예상 관세액 반영)</label>
                   <select id="sim-cond">
-                    <option value="base">역내산율 충족 (기본 실효 적용관세)</option>
-                    <option value="alt">미충족 / 대안 시나리오 (MFN·Sec.232·APTA·IGST)</option>
+                    <option value="base">① FTA·특혜 반영 기준 (역내산율 충족)</option>
+                    <option value="alt">② FTA·특혜 미반영 기준 (MFN / 추가관세 / 대안)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -518,6 +522,7 @@ body.force-landscape .modal-backdrop{
               <div class="note-box" id="sim-valuation-note" style="margin-top:10px"></div>
             </div>
             <div>
+              <div class="sim-kpi-top3" id="sim-kpis-top"></div>
               <div class="sim-kpi-grid" id="sim-kpis"></div>
               <div class="m-sec">
                 <h3>적용 세율 · 역내산율 근거</h3>
@@ -1188,6 +1193,178 @@ function initSim(){
   calcSim();
 }
 
+/* 노선별 체결 FTA 명칭 및 특혜/미반영 세율 정밀 산출 */
+function resolveSimRates(exp, imp, hs6){
+  const prod = (DATA.products || []).find(p => p.hs6 === hs6) || DATA.products?.[0];
+  const isPrimary = !prod || prod.is_primary;
+  const impObj = DATA.importers[imp];
+  const baseRoute = impObj.routes[exp];
+  const sc = (prod?.sub_codes?.[imp] || [])[0];
+  const hsCodeDisp = isPrimary ? impObj.hs_code : (sc?.code || hs6);
+  const valDisp = isPrimary ? impObj.valuation : (sc?.valuation || impObj.valuation);
+  const mfnVal = isPrimary ? Number(impObj.mfn_rate || 0) : Number(sc?.mfn_rate ?? impObj.mfn_rate ?? 0);
+  const mfnDisp = isPrimary ? impObj.mfn_label : (sc?.mfn || (mfnVal + "%"));
+
+  // 양자 FTA 체결 정보 (품목 무관한 국가간 협정 여부)
+  const pairFtaMap = {
+    "KR->US": { name: "한-미 FTA / 한미 합의", signed: true, rule: "CTSH or BU35/NC35/BD55" },
+    "MX->US": { name: "USMCA", signed: true, rule: "NC75 (기타 CTH or NC50)" },
+    "PL->US": { name: "미-EU 합의", signed: false, rule: "비특혜 EU산 입증" },
+    "KR->PL": { name: "한-EU FTA", signed: true, rule: "CTH or MC50 (인증수출자)" },
+    "MX->PL": { name: "EU-멕시코 협정", signed: true, rule: "CTH or MC40" },
+    "IN->PL": { name: "인도-EU FTA (발효 시)", signed: true, rule: "발효 PSR 기준" },
+    "KR->CN": { name: "한-중 FTA / RCEP", signed: true, rule: "품목별 PSR (양허표 확인)" },
+    "US->MX": { name: "USMCA / IMMEX", signed: true, rule: "USMCA 또는 PROSEC/IMMEX" },
+    "PL->MX": { name: "EU-멕시코 / PROSEC", signed: true, rule: "EU-멕시코 또는 PROSEC" },
+    "KR->MX": { name: "PROSEC / IMMEX", signed: false, rule: "멕시코 자동차부문 특례" },
+    "IN->MX": { name: "PROSEC / IMMEX", signed: false, rule: "멕시코 자동차부문 특례" },
+    "CN->MX": { name: "PROSEC / IMMEX", signed: false, rule: "멕시코 자동차부문 특례" },
+    "KR->IN": { name: "한-인도 CEPA / APTA", signed: true, rule: "CTH+BD40 / B55" },
+    "US->KR": { name: "한-미 FTA", signed: true, rule: "CTSH or BU35/NC35/BD55" },
+    "PL->KR": { name: "한-EU FTA", signed: true, rule: "CTH or MC50" },
+    "IN->KR": { name: "한-인도 CEPA", signed: true, rule: "CTH+BD40" },
+    "CN->KR": { name: "한-중 FTA / APTA", signed: true, rule: "BD50 / APTA B55" }
+  };
+  const pf = pairFtaMap[`${exp}->${imp}`] || { name: "FTA 미체결", signed: false, rule: "-" };
+
+  // 1) 대표 품목 (8708.94): 사내 확정 데이터 기준
+  if(isPrimary){
+    let ftaPct = baseRoute.effective_rate;
+    let ftaTag = "FTA 반영";
+    let nonFtaPct = mfnVal;
+    let nonFtaNote = `기본세율(MFN) ${impObj.mfn_label}`;
+
+    if(imp === "US"){
+      if(exp === "KR"){ ftaTag = "한미 합의상한 반영"; nonFtaPct = 27.5; nonFtaNote = "합의 미적용 시 MFN 2.5% + Sec.232 25%"; }
+      else if(exp === "MX"){ ftaTag = "USMCA FTA 반영"; nonFtaPct = 27.5; nonFtaNote = "USMCA 미충족 시 MFN 2.5% + Sec.232 25%"; }
+      else if(exp === "PL"){ ftaTag = "미-EU 합의 반영"; nonFtaPct = 27.5; nonFtaNote = "합의 미적용 시 MFN 2.5% + Sec.232 25%"; }
+      else if(exp === "IN"){ ftaTag = "FTA 미체결 (232조)"; nonFtaPct = 27.5; nonFtaNote = "MFN 2.5% + Sec.232 25%"; }
+      else if(exp === "CN"){ ftaTag = "FTA 미체결 (232+301)"; nonFtaPct = 52.5; nonFtaNote = "MFN 2.5% + Sec.232 25% + Sec.301 25%"; }
+    } else if(imp === "PL"){
+      if(exp === "KR"){ ftaTag = "한-EU FTA 반영"; nonFtaPct = 4.5; nonFtaNote = "FTA 미반영 시 EU MFN 4.5%"; }
+      else if(exp === "MX"){ ftaTag = "EU-멕시코 FTA 반영"; nonFtaPct = 4.5; nonFtaNote = "FTA 미반영 시 EU MFN 4.5%"; }
+      else if(exp === "IN"){ ftaPct = 0.0; ftaTag = "인도-EU FTA 적용 시"; nonFtaPct = 4.5; nonFtaNote = "현행 / FTA 미반영 시 EU MFN 4.5%"; }
+      else { ftaTag = "FTA 미체결 (MFN)"; nonFtaPct = 4.5; nonFtaNote = "EU 기본세율(MFN) 4.5%"; }
+    } else if(imp === "CN"){
+      ftaTag = (exp === "KR") ? "FTA 양허제외 (MFN)" : "FTA 미체결 (MFN)";
+      nonFtaPct = 6.0; nonFtaNote = "중국 기본세율(MFN) 6.0%";
+    } else if(imp === "MX"){
+      ftaTag = (exp === "US" || exp === "PL") ? "FTA / PROSEC 반영" : "PROSEC·IMMEX 특혜";
+      nonFtaPct = 15.0; nonFtaNote = "특혜(PROSEC/IMMEX) 미적용 시 일반 MFN(예상 15% · 세번 확인필요)";
+    } else if(imp === "IN"){
+      ftaTag = (exp === "KR" || exp === "CN") ? "CEPA·APTA 제외 (실효)" : "FTA 미체결 (실효)";
+      nonFtaPct = 16.5; nonFtaNote = "BCD 15% + SWS 1.5% = 16.5% (환급대상 IGST 포함 총 37.5%)";
+    } else if(imp === "KR"){
+      if(exp === "US"){ ftaTag = "한-미 FTA 반영"; nonFtaPct = 8.0; nonFtaNote = "FTA 미반영 시 한국 MFN 8.0%"; }
+      else if(exp === "PL"){ ftaTag = "한-EU FTA 반영"; nonFtaPct = 8.0; nonFtaNote = "FTA 미반영 시 한국 MFN 8.0%"; }
+      else if(exp === "IN"){ ftaTag = "한-인도 CEPA 반영"; nonFtaPct = 8.0; nonFtaNote = "CEPA 미반영 시 한국 MFN 8.0%"; }
+      else if(exp === "CN"){ ftaTag = "한-중 FTA 반영 (APTA 4%)"; nonFtaPct = 8.0; nonFtaNote = "FTA 미반영 시 한국 MFN 8.0%"; }
+      else { ftaTag = "FTA 미체결 (MFN)"; nonFtaPct = 8.0; nonFtaNote = "한국 기본세율(MFN) 8.0%"; }
+    }
+
+    return {
+      isPrimary: true, prod, hsCodeDisp, valDisp, mfnDisp,
+      ftaPct, ftaTag, nonFtaPct, nonFtaNote,
+      status: baseRoute.status,
+      rvcSummary: baseRoute.rvc_summary,
+      breakdown: baseRoute.breakdown || [],
+      ftaList: baseRoute.fta || []
+    };
+  }
+
+  // 2) 추가 HS코드 Pool (11종): 8708.94 문구 완전 배제, 품목 자체 MFN + 협정 기준 계산
+  let nonFtaPct = mfnVal;
+  let nonFtaNote = `${DATA.countries[imp].name} 기본세율(MFN) ${mfnDisp}`;
+  let ftaPct = mfnVal;
+  let ftaTag = "FTA 미체결 (MFN)";
+  let ftaStatusDesc = "양자 FTA 미체결로 기본세율 적용";
+
+  if(imp === "US"){
+    const isSteel = hs6.startsWith("7318") || hs6.startsWith("7320");
+    if(exp === "MX"){
+      ftaPct = 0.0; ftaTag = "USMCA FTA 반영 (추정)";
+      nonFtaPct = +(mfnVal + 25.0).toFixed(2);
+      nonFtaNote = `USMCA 미충족 시 MFN ${mfnVal}% + 추가관세(232조 등 25% 가정)`;
+      ftaStatusDesc = "USMCA 원산지 충족 시 0% (철강 파생 232조 별도 점검)";
+    } else if(exp === "KR"){
+      ftaPct = 0.0; ftaTag = "한-미 FTA 기본 (추가관세 별도)";
+      nonFtaPct = +(mfnVal + (isSteel ? 25.0 : 15.0)).toFixed(2);
+      nonFtaNote = isSteel ? `MFN ${mfnVal}% + 철강 파생 232조(25%+) 리스크` : `MFN ${mfnVal}% + 상호/합의 상한(15% 수준) 유의`;
+      ftaStatusDesc = "한-미 FTA 기본 0% (단, 품목별 232조·상호관세 적용 여부 별도 확인)";
+    } else if(exp === "CN"){
+      ftaPct = +(mfnVal + 25.0).toFixed(2); ftaTag = "FTA 미체결 (301조+)";
+      nonFtaPct = +(mfnVal + (isSteel ? 50.0 : 25.0)).toFixed(2);
+      nonFtaNote = `MFN ${mfnVal}% + Sec.301(25%)${isSteel ? " + Sec.232(25%)" : ""}`;
+      ftaStatusDesc = "미-중 FTA 미체결 및 대중 추가관세 적용";
+    } else {
+      ftaPct = mfnVal; ftaTag = "FTA 미체결 (MFN)";
+      nonFtaPct = +(mfnVal + (isSteel ? 25.0 : 0)).toFixed(2);
+      nonFtaNote = isSteel ? `MFN ${mfnVal}% + 철강 파생 232조(25%) 리스크` : `미국 기본세율(MFN) ${mfnVal}%`;
+      ftaStatusDesc = "FTA 미체결 (품목별 추가관세 확인 필요)";
+    }
+  } else if(imp === "MX"){
+    ftaPct = 0.0; ftaTag = (exp === "US" || exp === "PL") ? "FTA / PROSEC 반영" : "PROSEC·IMMEX 특혜";
+    nonFtaPct = 10.0; nonFtaNote = "PROSEC/IMMEX 미적용 시 일반 MFN(품목별 5~15%)";
+    ftaStatusDesc = "멕시코 자동차부품 PROSEC/IMMEX 적용 시 0% (품목 등재 확인)";
+  } else if(imp === "PL"){
+    if(exp === "KR" || exp === "MX"){
+      ftaPct = 0.0; ftaTag = `${pf.name} 반영 (추정)`;
+      nonFtaPct = mfnVal; nonFtaNote = `FTA 미반영 시 EU MFN ${mfnVal}%`;
+      ftaStatusDesc = `${pf.name} 원산지 충족 시 0% (세부 양허 확인)`;
+    } else {
+      ftaPct = mfnVal; ftaTag = "FTA 미체결 (EU MFN)";
+      nonFtaPct = mfnVal; nonFtaNote = `EU 기본세율(MFN) ${mfnVal}%`;
+      ftaStatusDesc = "FTA 미체결 (7318 철강 파스너류는 EU CBAM 보고 대상)";
+    }
+  } else if(imp === "KR"){
+    if(exp === "US" || exp === "PL" || exp === "IN"){
+      ftaPct = 0.0; ftaTag = `${pf.name} 반영 (추정)`;
+      nonFtaPct = mfnVal; nonFtaNote = `FTA 미반영 시 한국 MFN ${mfnVal}%`;
+      ftaStatusDesc = `${pf.name} 원산지 충족 시 0% (품목별 세부 양허 확인)`;
+    } else if(exp === "CN"){
+      ftaPct = 0.0; ftaTag = "한-중 FTA 반영 (품목 확인필요)";
+      nonFtaPct = mfnVal; nonFtaNote = `FTA 미반영 시 한국 MFN ${mfnVal}%`;
+      ftaStatusDesc = `HS ${hs6}는 한-중 FTA/RCEP 세번별 단계철폐·감면율 확인 필요 (사내 양허표 등록 시 확정)`;
+    } else {
+      ftaPct = mfnVal; ftaTag = "FTA 미체결 (한국 MFN)";
+      nonFtaPct = mfnVal; nonFtaNote = `한국 기본세율(MFN) ${mfnVal}%`;
+    }
+  } else if(imp === "CN"){
+    if(exp === "KR"){
+      ftaPct = 0.0; ftaTag = "한-중 FTA 반영 (양허 확인필요)";
+      nonFtaPct = mfnVal; nonFtaNote = `FTA 미반영 시 중국 MFN ${mfnVal}%`;
+      ftaStatusDesc = `HS ${hs6}는 8708.94와 달리 한-중 FTA·RCEP 양허(0% 또는 감면) 가능 품목 — 세부 양허표 확인 후 확정`;
+    } else {
+      ftaPct = mfnVal; ftaTag = "FTA 미체결 (중국 MFN)";
+      nonFtaPct = mfnVal; nonFtaNote = `중국 기본세율(MFN) ${mfnVal}%`;
+    }
+  } else if(imp === "IN"){
+    if(exp === "KR"){
+      ftaPct = mfnVal; ftaTag = "한-인도 CEPA (품목 양허 확인)";
+      nonFtaPct = mfnVal; nonFtaNote = `인도 실효관세 ${mfnVal}% (BCD+SWS, IGST 환급 제외)`;
+      ftaStatusDesc = `HS ${hs6} 한-인도 CEPA 감면/제외 여부는 세부 양허표 확인 필요 (미반영 시 ${mfnVal}%)`;
+    } else {
+      ftaPct = mfnVal; ftaTag = "FTA 미체결 (인도 실효)";
+      nonFtaPct = mfnVal; nonFtaNote = `인도 실효관세 ${mfnVal}% (BCD+SWS, IGST 환급 제외)`;
+    }
+  }
+
+  return {
+    isPrimary: false, prod, hsCodeDisp, valDisp, mfnDisp,
+    ftaPct, ftaTag, nonFtaPct, nonFtaNote,
+    status: ftaPct === 0 ? "zero" : (ftaPct >= 20 ? "high" : (ftaPct >= 10 ? "warn" : "low")),
+    rvcSummary: `HS ${hs6} (${prod.name_kr}) · ${pf.name} 기준: ${pf.rule}`,
+    breakdown: [
+      { label: `품목(${hs6}) 수입국 세번`, value: hsCodeDisp },
+      { label: `① 특혜 반영 (${ftaTag})`, value: ftaPct + "%" },
+      { label: `② 특혜 미반영 (MFN/추가)`, value: nonFtaPct + "% (" + nonFtaNote + ")" }
+    ],
+    ftaList: [
+      { signed: pf.signed, name: pf.name, rate: ftaPct + "% (세부 양허표 반영 시 확정)", origin_rule: pf.rule, rvc_req: ftaStatusDesc }
+    ]
+  };
+}
+
 function calcSim(){
   const exp = document.getElementById("sim-exp").value;
   const imp = document.getElementById("sim-imp").value;
@@ -1197,70 +1374,54 @@ function calcSim(){
   const cond = document.getElementById("sim-cond").value;
   const rates = DATA.fx?.rates || { USD:1, KRW:1350, EUR:0.93, CNY:6.9, MXN:19.9, INR:90 };
 
+  const topEl = document.getElementById("sim-kpis-top");
   const kpiEl = document.getElementById("sim-kpis");
   const detEl = document.getElementById("sim-details");
   const valNote = document.getElementById("sim-valuation-note");
 
   if(exp === imp){
-    kpiEl.innerHTML = `<div class="sim-kpi" style="grid-column:1/-1"><div class="k-lb">안내</div><div class="k-vl" style="font-size:15px">수출국과 수입국이 동일합니다</div><div class="k-sub">서로 다른 국가를 선택해 주세요.</div></div>`;
+    topEl.innerHTML = `<div class="sim-kpi" style="grid-column:1/-1"><div class="k-lb">안내</div><div class="k-vl" style="font-size:15px">수출국과 수입국이 동일합니다</div><div class="k-sub">서로 다른 국가를 선택해 주세요.</div></div>`;
+    kpiEl.innerHTML = "";
     detEl.innerHTML = "";
     valNote.textContent = "동일 국가 내 국내 거래에는 수입 관세가 부과되지 않습니다.";
     return;
   }
 
-  const prod = (DATA.products || []).find(p => p.hs6 === hs6) || DATA.products?.[0];
-  const isPrimary = !prod || prod.is_primary;
   const impObj = DATA.importers[imp];
-  const baseRoute = impObj.routes[exp];
-  const customRoute = prod?.routes?.[imp]?.[exp];
-  const sc = (prod?.sub_codes?.[imp] || [])[0];
+  const res = resolveSimRates(exp, imp, hs6);
+  const useNonFta = (cond === "alt");
+  const appliedPct = useNonFta ? res.nonFtaPct : res.ftaPct;
 
-  let route = baseRoute, hsCodeDisp = impObj.hs_code, mfnDisp = impObj.mfn_label, valDisp = impObj.valuation;
-  if(!isPrimary){
-    if(sc){ hsCodeDisp = sc.code; mfnDisp = sc.mfn; valDisp = sc.valuation || impObj.valuation; }
-    if(customRoute){ route = customRoute; }
-    else if(sc && sc.mfn_rate != null){
-      const mfnVal = Number(sc.mfn_rate);
-      const isZeroFta = baseRoute.effective_rate === 0;
-      const eff = isZeroFta ? 0 : (imp === "US" && exp === "CN" ? +(mfnVal + 50).toFixed(2) : (imp === "US" && exp === "IN" ? +(mfnVal + 25).toFixed(2) : (imp === "US" && (exp === "KR" || exp === "PL") ? 15.0 : mfnVal)));
-      route = {
-        ...baseRoute,
-        effective_rate: eff,
-        alt_rate: isZeroFta ? mfnVal : baseRoute.alt_rate,
-        composition: `HS ${hs6} 기준 (${sc.mfn} 기반 · 세부 엑셀 반영 시 확정)`,
-        breakdown: [
-          { label: `품목(${hs6}) 수입국 세번`, value: sc.code },
-          { label: `품목(${hs6}) 기본세율(MFN)`, value: sc.mfn },
-          { label: "시뮬레이션 적용 세율", value: eff + "%" }
-        ]
-      };
-    }
-  }
-
-  const useAlt = (cond === "alt" && route.alt_rate != null);
-  const appliedPct = useAlt ? route.alt_rate : route.effective_rate;
   const usdAmt = amt / (rates[cur] || 1);
   const krwAmt = usdAmt * (rates.KRW || 1350);
   const dutyOrig = amt * (appliedPct / 100);
   const dutyUsd = usdAmt * (appliedPct / 100);
   const dutyKrw = krwAmt * (appliedPct / 100);
   const totalUsd = usdAmt + dutyUsd;
+  const diffUsd = Math.abs(usdAmt * (res.nonFtaPct - res.ftaPct) / 100);
+  const diffPct = +(res.nonFtaPct - res.ftaPct).toFixed(2);
 
-  const altDiffHtml = route.alt_rate != null
-    ? `<div class="k-sub">대안/미충족(${route.alt_rate}%) 대비 차이: <b>$${numFmt(Math.abs(usdAmt * (route.alt_rate - route.effective_rate) / 100), 0)}</b></div>`
-    : `<div class="k-sub">과세표준: ${esc(valDisp)} · 세번 ${esc(hsCodeDisp)}</div>`;
-
-  kpiEl.innerHTML = `
+  // 상단 3열 핵심 비교 카드: ① FTA·특혜 반영 | ② 특혜 미반영 시 | ③ 예상 관세액 (유지)
+  topEl.innerHTML = `
     <div class="sim-kpi highlight">
-      <div class="k-lb">적용 관세율 (${useAlt ? "미충족/대안" : "역내산 충족"})</div>
-      <div class="k-vl" style="color:${statusColor(route.status)}">${appliedPct}%</div>
-      ${altDiffHtml}
+      <div class="k-lb">① 특혜 반영 관세율 <span class="k-badge">${esc(res.ftaTag)}</span></div>
+      <div class="k-vl" style="color:${statusColor(res.status)}">${res.ftaPct}%</div>
+      <div class="k-sub">과세표준: ${esc(res.valDisp)} · 세번 ${esc(res.hsCodeDisp)}</div>
+    </div>
+    <div class="sim-kpi nonfta">
+      <div class="k-lb">② 특혜 미반영 시 관세율 <span class="k-badge">MFN · 비특혜</span></div>
+      <div class="k-vl" style="color:#c2410c">${res.nonFtaPct}%</div>
+      <div class="k-sub">${diffPct > 0 ? `미반영 시 <b>+${diffPct}%p (+$${numFmt(diffUsd, 0)})</b> 추가부담` : esc(res.nonFtaNote)}</div>
     </div>
     <div class="sim-kpi">
-      <div class="k-lb">예상 관세액 (${cur})</div>
+      <div class="k-lb">③ 예상 관세액 (${cur}) <span class="k-badge">${useNonFta ? "② 미반영 기준" : "① 특혜 기준"}</span></div>
       <div class="k-vl">${numFmt(dutyOrig, cur === "KRW" ? 0 : 1)} ${cur}</div>
       <div class="k-sub">≈ ${numFmt(dutyKrw, 0)}원 / $${numFmt(dutyUsd, 1)}</div>
     </div>
+  `;
+
+  // 하단 2열 보조 KPI
+  kpiEl.innerHTML = `
     <div class="sim-kpi">
       <div class="k-lb">신고금액 + 관세 합계 (USD)</div>
       <div class="k-vl">$${numFmt(totalUsd, 1)}</div>
@@ -1268,17 +1429,17 @@ function calcSim(){
     </div>
     <div class="sim-kpi">
       <div class="k-lb">수입국 기본세율 (HS ${esc(hs6)})</div>
-      <div class="k-vl" style="font-size:15px">${esc(mfnDisp)}</div>
-      <div class="k-sub">${esc(route.composition)}</div>
+      <div class="k-vl" style="font-size:15px">${esc(res.mfnDisp)}</div>
+      <div class="k-sub">${esc(res.nonFtaNote)}</div>
     </div>
   `;
 
-  valNote.innerHTML = `<strong>과세표준 (${esc(valDisp)}):</strong> ${esc(impObj.valuation_desc)}` +
-    (route.rvc_summary ? `<br><strong>역내산율 전제:</strong> ${esc(route.rvc_summary)}` : "") +
-    (!isPrimary && prod?.note ? `<br><span style="color:#b45309">※ ${esc(prod.note)}</span>` : "");
+  valNote.innerHTML = `<strong>과세표준 (${esc(res.valDisp)}):</strong> ${esc(impObj.valuation_desc)}` +
+    `<br><strong>품목·원산지 전제:</strong> ${esc(res.rvcSummary)}` +
+    (!res.isPrimary && res.prod?.note ? `<br><span style="color:#b45309">※ ${esc(res.prod.note)}</span>` : "");
 
-  detEl.innerHTML = (route.breakdown || []).map(b => `<li><b>${esc(b.label)}:</b> ${esc(b.value)}</li>`).join("") +
-    (route.fta || []).map(f => `<li><b>${esc(f.name)}:</b> ${f.signed ? "체결" : "미체결"} / ${esc(f.rate)} / 기준: ${esc(f.origin_rule)}${f.rvc_req ? " (" + esc(f.rvc_req) + ")" : ""}</li>`).join("");
+  detEl.innerHTML = res.breakdown.map(b => `<li><b>${esc(b.label)}:</b> ${esc(b.value)}</li>`).join("") +
+    res.ftaList.map(f => `<li><b>${esc(f.name)}:</b> ${f.signed ? "체결" : "미체결"} / ${esc(f.rate)} / 기준: ${esc(f.origin_rule)}${f.rvc_req ? " (" + esc(f.rvc_req) + ")" : ""}</li>`).join("");
 }
 
 /* ===== 4. 통상·API 정보 ===== */
