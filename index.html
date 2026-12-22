@@ -234,11 +234,24 @@ html[data-theme="dark"] .country-poly{stroke:#090f1a}
 .card-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .card-hd h2{margin:0;font-size:14.5px;color:var(--ink);font-weight:800;letter-spacing:-.2px}
 .chip-note{font-size:11.5px;color:var(--muted)}
-.matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table.mx{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px}
-table.mx th,table.mx td{border:1px solid var(--line-soft);padding:8px 7px;text-align:center}
-table.mx thead th{background:var(--surface-2);color:var(--ink);font-weight:800}
+.matrix-scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+.matrix-scroll.sticky-pool{max-height:310px;border:1px solid var(--line-soft);border-radius:8px}
+table.mx{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:660px}
+table.mx th,table.mx td{border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:8px 7px;text-align:center}
+table.mx th:first-child,table.mx td:first-child{border-left:1px solid var(--line-soft)}
+table.mx thead th{
+  position:sticky;top:0;z-index:5;
+  background:var(--surface-2);color:var(--ink);font-weight:800;
+  border-top:1px solid var(--line-soft);
+  box-shadow:0 1px 0 var(--line);
+}
 table.mx tbody th{background:var(--surface-2);text-align:left;padding-left:10px;white-space:nowrap}
+.pool-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pool-select{
+  font:inherit;font-size:11.5px;font-weight:700;padding:4.5px 8px;
+  border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);
+  max-width:270px;
+}
 .mx-cell{cursor:pointer;transition:background .12s}
 .mx-cell:hover{background:rgba(37,99,235,.06)}
 .mx-self{background:var(--surface-2);color:var(--muted);font-size:11px}
@@ -445,10 +458,13 @@ body.force-landscape .modal-backdrop{
         </div>
         <div class="card">
           <div class="card-hd">
-            <h2>대상 HS코드 Pool별 수입국 세번·기본세율 비교 (총 12개 품목)</h2>
-            <span class="chip-note">대표 품목(8708.94) 및 부품 Pool 전체 (시뮬레이터 연동)</span>
+            <h2>세부 HS코드별 수입국 세번·기본세율 비교</h2>
+            <div class="pool-controls">
+              <select id="pool-filter" class="pool-select" aria-label="HS코드 Pool 선택"></select>
+              <span class="chip-note" id="pool-count"></span>
+            </div>
           </div>
-          <div class="matrix-scroll" id="products-container"></div>
+          <div class="matrix-scroll sticky-pool" id="products-container"></div>
         </div>
       </div>
     </section>
@@ -1016,20 +1032,30 @@ function renderModal(){
 
     rightContent = `${ftaCards}${otherRows}${gloss ? `<h3 style="margin-top:10px">역내산율 · 원산지 판정기준 용어 해설</h3><div class="gloss-grid">${gloss}</div>` : ""}`;
   } else if(subtab === "hs"){
-    rightContent = (DATA.products || []).map(p => {
-      const codes = (p.sub_codes && p.sub_codes[imp]) || [];
-      return `
-        <div style="margin-bottom:9px">
-          <div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:4px">
-            HS ${esc(p.hs6)} · ${esc(p.name)} <span style="font-weight:600;color:var(--muted)">(${esc(p.name_kr)})</span>
-          </div>
-          <table class="fta-tbl">
-            <thead><tr><th>${cImp.name} 수입 세번</th><th>품명·규격</th><th>기본세율</th><th>과세표준</th></tr></thead>
-            <tbody>${codes.map(sc => `<tr><td><strong>${esc(sc.code)}</strong></td><td>${esc(sc.desc)}</td><td><b>${esc(sc.mfn)}</b></td><td>${esc(sc.valuation)}</td></tr>`).join("")}</tbody>
-          </table>
-          ${p.note ? `<div style="font-size:10.5px;color:#b45309;margin-top:3px">※ ${esc(p.note)}</div>` : ""}
-        </div>`;
-    }).join("");
+    const prods = DATA.products || [];
+    const selHs = MODAL_STATE.hsFilter || "8708.94";
+    const shown = selHs === "all" ? prods : prods.filter(p => p.hs6 === selHs);
+    const opts = prods.map(p => `<option value="${esc(p.hs6)}" ${p.hs6 === selHs ? "selected" : ""}>${esc(p.hs6)} · ${esc(p.name_kr)}</option>`).join("") +
+      `<option value="all" ${selHs === "all" ? "selected" : ""}>전체 HS코드 Pool 보기 (${prods.length}종)</option>`;
+    rightContent = `
+      <div style="margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span style="font-size:11px;font-weight:800;color:var(--muted)">품목 선택:</span>
+        <select id="modal-hs-sel" class="pool-select" style="flex:1;min-width:180px">${opts}</select>
+      </div>` +
+      shown.map(p => {
+        const codes = (p.sub_codes && p.sub_codes[imp]) || [];
+        return `
+          <div style="margin-bottom:9px">
+            <div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:4px">
+              HS ${esc(p.hs6)} · ${esc(p.name)} <span style="font-weight:600;color:var(--muted)">(${esc(p.name_kr)})</span>
+            </div>
+            <table class="fta-tbl">
+              <thead><tr><th>${cImp.name} 수입 세번</th><th>품명·규격</th><th>기본세율</th><th>과세표준</th></tr></thead>
+              <tbody>${codes.map(sc => `<tr><td><strong>${esc(sc.code)}</strong></td><td>${esc(sc.desc)}</td><td><b>${esc(sc.mfn)}</b></td><td>${esc(sc.valuation)}</td></tr>`).join("")}</tbody>
+            </table>
+            ${p.note ? `<div style="font-size:10.5px;color:#b45309;margin-top:3px">※ ${esc(p.note)}</div>` : ""}
+          </div>`;
+      }).join("");
   } else {
     const usitc8708 = DATA.api_checks?.usitc?.["8708.94"];
     if(imp === "US" && usitc8708 && usitc8708.items && usitc8708.items.length){
@@ -1063,6 +1089,8 @@ function renderModal(){
   const body = document.getElementById("modal-body");
   body.innerHTML = leftHtml + rightHtml;
   body.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => { MODAL_STATE.subtab = b.getAttribute("data-st"); renderModal(); }));
+  const mhs = document.getElementById("modal-hs-sel");
+  if(mhs) mhs.addEventListener("change", () => { MODAL_STATE.hsFilter = mhs.value; renderModal(); });
   const goSim = document.getElementById("modal-go-sim");
   if(goSim) goSim.addEventListener("click", () => { closeModal(); document.getElementById("sim-exp").value = exp; document.getElementById("sim-imp").value = imp; switchTab("sim"); calcSim(); });
 }
@@ -1094,21 +1122,48 @@ function renderMatrix(){
   box.innerHTML = html;
   box.querySelectorAll(".mx-cell").forEach(td => td.addEventListener("click", () => openModal(td.getAttribute("data-imp"), td.getAttribute("data-exp"), "fta")));
 
-  let ph = `<table class="mx"><thead><tr><th>HS (6자리)</th><th>품목명</th>`;
-  imps.forEach(i => ph += `<th>${inlineFlagHtml(i)} ${DATA.countries[i].name}</th>`);
-  ph += `</tr></thead><tbody>`;
-  (DATA.products || []).forEach(p => {
-    ph += `<tr><td><b>${esc(p.hs6)}</b></td><td style="text-align:left"><b>${esc(p.name)}</b><br><span style="font-size:10.5px;color:var(--muted)">${esc(p.name_kr)}</span></td>`;
-    imps.forEach(i => {
-      const sc = (p.sub_codes?.[i] || [])[0];
-      ph += `<td class="mx-cell" data-imp="${i}" data-st="hs">${sc ? `<b>${esc(sc.code)}</b><br><span style="font-size:10.5px;color:#2563eb">${esc(sc.mfn)} (${esc(sc.valuation)})</span>` : "-"}</td>`;
+  const filterSel = document.getElementById("pool-filter");
+  const prods = DATA.products || [];
+  const cats = [...new Set(prods.map(p => p.category).filter(Boolean))];
+  const prevVal = filterSel.value || "primary";
+  filterSel.innerHTML =
+    `<option value="primary">대표 HS코드만 보기 (8708.94)</option>` +
+    `<option value="all">전체 HS코드 Pool 보기 (${prods.length}종 · 국가 틀고정)</option>` +
+    `<optgroup label="카테고리별 보기">` +
+      cats.map(cat => `<option value="cat:${esc(cat)}">[분류] ${esc(cat)}</option>`).join("") +
+    `</optgroup>` +
+    `<optgroup label="개별 HS코드 선택 (대표 + 선택품목 비교)">` +
+      prods.filter(p => !p.is_primary).map(p => `<option value="hs:${esc(p.hs6)}">${esc(p.hs6)} · ${esc(p.name_kr)}</option>`).join("") +
+    `</optgroup>`;
+  filterSel.value = [...filterSel.options].some(o => o.value === prevVal) ? prevVal : "primary";
+
+  function drawProductPool(){
+    const v = filterSel.value;
+    let list = prods;
+    if(v === "primary") list = prods.filter(p => p.is_primary);
+    else if(v.startsWith("cat:")) list = prods.filter(p => p.category === v.slice(4));
+    else if(v.startsWith("hs:")) list = prods.filter(p => p.is_primary || p.hs6 === v.slice(3));
+
+    document.getElementById("pool-count").textContent = `표시 ${list.length} / 전체 ${prods.length}종`;
+    let ph = `<table class="mx"><thead><tr><th>HS (6자리)</th><th>품목명 · 대상 세번</th>`;
+    imps.forEach(i => ph += `<th>${inlineFlagHtml(i)} ${DATA.countries[i].name}</th>`);
+    ph += `</tr></thead><tbody>`;
+    list.forEach(p => {
+      const hskTag = (p.hsk10 && p.hsk10.length) ? `<span style="font-size:10px;color:var(--muted)"> [${esc(p.hsk10.join(", "))}]</span>` : "";
+      ph += `<tr><td><b>${esc(p.hs6)}</b>${p.is_primary ? '<br><span class="badge-yes" style="margin-top:2px">대표</span>' : ""}</td><td style="text-align:left"><b>${esc(p.name)}</b>${hskTag}<br><span style="font-size:10.5px;color:var(--muted)">${esc(p.name_kr)}</span></td>`;
+      imps.forEach(i => {
+        const sc = (p.sub_codes?.[i] || [])[0];
+        ph += `<td class="mx-cell" data-imp="${i}" data-st="hs">${sc ? `<b>${esc(sc.code)}</b><br><span style="font-size:10.5px;color:#2563eb">${esc(sc.mfn)} (${esc(sc.valuation)})</span>` : "-"}</td>`;
+      });
+      ph += `</tr>`;
     });
-    ph += `</tr>`;
-  });
-  ph += `</tbody></table>`;
-  const pbox = document.getElementById("products-container");
-  pbox.innerHTML = ph;
-  pbox.querySelectorAll(".mx-cell").forEach(td => td.addEventListener("click", () => openModal(td.getAttribute("data-imp"), null, "hs")));
+    ph += `</tbody></table>`;
+    const pbox = document.getElementById("products-container");
+    pbox.innerHTML = ph;
+    pbox.querySelectorAll(".mx-cell").forEach(td => td.addEventListener("click", () => openModal(td.getAttribute("data-imp"), null, "hs")));
+  }
+  filterSel.onchange = drawProductPool;
+  drawProductPool();
 }
 
 /* ===== 3. 시뮬레이터 (다중 HS코드 지원) ===== */
