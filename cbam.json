@@ -1,0 +1,46 @@
+{
+  "as_of": "2026-12-22",
+  "premise": "실제 CN코드는 현재 판정 중입니다. 확정되는 CN코드에 맞춰 다시 계산하면 비용 값이 달라질 수 있습니다.",
+  "price_eur": 82.32,
+  "price_label": "2026년 3분기 CBAM 인증서 가격",
+  "factors": {"2027": 0.95, "2028": 0.9, "2029": 0.775, "2030": 0.515, "2031": 0.39, "2032": 0.265, "2033": 0.14, "2034": 0},
+  "markup": {"2027": 0.2, "2028": 0.3, "2029": 0.3, "2030": 0.3, "2031": 0.3, "2032": 0.3, "2033": 0.3, "2034": 0.3},
+  "exporters": ["KR", "MX", "CN", "IN", "US"],
+  "codes": [
+    {"cn": "7326 90 94", "metal": "steel", "material": "철강(탄소강) · 금형단조품", "name": "Articles of iron or steel, closed-die forged, n.e.s.", "name_kr": "그 밖의 형단조(금형단조) 철강제품", "use": "유니버설조인트 요크·스파이더 등 단조 부품의 소재·전구체 검토용", "route": "고로-전로(BF/BOF) 탄소강",
+     "dv": {"KR": 2.274, "MX": 2.67, "CN": 3.076, "IN": 4.91, "US": 1.33}, "bm": 1.629},
+    {"cn": "7326 19 90", "metal": "steel", "material": "철강(탄소강) · 형단조·스탬핑 반가공품", "name": "Closed-die forged or stamped, not further worked, n.e.s.", "name_kr": "형단조·스탬핑한 상태의 철강제품(추가 가공 전)", "use": "추가 가공 전 단조 소재 검토용", "route": "고로-전로(BF/BOF) 탄소강",
+     "dv": {"KR": 2.274, "MX": 2.67, "CN": 3.076, "IN": 4.91, "US": 1.33}, "bm": 1.629},
+    {"cn": "7207 11 14", "metal": "steel", "material": "비합금강(C<0.25%) · 반제품(빌릿)", "name": "Semi-finished products of iron or non-alloy steel", "name_kr": "철·비합금강 반제품(연속주조, 폭 130mm 이하)", "use": "단조용 빌릿", "route": "고로-전로(BF/BOF) 탄소강",
+     "dv": {"KR": 2.118, "MX": 2.74, "CN": 3.169, "IN": 4.27, "US": 1.39}, "bm": 1.364},
+    {"cn": "7214 99 31", "metal": "steel", "material": "비합금강(C<0.25%) · 열간압연 봉강(지름 80mm 이상)", "name": "Bars and rods, hot-rolled, circular, diameter >= 80 mm", "name_kr": "비합금강 열간압연 원형 봉", "use": "샤프트·단조용 일반강 봉재", "route": "고로-전로(BF/BOF) 탄소강",
+     "dv": {"KR": 2.118, "MX": 2.74, "CN": 3.169, "IN": 4.27, "US": 1.39}, "bm": 1.364},
+    {"cn": "7228 30 69", "metal": "steel", "material": "합금강 · 열간압연 봉강(지름 80mm 미만)", "name": "Bars and rods of other alloy steel, hot-rolled, diameter < 80 mm", "name_kr": "기타 합금강 열간압연 원형 봉", "use": "샤프트·피니언용 합금강 봉재", "route": "고로-전로(BF/BOF) 저합금강",
+     "dv": {"KR": 4.05, "MX": 3.71, "CN": 6.12, "IN": 7.3, "US": 3.64}, "bm": {"2027": 1.613, "2028": 1.446}},
+    {"cn": "7318 15 88", "metal": "steel", "material": "철강(탄소강) · 볼트류", "name": "Threaded screws and bolts of iron or steel", "name_kr": "철강제 나사·볼트", "use": "체결용 볼트", "route": "고로-전로(BF/BOF) 탄소강",
+     "dv": {"KR": 3.474, "MX": 2.9, "CN": 6.375, "IN": 5.72, "US": 2.58}, "bm": 1.364},
+    {"cn": "7616 99 90", "metal": "alu", "material": "알루미늄 · 기타 가공품", "name": "Other articles of aluminium", "name_kr": "그 밖의 알루미늄 제품", "use": "알루미늄 하우징·브래킷류", "route": "1차 알루미늄(K) 또는 2차 알루미늄(L) · 국가별 기본경로",
+     "dv": {"KR": 1.95, "MX": 1.86, "CN": 5.559, "IN": 4.126, "US": 2.73}, "bm_by_country": {"KR": 0.148, "MX": 0.148, "CN": 1.485, "IN": 1.485, "US": 1.485}}
+  ],
+  "downstream_note": "조향 부품 자체의 CN 8708 94 91(형단조강 부분품)·8708 94 99(기타 부분품)는 2028년 확대 대상으로 이사회안·의회안에 포함되어 있으나, 2026.12.01 잠정합의의 최종 품목 목록은 아직 확인되지 않았고 배출 기본값도 없습니다. 아래 수치는 투입 소재(전구체) 코드 기준의 추정입니다.",
+  "assumptions": [
+    "톤당 비용 = max(0, 기본배출계수 × (1+할증) − CBAM계수 × CBAM벤치마크) × 인증서 가격",
+    "할증: 2027년 20%, 2028년 이후 30% (철강·알루미늄)",
+    "부문간 보정계수(CSCF)는 1로 가정, 2031년 이후 벤치마크는 2028~30년 값 유지 가정",
+    "생산국에서 낸 탄소가격 공제, 연 50톤 면제기준, 실측 배출량은 반영하지 않음",
+    "톤 = 해당 CN코드 소재 중량 1톤. 폴란드(EU 역내)는 CBAM 대상이 아니라 제외"
+  ],
+  "sources": [
+    {"group": "CBAM", "title": "기본 배출계수 · 할증: 시행규정 (EU) 2026/1740", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32026R1740"},
+    {"group": "CBAM", "title": "CBAM 벤치마크 · 산식: 시행규정 (EU) 2025/2620", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R2620"},
+    {"group": "CBAM", "title": "CBAM 계수 연도별 일정 (벨기에 정부 기후포털)", "url": "https://climat.be/cbam-en/cbam-certificates/gradual-cbam-phase-in"},
+    {"group": "CBAM", "title": "2026년 3분기 인증서 가격 82.32€ (GMK Center, 2차 자료)", "url": "https://gmk.center/en/news/the-european-commission-has-announced-the-price-of-cbam-certificates-for-q3-2026/"},
+    {"group": "CBAM", "title": "하류제품 확대 잠정합의 (유럽의회 보도자료)", "url": "https://www.europarl.europa.eu/pdfs/news/expert/2026/12/press_release/20261125IPR49090/20261125IPR49090_en.pdf"},
+    {"group": "CBAM", "title": "확대 품목: 이사회안 (8708 94 포함)", "url": "https://data.consilium.europa.eu/doc/document/ST-10423-2026-INIT/en/pdf"},
+    {"group": "CBAM", "title": "확대 품목: 유럽의회안 (8708 94 포함)", "url": "https://www.europarl.europa.eu/doceo/document/TA-10-2026-0276_EN.html"},
+    {"group": "인도", "title": "IGST 18% (GST Council 보도자료, 2025.09)", "url": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf"},
+    {"group": "인도", "title": "EU-인도 FTA 장별 요약 (EU 집행위)", "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/memo-eu-india-free-trade-agreement-chapter-chapter-summary_en"},
+    {"group": "인도", "title": "미-인도 잠정 BTA 발표 (인도 상공부·PIB, 2026.12.15)", "url": "https://www.commerce.gov.in/files/2026-12/India%E2%80%93United%20States%20Interim%20Bilateral%20Trade%20Agreement.pdf"}
+  ],
+  "unverified": "인도 BCD 15%·SWS·한-인도 CEPA 및 APTA 양허제외는 이번에 공식 원문으로 확인하지 못했습니다. 실제 통관서류(Bill of Entry)로 확인이 필요합니다."
+}

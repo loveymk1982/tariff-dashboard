@@ -133,7 +133,12 @@ body.force-landscape .exit-hdr-btn{display:inline-flex;align-items:center;gap:3p
   padding:5px 10px;font-size:11.5px;font-weight:700;
   align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;
 }
+.pb-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.pb-l1,.pb-l2{white-space:nowrap;overflow:hidden}
+.pb-l1{font-size:clamp(8.5px,2.75vw,12.5px);letter-spacing:-.3px}
+.pb-l2{font-size:clamp(8.5px,2.6vw,11.5px);color:#fde68a;font-weight:600}
 .portrait-banner button{
+  flex-shrink:0;
   appearance:none;border:0;background:#F7B230;color:#0f172a;
   font:inherit;font-size:11px;font-weight:800;
   padding:4.5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;
@@ -151,6 +156,13 @@ body.force-landscape .exit-hdr-btn{display:inline-flex;align-items:center;gap:3p
   body:not(.force-landscape) .nav-tabs{width:100%;justify-content:flex-start;gap:4px;padding-bottom:1px}
   body:not(.force-landscape) .tab-btn{padding:4.5px 9px;font-size:11.5px}
   body:not(.force-landscape) .tab-btn svg{display:none}
+}
+@media (orientation: portrait) and (max-width: 440px){
+  body:not(.force-landscape) header{padding-left:7px;padding-right:7px}
+  body:not(.force-landscape) .nav-tabs{gap:2px}
+  body:not(.force-landscape) .tab-btn{padding:4.5px 6px;font-size:11px}
+  body:not(.force-landscape) .icon-btn{width:22px}
+  body:not(.force-landscape) .tab-btn{padding:4.5px 5px;letter-spacing:-.3px}
 }
 
 /* 강제 가로 전체화면: 글자 가림 제거 + 내부 스크롤 완전 지원 */
@@ -228,19 +240,20 @@ main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 16px max(8px
 }
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%}
 .map-zoom-ctrls{
-  position:absolute;bottom:8px;right:8px;z-index:12;
-  display:flex;align-items:center;gap:3px;
-  background:rgba(15,35,74,.86);backdrop-filter:blur(4px);
-  padding:3px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 2px 8px rgba(0,0,0,.22);
+  position:absolute;bottom:5px;right:5px;z-index:12;
+  display:flex;align-items:center;gap:2px;
+  background:var(--card-bg);backdrop-filter:blur(4px);
+  padding:2px;border-radius:6px;border:1px solid var(--line);
+  box-shadow:0 1px 4px rgba(15,23,42,.14);opacity:.92;
 }
 .map-zoom-ctrls button{
-  appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;
-  font:inherit;font-size:12px;font-weight:900;min-width:24px;height:23px;
-  border-radius:5px;cursor:pointer;padding:0 6px;
+  appearance:none;border:0;background:var(--surface-2);color:var(--ink-2);
+  font:inherit;font-size:11px;line-height:1;font-weight:800;min-width:20px;height:19px;
+  border-radius:4px;cursor:pointer;padding:0 4px;
 }
-.map-zoom-ctrls button:hover{background:rgba(255,255,255,.28)}
-.map-zoom-ctrls .zm-lbl{font-size:10px;font-weight:800;color:#fde68a;padding:0 4px;min-width:34px;text-align:center}
+.map-zoom-ctrls button:hover{background:var(--line-soft)}
+.map-zoom-ctrls .zm-lbl{font-size:9px;font-weight:800;color:var(--brand-2);padding:0 1px;min-width:28px;text-align:center}
+html[data-theme="dark"] .map-zoom-ctrls .zm-lbl{color:#93c5fd}
 
 @media (max-height: 520px) and (orientation: landscape){
   :root{--hdr-h:35px}
@@ -314,6 +327,12 @@ table.mx thead th.mx-corner{
 .mx-zoom-bar button:hover{background:var(--line-soft)}
 .mx-zoom-bar .mzl{font-size:10.5px;font-weight:800;color:var(--brand-2);min-width:34px;text-align:center}
 .mx-zoom-stage{transform-origin:0 0;display:inline-block;min-width:100%}
+/* 매트릭스·세부 HS 표: 첫 열(A)과 전체 폭(B) 동일 */
+#matrix-container{border:1px solid var(--line-soft);border-radius:8px}
+table.mx.mx-fixed{table-layout:fixed;width:100%;min-width:960px}
+table.mx.mx-fixed col.c-a{width:112px}
+table.mx.mx-fixed col.c-tax{width:118px}
+table.mx.mx-fixed col.c-name{width:25%}
 table.mx tbody th{background:var(--surface-2);text-align:left;padding-left:10px;white-space:nowrap}
 .pool-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pool-select{
@@ -391,7 +410,12 @@ body.force-landscape .info-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr
 .news-item a{color:#2563eb;text-decoration:none;font-weight:700;font-size:11px;margin-left:4px}
 .fx-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .fx-pill{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:700}
-.api-tbl{width:100%;min-width:460px;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.api-tbl{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;margin-top:6px}
+.api-tbl col.c-hts{width:26%}.api-tbl col.c-gen{width:18%}.api-tbl col.c-spc{width:29%}.api-tbl col.c-desc{width:27%}
+.api-tbl th,.api-tbl td{padding-left:4px!important;padding-right:4px!important}
+.api-tbl td{overflow-wrap:anywhere;vertical-align:top}
+.api-tbl th{overflow-wrap:anywhere}
+@media (max-width:420px){.api-tbl{font-size:10px}}
 .api-tbl th,.api-tbl td{border:1px solid var(--line-soft);padding:5px 6px;text-align:left}
 .api-tbl th{background:var(--surface-2);color:var(--ink)}
 
@@ -483,6 +507,27 @@ body.force-landscape .modal-backdrop{
   padding:4px 2px 2px;letter-spacing:.2px;text-align:left;
 }
 html[data-theme="dark"] .cp-mark{color:#94a3b8}
+.trade-flag{display:block;width:max-content;margin:3px auto 0;font-size:9px;font-weight:800;padding:0 6px;border-radius:8px;background:var(--l-bg);color:var(--l-tx);border:1px solid var(--l-bd)}
+.cbam-warn{padding:8px 10px;border-radius:8px;background:var(--c-bg);border:1.5px solid var(--c-bd);color:var(--c-tx);font-size:12px;font-weight:800;line-height:1.45;margin-bottom:8px;word-break:keep-all}
+.cbam-warn-sub{font-size:10.8px;font-weight:600;margin-top:4px}
+.cbam-ctrls{display:grid;grid-template-columns:2.4fr repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+@media (max-width:640px){body:not(.force-landscape) .cbam-ctrls{grid-template-columns:1fr 1fr}body:not(.force-landscape) .cbam-ctrls .wide{grid-column:1/-1}}
+.mat-card{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 11px;border-radius:8px;border:1px solid var(--line);border-left:5px solid var(--mc);background:var(--surface-2);margin-bottom:8px;font-size:11.5px;color:var(--ink-2);line-height:1.45}
+.mat-tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;color:#fff;background:var(--mc)}
+.mat-steel{--mc:#475569}.mat-alu{--mc:#0e7490}
+.cbam-tbl{width:100%;min-width:620px;border-collapse:collapse;font-size:12px}
+.cbam-tbl th,.cbam-tbl td{border:1px solid var(--line-soft);padding:6px 5px;text-align:right;white-space:nowrap}
+.cbam-tbl th{background:var(--surface-2);color:var(--ink);text-align:center}
+.cbam-tbl th small{display:block;font-size:9.5px;color:var(--muted);font-weight:700}
+.cbam-tbl td:first-child,.cbam-tbl th:first-child{text-align:left;position:sticky;left:0;background:var(--surface-2)}
+.cbam-codes td,.cbam-codes th{text-align:left;white-space:normal}
+.cbam-codes tbody tr{cursor:pointer}
+.cbam-codes tr.on td{background:var(--l-bg)}
+.cbam-codes td:first-child{white-space:nowrap}
+.src-body{overflow-y:auto;padding:12px 14px;font-size:12px;line-height:1.55;color:var(--ink-2)}
+.src-body h4{margin:8px 0 4px;color:var(--ink)}
+.src-body ul{margin:0;padding-left:18px}
+.src-body a{color:#2563eb;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -511,6 +556,10 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
         <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
         통상·API
       </button>
+      <button class="tab-btn" data-tab="cbam" type="button">
+        <svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.7-1.5A5 5 0 0 0 7 19z"/></svg>
+        CBAM
+      </button>
       <button class="icon-btn" id="theme-btn" type="button" title="라이트/다크 테마 전환">
         <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
@@ -522,7 +571,7 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
   </header>
 
   <div class="portrait-banner">
-    <span>가로 화면에 최적화된 임원 보고용 대시보드입니다</span>
+    <span class="pb-text"><span class="pb-l1">가로 화면에 최적화된 임원 보고용 대시보드입니다</span><span class="pb-l2">매트릭스, 시뮬레이터는 세로 화면 최적화</span></span>
     <button id="enter-rotate-btn" type="button">↻ 가로 전체화면</button>
   </div>
 
@@ -649,6 +698,34 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
       </div>
     </section>
 
+    <!-- 5. CBAM 톤당 비용 뷰 -->
+    <section id="view-cbam" class="view-panel">
+      <div class="panel-wrap">
+        <div class="card">
+          <div class="card-hd">
+            <h2>EU CBAM 톤당 비용 (CN코드·재질별, 2027~2034)</h2>
+            <button class="subtab" id="src-btn" type="button">ⓘ 출처·산식</button>
+          </div>
+          <div class="cbam-warn" id="cbam-premise"></div>
+          <div class="cbam-ctrls">
+            <div class="field wide"><label for="cbam-cn">CN코드 (재질)</label><select id="cbam-cn"></select></div>
+            <div class="field"><label for="cbam-ton">중량(톤)</label><input id="cbam-ton" type="number" min="0" step="1" value="1"></div>
+            <div class="field"><label for="cbam-price">인증서 가격(€/tCO₂)</label><input id="cbam-price" type="number" min="0" step="0.01"></div>
+            <div class="field"><label for="cbam-fx">환율(원/€)</label><input id="cbam-fx" type="number" min="0" step="0.1"></div>
+            <div class="field"><label for="cbam-unit">표시 단위</label><select id="cbam-unit"><option value="krw">만원</option><option value="eur">€</option></select></div>
+          </div>
+          <div id="cbam-material"></div>
+          <div class="table-scroll" id="cbam-table"></div>
+          <div class="chip-note" id="cbam-foot" style="margin-top:6px"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h2>CN코드별 재질 식별표</h2><span class="chip-note">행을 누르면 위 표가 바뀝니다</span></div>
+          <div class="table-scroll" id="cbam-codes"></div>
+        </div>
+        <div class="cp-mark">Copyright © YMK</div>
+      </div>
+    </section>
+
     <!-- 4. 통상·API 정보 뷰 -->
     <section id="view-info" class="view-panel">
       <div class="panel-wrap">
@@ -659,6 +736,8 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
               <span class="chip-note" id="info-updated"></span>
             </div>
             <ul class="news-list" id="notes-list"></ul>
+            <h3 style="font-size:13px;color:var(--ink);margin:12px 0 6px">인도 통상 타임라인 (발효 전 모니터링)</h3>
+            <ul class="news-list" id="timeline-list"></ul>
             <h3 style="font-size:13px;color:var(--ink);margin:12px 0 6px">최신 자동차·관세·CBAM·FTA 뉴스 (자동 수집)</h3>
             <ul class="news-list" id="news-list"></ul>
           </div>
@@ -695,6 +774,17 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
     </div>
     <div class="exporter-bar" id="modal-exporters"></div>
     <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- 출처·산식 팝업 -->
+<div class="modal-backdrop" id="src-bg" role="dialog" aria-modal="true" aria-label="출처와 산식">
+  <div class="modal" style="width:min(640px,100%)">
+    <div class="modal-head">
+      <div class="modal-title">출처 · 산식 · 가정</div>
+      <button class="modal-close" id="src-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="src-body" id="src-body"></div>
   </div>
 </div>
 
@@ -922,7 +1012,7 @@ function renderMap(){
     <g filter="url(#card-shadow)">
       ${cardFrame(546, 12, 356, 120, "폴란드 · EU 수입  ·  NNP", "CIF · 인도-EU FTA 시 0%", "#1d4ed8")}
       ${renderExecRateRow("PL", plExps, 558, 50, 56)}
-      <g class="cbam-btn" data-imp="PL" data-subtab="cbam">
+      <g class="cbam-btn" data-goto="cbam">
         <rect x="840" y="48" width="52" height="74" rx="7" fill="${dk ? "#172554" : "#0f234a"}" stroke="#38bdf8" stroke-width="1.2"/>
         <text x="866" y="65" font-size="9.5" font-weight="900" letter-spacing="0.4" fill="#7dd3fc" text-anchor="middle">CBAM</text>
         <circle cx="866" cy="87" r="11.5" fill="#ffffff"/>
@@ -957,12 +1047,13 @@ function renderMap(){
   connectors.push(renderConnector(898, 303, 718, 464, 898, 412, "#d97706", "INDIA", -64, -10, "IN"));
   cards.push(`
     <g filter="url(#card-shadow)">
-      ${cardFrame(522, 464, 372, 176, "인도 수입  ·  NNI", "CIF · IGST 환급 제외 실효 16.5%", "#c2410c")}
+      ${cardFrame(522, 464, 372, 176, "인도 수입  ·  NNI", "CIF · 실효 16.5% · '26.12.22", "#c2410c")}
       ${renderExecRateRow("IN", inExps, 542, 502, 68)}
       <g class="hub-click" data-imp="IN">
         <rect x="534" y="586" width="348" height="44" rx="6" fill="${dk ? "rgba(234,88,12,.14)" : "#f8fafc"}" stroke="${dk ? "#7c2d12" : "#e2e8f0"}" stroke-width="1"/>
-        <text x="544" y="604" font-size="10.2" font-weight="800" fill="${dk ? "#f1f5f9" : "#0f172a"}">BCD(기본) 15% + SWS(사회보장) 1.5% = 실효 16.5%</text>
-        <text x="544" y="620" font-size="9.6" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">IGST(부가세) 20.97% 별도(총 37.5%, 환급대상) · CEPA/APTA 제외</text>
+        <text x="544" y="600" font-size="9.8" font-weight="800" fill="${dk ? "#f1f5f9" : "#0f172a"}">BCD(기본) 15% + SWS(사회보장) 1.5% = 실효 16.5%</text>
+        <text x="544" y="613" font-size="8.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">IGST(18%, 2025.09 개편) 20.97% 별도 (총 37.47%, 환급대상)</text>
+        <text x="544" y="625" font-size="8.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">인도 세번 8708 94 00 · CEPA/APTA 제외(확인 필요)</text>
       </g>
     </g>
   `);
@@ -1171,6 +1262,7 @@ function renderExecRateRow(impCode, expList, startX, startY, stepX){
         <rect class="flag-ring" x="${x}" y="${startY + 10}" width="40" height="27" rx="3" fill="none" stroke="transparent"/>
         <rect class="rate-box" x="${x + 20 - boxW/2}" y="${startY + 43}" width="${boxW}" height="24" rx="5.5" fill="${st.bg}" stroke="${st.bd}" stroke-width="1.2" ${st.dash ? 'stroke-dasharray="3.5 2"' : ''}/>
         <text x="${x + 20}" y="${startY + 59}" font-size="${label.length >= 6 ? "10" : "12"}" font-weight="900" fill="${st.tx}" text-anchor="middle">${esc(label)}</text>
+        ${r.trade_flag ? `<g><title>${esc(r.trade_flag.tip)}</title><rect x="${x - 7}" y="${startY + 69}" width="54" height="13" rx="6.5" fill="${dk ? "#1e3a5f" : "#eff6ff"}" stroke="#3b82f6" stroke-width="0.8"/><text x="${x + 20}" y="${startY + 78.3}" font-size="8" font-weight="800" fill="${dk ? "#93c5fd" : "#1d4ed8"}" text-anchor="middle">${esc(r.trade_flag.label)}</text></g>` : ""}
       </g>
     `;
   }).join("");
@@ -1223,6 +1315,7 @@ function renderModal(){
         </div>
       </div>
 
+      ${route.trade_flag ? `<div class="cbam-box" style="margin:0 0 8px"><strong>${esc(route.trade_flag.label)}:</strong> ${esc(route.trade_flag.tip)}</div>` : ""}
       ${route.rvc_summary ? `<div class="rvc-banner">✓ 역내산율 · 원산지 전제: ${esc(route.rvc_summary)}</div>` : ""}
 
       <div class="kv-grid">
@@ -1342,7 +1435,9 @@ function applyMatrixZoom(s){
   const box = document.getElementById("matrix-container");
   const stg = box?.querySelector(".mx-zoom-stage");
   const sizer = box?.querySelector(".mx-zoom-sizer");
-  if(stg && sizer){
+  if(stg && sizer && box.clientWidth){
+    sizer.style.width = "";
+    stg.style.width = Math.max(960, box.clientWidth) + "px";
     stg.style.transform = `scale(${MX_SCALE.toFixed(3)})`;
     const bw = stg.offsetWidth || 660;
     const bh = stg.offsetHeight || 320;
@@ -1356,7 +1451,7 @@ function applyMatrixZoom(s){
 function renderMatrix(){
   const exps = ["KR", "US", "MX", "PL", "IN", "CN"];
   const imps = ["US", "PL", "CN", "MX", "IN", "KR"];
-  let html = `<div class="mx-zoom-sizer" style="position:relative;overflow:hidden"><div class="mx-zoom-stage"><table class="mx"><thead><tr><th class="mx-corner">수입국/수출국</th>`;
+  let html = `<div class="mx-zoom-sizer" style="position:relative;overflow:hidden"><div class="mx-zoom-stage"><table class="mx mx-fixed"><colgroup><col class="c-a">${"<col>".repeat(exps.length)}<col class="c-tax"></colgroup><thead><tr><th class="mx-corner">수입국/수출국</th>`;
   exps.forEach(e => html += `<th>${inlineFlagHtml(e)} ${DATA.countries[e].name}</th>`);
   html += `<th>과세표준 / 세번</th></tr></thead><tbody>`;
   imps.forEach(i => {
@@ -1367,7 +1462,7 @@ function renderMatrix(){
       else {
         const r = imp.routes[e];
         html += `<td class="mx-cell" data-imp="${i}" data-exp="${e}">
-          <span class="rate-tag bg-${r.status}">${esc(r.display_rate)}</span>
+          <span class="rate-tag bg-${r.status}">${esc(r.display_rate)}</span>${r.trade_flag ? `<span class="trade-flag" title="${esc(r.trade_flag.tip)}">${esc(r.trade_flag.label)}</span>` : ""}
           <span class="mx-sub">${esc(r.composition)}</span>
         </td>`;
       }
@@ -1403,7 +1498,7 @@ function renderMatrix(){
     else if(v.startsWith("hs:")) list = prods.filter(p => p.is_primary || p.hs6 === v.slice(3));
 
     document.getElementById("pool-count").textContent = `표시 ${list.length} / 전체 ${prods.length}종`;
-    let ph = `<table class="mx"><thead><tr><th>HS (6자리)</th><th>품목명 · 대상 세번</th>`;
+    let ph = `<table class="mx mx-fixed"><colgroup><col class="c-a"><col class="c-name">${"<col>".repeat(imps.length)}</colgroup><thead><tr><th>HS (6자리)</th><th>품목명 · 대상 세번</th>`;
     imps.forEach(i => ph += `<th>${inlineFlagHtml(i)} ${DATA.countries[i].name}</th>`);
     ph += `</tr></thead><tbody>`;
     list.forEach(p => {
@@ -1499,7 +1594,7 @@ function resolveSimRates(exp, imp, hs6){
     } else if(imp === "PL"){
       if(exp === "KR"){ ftaTag = "한-EU FTA 반영"; nonFtaPct = 4.5; nonFtaNote = "FTA 미반영 시 EU MFN 4.5%"; }
       else if(exp === "MX"){ ftaTag = "EU-멕시코 FTA 반영"; nonFtaPct = 4.5; nonFtaNote = "FTA 미반영 시 EU MFN 4.5%"; }
-      else if(exp === "IN"){ ftaPct = 0.0; ftaTag = "인도-EU FTA 적용 시"; nonFtaPct = 4.5; nonFtaNote = "현행 / FTA 미반영 시 EU MFN 4.5%"; }
+      else if(exp === "IN"){ ftaPct = 0.0; ftaTag = "인도-EU FTA 발효 가정(미발효)"; nonFtaPct = 4.5; nonFtaNote = "현행 / FTA 미반영 시 EU MFN 4.5%"; }
       else { ftaTag = "FTA 미체결 (MFN)"; nonFtaPct = 4.5; nonFtaNote = "EU 기본세율(MFN) 4.5%"; }
     } else if(imp === "CN"){
       ftaTag = (exp === "KR") ? "FTA 양허제외 (MFN)" : "FTA 미체결 (MFN)";
@@ -1512,7 +1607,7 @@ function resolveSimRates(exp, imp, hs6){
         : "2026 LIGIE 비FTA(한·중·인) 인상세율 15~35% (IMMEX·PROSEC 미적용 내수전환 시)";
     } else if(imp === "IN"){
       ftaTag = (exp === "KR" || exp === "CN") ? "CEPA·APTA 제외 (실효)" : "FTA 미체결 (실효)";
-      nonFtaPct = 16.5; nonFtaNote = "BCD 15% + SWS 1.5% = 16.5% (환급대상 IGST 포함 총 37.5%)";
+      nonFtaPct = 16.5; nonFtaNote = "BCD 15% + SWS 1.5% = 16.5% (환급대상 IGST 포함 총 37.47%)";
     } else if(imp === "KR"){
       if(exp === "US"){ ftaTag = "한-미 FTA 반영"; nonFtaPct = 8.0; nonFtaNote = "FTA 미반영 시 한국 MFN 8.0%"; }
       else if(exp === "PL"){ ftaTag = "한-EU FTA 반영"; nonFtaPct = 8.0; nonFtaNote = "FTA 미반영 시 한국 MFN 8.0%"; }
@@ -1693,6 +1788,18 @@ function calcSim(){
     </div>
   `;
 
+  // 인도 수입: IGST 18% = (CIF + BCD + SWS) × 0.18, 자동차부품(HS 8708) 기준
+  if(imp === "IN" && hs6.startsWith("8708")){
+    const igstPct = (100 + appliedPct) * 0.18;
+    const totalPct = appliedPct + igstPct;
+    kpiEl.innerHTML += `
+      <div class="sim-kpi" style="grid-column:1/-1">
+        <div class="k-lb">인도 통관세 합계 <span class="k-badge">IGST 18% · 환급대상</span></div>
+        <div class="k-vl">${totalPct.toFixed(2)}% · ${numFmt(amt * totalPct / 100, cur === "KRW" ? 0 : 1)} ${cur}</div>
+        <div class="k-sub">BCD 15% + SWS 1.5% = ${appliedPct}% (${numFmt(amt * appliedPct / 100, cur === "KRW" ? 0 : 1)} ${cur}) · IGST ${igstPct.toFixed(2)}% (${numFmt(amt * igstPct / 100, cur === "KRW" ? 0 : 1)} ${cur})</div>
+      </div>`;
+  }
+
   valNote.innerHTML = `<strong>과세표준 (${esc(res.valDisp)}):</strong> ${esc(impObj.valuation_desc)}` +
     `<br><strong>품목·원산지 전제:</strong> ${esc(res.rvcSummary)}` +
     (!res.isPrimary && res.prod?.note ? `<br><span style="color:#b45309">※ ${esc(res.prod.note)}</span>` : "");
@@ -1700,6 +1807,75 @@ function calcSim(){
   detEl.innerHTML = res.breakdown.map(b => `<li><b>${esc(b.label)}:</b> ${esc(b.value)}</li>`).join("") +
     res.ftaList.map(f => `<li><b>${esc(f.name)}:</b> ${f.signed ? "체결" : "미체결"} / ${esc(f.rate)} / 기준: ${esc(f.origin_rule)}${f.rvc_req ? " (" + esc(f.rvc_req) + ")" : ""}</li>`).join("");
 }
+
+/* ===== 5. CBAM 톤당 비용 ===== */
+let CBAM = null;
+const cbamBm = (c, ex, y) => c.bm_by_country ? c.bm_by_country[ex] : (typeof c.bm === "number" ? c.bm : c.bm[y >= 2028 ? "2028" : "2027"]);
+const cbamEurPerTon = (c, ex, y, price) => Math.max(0, c.dv[ex] * (1 + CBAM.markup[y]) - CBAM.factors[y] * cbamBm(c, ex, y)) * price;
+const matTag = c => `<span class="mat-tag mat-${c.metal}">${c.metal === "alu" ? "알루미늄" : "철강"}</span>`;
+
+function drawCbam(){
+  if(!CBAM) return;
+  const c = CBAM.codes[document.getElementById("cbam-cn").selectedIndex] || CBAM.codes[0];
+  const val = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+  const ton = val("cbam-ton"), price = val("cbam-price"), fx = val("cbam-fx");
+  const isKrw = document.getElementById("cbam-unit").value === "krw";
+  const years = Object.keys(CBAM.factors);
+  const bmTxt = c.bm_by_country ? "1차(K) 1.485 / 2차(L) 0.148" : (typeof c.bm === "number" ? c.bm : `${c.bm["2027"]} ('27) → ${c.bm["2028"]} ('28~)`);
+
+  document.getElementById("cbam-material").innerHTML = `
+    <div class="mat-card mat-${c.metal}">
+      <div>${matTag(c)} <b style="font-size:14px;color:var(--ink)">CN ${esc(c.cn)}</b></div>
+      <div><b>재질·형태:</b> ${esc(c.material)}</div>
+      <div><b>품명:</b> ${esc(c.name_kr)} (${esc(c.name)})</div>
+      <div><b>용도:</b> ${esc(c.use)}</div>
+      <div><b>생산경로:</b> ${esc(c.route)} · <b>벤치마크:</b> ${esc(bmTxt)}</div>
+    </div>`;
+
+  document.getElementById("cbam-table").innerHTML = `<table class="cbam-tbl"><thead><tr><th>수출국<small>기본계수 tCO₂/t</small></th>` +
+    years.map(y => `<th>'${y.slice(2)}<small>계수 ${+(CBAM.factors[y] * 100).toFixed(1)}%</small></th>`).join("") + `</tr></thead><tbody>` +
+    CBAM.exporters.map(ex => `<tr><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b> (${c.dv[ex].toFixed(3)})</td>` +
+      years.map(y => {
+        const eur = cbamEurPerTon(c, ex, y, price) * ton;
+        return `<td>${isKrw ? numFmt(eur * fx / 10000, 1) : numFmt(eur, 0)}</td>`;
+      }).join("") + `</tr>`).join("") + `</tbody></table>`;
+
+  document.getElementById("cbam-foot").textContent =
+    `${numFmt(ton, ton % 1 ? 2 : 0)}톤 기준 · 단위 ${isKrw ? "만원" : "€"} · '27년은 현행 대상 철강·알루미늄 품목 기준이며 조향 부품(8708 94)은 '28년부터 확대 예정`;
+  document.querySelectorAll("#cbam-codes tbody tr").forEach((tr, i) => tr.classList.toggle("on", CBAM.codes[i] === c));
+}
+
+function initCbam(){
+  if(!CBAM) return;
+  document.getElementById("cbam-premise").innerHTML = `⚠ ${esc(CBAM.premise)}<div class="cbam-warn-sub">${esc(CBAM.downstream_note)}</div>`;
+  const sel = document.getElementById("cbam-cn");
+  const keep = Math.max(0, sel.selectedIndex);
+  sel.innerHTML = CBAM.codes.map(c => `<option>${esc(c.cn)} · ${esc(c.material)}</option>`).join("");
+  sel.selectedIndex = keep;
+  const price = document.getElementById("cbam-price"), fxEl = document.getElementById("cbam-fx");
+  if(!price.value) price.value = CBAM.price_eur;
+  const r = DATA.fx?.rates;
+  if(!fxEl.value) fxEl.value = r?.KRW && r?.EUR ? (r.KRW / r.EUR).toFixed(1) : 1435;
+
+  document.getElementById("cbam-codes").innerHTML = `<table class="cbam-tbl cbam-codes"><thead><tr><th>CN코드</th><th>재질</th><th>재질·형태</th><th>품명</th></tr></thead><tbody>` +
+    CBAM.codes.map(c => `<tr><td><b>${esc(c.cn)}</b></td><td>${matTag(c)}</td><td>${esc(c.material)}</td><td>${esc(c.name_kr)}</td></tr>`).join("") + `</tbody></table>`;
+  document.querySelectorAll("#cbam-codes tbody tr").forEach((tr, i) => tr.addEventListener("click", () => { sel.selectedIndex = i; drawCbam(); }));
+
+  const groups = [...new Set(CBAM.sources.map(s => s.group))];
+  document.getElementById("src-body").innerHTML =
+    `<h4>산식·가정 (${esc(CBAM.price_label)} ${esc(CBAM.price_eur)}€)</h4><ul>${CBAM.assumptions.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` +
+    groups.map(g => `<h4>${esc(g)} 출처</h4><ul>${CBAM.sources.filter(s => s.group === g).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join("")}</ul>`).join("") +
+    `<h4>확인 필요</h4><p style="margin:0">${esc(CBAM.unverified)}</p><p>기준일: ${esc(CBAM.as_of)}</p>`;
+  drawCbam();
+}
+["cbam-cn", "cbam-ton", "cbam-price", "cbam-fx", "cbam-unit"].forEach(id => {
+  document.getElementById(id).addEventListener("input", drawCbam);
+  document.getElementById(id).addEventListener("change", drawCbam);
+});
+document.getElementById("src-btn").addEventListener("click", () => document.getElementById("src-bg").classList.add("open"));
+document.getElementById("src-close").addEventListener("click", () => document.getElementById("src-bg").classList.remove("open"));
+document.getElementById("src-bg").addEventListener("click", e => { if(e.target.id === "src-bg") e.target.classList.remove("open"); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") document.getElementById("src-bg").classList.remove("open"); });
 
 /* ===== 4. 통상·API 정보 ===== */
 function renderInfo(){
@@ -1709,6 +1885,8 @@ function renderInfo(){
   document.getElementById("news-list").innerHTML = briefs.length
     ? briefs.map(b => `<li class="news-item"><span class="news-tag">${esc(b.tag || "통상")}</span>${esc(b.summary)}<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">[${esc(b.source || "기사")}]</a></li>`).join("")
     : `<li class="news-item">수집된 최신 통상 기사가 아직 없습니다.</li>`;
+
+  document.getElementById("timeline-list").innerHTML = (DATA.trade_timeline || []).map(t => `<li class="news-item"><span class="news-tag">${esc(t.date)}</span>${esc(t.text)}<a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">[${esc(t.source)}]</a></li>`).join("");
 
   const r = DATA.fx?.rates || {};
   const pairs = [
@@ -1724,8 +1902,8 @@ function renderInfo(){
   const u = DATA.api_checks?.usitc?.["8708.94"];
   const ubox = document.getElementById("usitc-box");
   if(u && u.items && u.items.length){
-    ubox.innerHTML = `<table class="api-tbl"><thead><tr><th>HTS 세번</th><th>General(MFN)</th><th>Special(FTA)</th><th>설명</th></tr></thead><tbody>` +
-      u.items.slice(0, 7).map(it => `<tr><td><b>${esc(it.htsno)}</b></td><td>${esc(it.general)}</td><td>${esc(it.special)}</td><td>${esc(it.description)}</td></tr>`).join("") +
+    ubox.innerHTML = `<table class="api-tbl"><colgroup><col class="c-hts"><col class="c-gen"><col class="c-spc"><col class="c-desc"></colgroup><thead><tr><th>HTS 세번</th><th>General(MFN)</th><th>Special(FTA)</th><th>설명</th></tr></thead><tbody>` +
+      u.items.slice(0, 7).map(it => `<tr><td><b>${esc(it.htsno)}</b></td><td>${esc(it.general)}</td><td>${esc(it.special).replace(/,/g, ",<wbr>")}</td><td>${esc(it.description)}</td></tr>`).join("") +
       `</tbody></table><div style="font-size:10.5px;color:var(--muted);margin-top:4px">출처: ${esc(u.source)} · 조회: ${esc(u.checked_at)}</div>`;
   } else {
     ubox.innerHTML = `<div class="note-box">USITC HTS API 조회 결과가 없거나 오프라인 상태입니다.</div>`;
@@ -1846,6 +2024,7 @@ document.getElementById("exit-rotate-btn").addEventListener("click", async () =>
 });
 // 사용자가 폰을 실제로 가로로 돌리면 CSS 강제 회전을 자동 해제(이중 회전 방지)
 window.addEventListener("resize", () => {
+  applyMatrixZoom(MX_SCALE);
   if(window.innerWidth > window.innerHeight && document.body.classList.contains("force-landscape")){
     document.body.classList.remove("force-landscape");
     resetMapZoom();
@@ -1876,6 +2055,7 @@ async function loadData(){
       DATA.countries = c.countries || DATA.countries;
       DATA.products = c.products || DATA.products;
       DATA.importers = c.importers || DATA.importers;
+      if(c.trade_timeline) DATA.trade_timeline = c.trade_timeline;
       if(Array.isArray(c.notes) && c.notes.length) DATA.notes = c.notes;
       if(Array.isArray(c.manual_brief) && c.manual_brief.length) DATA.manual_brief = c.manual_brief;
     }
@@ -1890,6 +2070,7 @@ async function loadData(){
     renderMatrix();
     initSim();
     renderInfo();
+    try{ const r4 = await fetch("cbam.json" + q, { cache: "no-store" }); if(r4.ok){ CBAM = await r4.json(); initCbam(); } }catch(e){ console.error(e); }
   }catch(err){
     console.error(err);
     document.getElementById("sub-meta").textContent = "⚠ 데이터를 불러오지 못했습니다. 새로고침을 눌러 주세요.";
