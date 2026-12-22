@@ -9,12 +9,36 @@
     "default_hs": "8708.94"
   },
   "origin_glossary": [
-    { "code": "CTH", "name": "4단위 세번변경", "desc": "비원산지 재료와 최종 완제품의 HS코드 앞 4자리가 다를 것" },
-    { "code": "CTSH", "name": "6단위 세번변경", "desc": "비원산지 재료와 최종 완제품의 HS코드 앞 6자리가 다를 것" },
-    { "code": "RVC / BD", "name": "역내부가가치율 (공제법)", "desc": "(FOB가격 - 비원산지재료비) ÷ FOB가격 × 100 ≥ 기준% (예: BD50 = 역내산율 50%↑)" },
-    { "code": "BU", "name": "역내부가가치율 (집적법)", "desc": "원산지재료비 ÷ FOB가격 × 100 ≥ 기준% (예: BU35 = 35%↑)" },
-    { "code": "NC", "name": "역내부가가치율 (순원가법)", "desc": "(순원가 - 비원산지재료비) ÷ 순원가 × 100 ≥ 기준% (예: USMCA NC75 = 75%↑)" },
-    { "code": "MC", "name": "비원산지재료 최대허용비율", "desc": "비원산지재료비 ÷ 공장도가격(EXW) ≤ 기준% (예: MC50 = 비원산지 50%↓, 즉 역내산율 50%↑)" }
+    {
+      "code": "CTH",
+      "name": "4단위 세번변경",
+      "desc": "비원산지 재료와 최종 완제품의 HS코드 앞 4자리가 다를 것"
+    },
+    {
+      "code": "CTSH",
+      "name": "6단위 세번변경",
+      "desc": "비원산지 재료와 최종 완제품의 HS코드 앞 6자리가 다를 것"
+    },
+    {
+      "code": "RVC / BD",
+      "name": "역내부가가치율 (공제법)",
+      "desc": "(FOB가격 - 비원산지재료비) ÷ FOB가격 × 100 ≥ 기준% (예: BD50 = 역내산율 50%↑)"
+    },
+    {
+      "code": "BU",
+      "name": "역내부가가치율 (집적법)",
+      "desc": "원산지재료비 ÷ FOB가격 × 100 ≥ 기준% (예: BU35 = 35%↑)"
+    },
+    {
+      "code": "NC",
+      "name": "역내부가가치율 (순원가법)",
+      "desc": "(순원가 - 비원산지재료비) ÷ 순원가 × 100 ≥ 기준% (예: USMCA NC75 = 75%↑)"
+    },
+    {
+      "code": "MC",
+      "name": "비원산지재료 최대허용비율",
+      "desc": "비원산지재료비 ÷ 공장도가격(EXW) ≤ 기준% (예: MC50 = 비원산지 50%↓, 즉 역내산율 50%↑)"
+    }
   ],
   "countries": {
     "KR": {
@@ -87,208 +111,1823 @@
   "products": [
     {
       "hs6": "8708.94",
-      "hsk10": ["8708940000", "8708949000"],
+      "hsk10": [
+        "8708.94-0000",
+        "8708.94-9000"
+      ],
       "name": "COLUMN SUB ASS'Y / U-JOINT ASS'Y",
       "name_kr": "스티어링 컬럼 · 조향장치 및 부분품",
       "category": "조향 완제품/어셈블리",
       "is_primary": true,
       "sub_codes": {
-        "KR": [{ "code": "8708.94-0000", "desc": "핸들·조향축·조향기어박스 및 부분품", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [
-          { "code": "8708.94-7510", "desc": "스티어링 컬럼·샤프트 부분품 (유니버설조인트 포함)", "mfn": "2.50%", "mfn_rate": 2.5, "valuation": "FOB" },
-          { "code": "8708.94-5000", "desc": "스티어링 휠·컬럼·박스 (기타 차종)", "mfn": "2.50%", "mfn_rate": 2.5, "valuation": "FOB" }
+        "KR": [
+          {
+            "code": "8708.94-0000",
+            "desc": "핸들·조향축·조향기어박스 및 부분품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
         ],
-        "PL": [{ "code": "8708.94-3500", "desc": "조향휠·조향컬럼·조향박스 (EU CN)", "mfn": "4.5%", "mfn_rate": 4.5, "valuation": "CIF" }],
-        "CN": [{ "code": "8708.94-9000", "desc": "조향장치 및 부분품 (8708949000)", "mfn": "6.0%", "mfn_rate": 6.0, "valuation": "CIF" }],
-        "IN": [{ "code": "8708.94-5000", "desc": "조향휠·조향컬럼·조향박스 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
-        "MX": [{ "code": "8708.94-99", "desc": "조향장치 및 부분품 (PROSEC/IMMEX 0%)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "7318.15",
-      "hsk10": ["7318151090"],
-      "name": "Steel Screws & Bolts",
-      "name_kr": "철강제 기타 볼트 · 나사 (7318151090)",
-      "category": "철강 파스너 (232조·CBAM 유의)",
-      "is_primary": false,
-      "note": "철강 파스너류: 미국 Sec.232 철강 파생제품 관세 및 EU CBAM(CN 7318 포함) 적용 대상 여부를 필수로 점검해야 합니다.",
-      "sub_codes": {
-        "KR": [{ "code": "7318.15-1090", "desc": "철강제 나사·볼트 (기타)", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "7318.15-20", "desc": "철강제 볼트·나사 (USITC API 공식: Free)", "mfn": "0.0% (Free)", "mfn_rate": 0.0, "valuation": "FOB" }],
-        "PL": [{ "code": "7318.15-95", "desc": "철강제 기타 나사·볼트 (EU CBAM 대상)", "mfn": "3.7%", "mfn_rate": 3.7, "valuation": "CIF" }],
-        "CN": [{ "code": "7318.15-00", "desc": "철강제 기타 나사·볼트", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "IN": [{ "code": "7318.15-00", "desc": "철강제 나사·볼트 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
-        "MX": [{ "code": "7318.15-99", "desc": "철강제 나사·볼트 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "7318.16",
-      "hsk10": ["7318160000"],
-      "name": "Steel Nuts",
-      "name_kr": "철강제 너트 (7318160000)",
-      "category": "철강 파스너 (232조·CBAM 유의)",
-      "is_primary": false,
-      "note": "철강 너트류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 대상 여부 확인 필요.",
-      "sub_codes": {
-        "KR": [{ "code": "7318.16-0000", "desc": "철강제 너트", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "7318.16-00", "desc": "철강제 너트 (USITC API 대조)", "mfn": "0.0%", "mfn_rate": 0.0, "valuation": "FOB" }],
-        "PL": [{ "code": "7318.16-92", "desc": "철강제 너트 (EU CBAM 대상)", "mfn": "3.7%", "mfn_rate": 3.7, "valuation": "CIF" }],
-        "CN": [{ "code": "7318.16-00", "desc": "철강제 너트", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "IN": [{ "code": "7318.16-00", "desc": "철강제 너트 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
-        "MX": [{ "code": "7318.16-99", "desc": "철강제 너트 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "7318.22",
-      "hsk10": ["7318220001"],
-      "name": "Steel Other Washers",
-      "name_kr": "철강제 기타 워셔 (7318220001)",
-      "category": "철강 파스너 (232조·CBAM 유의)",
-      "is_primary": false,
-      "note": "철강 워셔류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
-      "sub_codes": {
-        "KR": [{ "code": "7318.22-0001", "desc": "철강제 기타 워셔", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "7318.22-00", "desc": "철강제 기타 워셔 (USITC API 대조)", "mfn": "0.0%", "mfn_rate": 0.0, "valuation": "FOB" }],
-        "PL": [{ "code": "7318.22-00", "desc": "철강제 기타 워셔 (EU CBAM 대상)", "mfn": "3.7%", "mfn_rate": 3.7, "valuation": "CIF" }],
-        "CN": [{ "code": "7318.22-00", "desc": "철강제 기타 워셔", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
-        "IN": [{ "code": "7318.22-00", "desc": "철강제 기타 워셔 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
-        "MX": [{ "code": "7318.22-99", "desc": "철강제 기타 워셔 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "7318.24",
-      "hsk10": ["7318240000"],
-      "name": "Cotters & Cotter-pins",
-      "name_kr": "철강제 코터 · 코터핀 (7318240000)",
-      "category": "철강 파스너 (232조·CBAM 유의)",
-      "is_primary": false,
-      "note": "철강 코터핀: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
-      "sub_codes": {
-        "KR": [{ "code": "7318.24-0000", "desc": "철강제 코터 및 코터핀", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "7318.24-00", "desc": "철강제 코터·코터핀 (USITC API 대조)", "mfn": "3.8%", "mfn_rate": 3.8, "valuation": "FOB" }],
-        "PL": [{ "code": "7318.24-00", "desc": "철강제 코터·코터핀 (EU CBAM 대상)", "mfn": "3.7%", "mfn_rate": 3.7, "valuation": "CIF" }],
-        "CN": [{ "code": "7318.24-00", "desc": "철강제 코터·코터핀", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
-        "IN": [{ "code": "7318.24-00", "desc": "철강제 코터·코터핀 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
-        "MX": [{ "code": "7318.24-99", "desc": "철강제 코터·코터핀 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "7320.10",
-      "hsk10": ["7320102000"],
-      "name": "Steel Leaf-springs",
-      "name_kr": "철강제 판스프링 (7320102000)",
-      "category": "철강 스프링",
-      "is_primary": false,
-      "note": "자동차용 철강 판스프링: 각국 세부 FTA 양허표 확정 시 업데이트 가능.",
-      "sub_codes": {
-        "KR": [{ "code": "7320.10-2000", "desc": "자동차용 철강제 판스프링", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "7320.10-60", "desc": "자동차 서스펜션/판스프링 (USITC API 대조)", "mfn": "3.2%", "mfn_rate": 3.2, "valuation": "FOB" }],
-        "PL": [{ "code": "7320.10-11", "desc": "철강제 판스프링 (EU CN)", "mfn": "2.7%", "mfn_rate": 2.7, "valuation": "CIF" }],
-        "CN": [{ "code": "7320.10-20", "desc": "자동차용 판스프링", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
-        "IN": [{ "code": "7320.10-11", "desc": "자동차용 판스프링 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
-        "MX": [{ "code": "7320.10-99", "desc": "판스프링 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "7320.20",
-      "hsk10": ["7320209000"],
-      "name": "Steel Helical Springs",
-      "name_kr": "철강제 코일 스프링 (7320209000)",
-      "category": "철강 스프링",
-      "is_primary": false,
-      "note": "철강 코일스프링: 미국 USITC 공식 MFN 대조 반영.",
-      "sub_codes": {
-        "KR": [{ "code": "7320.20-9000", "desc": "철강제 코일 스프링 (기타)", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "7320.20-10", "desc": "자동차용 코일 스프링 (USITC API 대조)", "mfn": "3.2%", "mfn_rate": 3.2, "valuation": "FOB" }],
-        "PL": [{ "code": "7320.20-89", "desc": "철강제 코일 스프링 (EU CN)", "mfn": "2.7%", "mfn_rate": 2.7, "valuation": "CIF" }],
-        "CN": [{ "code": "7320.20-90", "desc": "철강제 코일 스프링", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
-        "IN": [{ "code": "7320.20-00", "desc": "코일 스프링 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
-        "MX": [{ "code": "7320.20-99", "desc": "코일 스프링 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "8308.20",
-      "hsk10": ["8308200000"],
-      "name": "Tubular / Bifurcated Rivets",
-      "name_kr": "비금속제 관형 · 분할 리벳 (8308200000)",
-      "category": "금속 체결부품",
-      "is_primary": false,
-      "note": "관형·분할 리벳: 미국 USITC 공식 MFN 대조 반영.",
-      "sub_codes": {
-        "KR": [{ "code": "8308.20-0000", "desc": "비금속제 관형·분할 리벳", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "8308.20-30", "desc": "철강제 관형·분할 리벳 (USITC API 대조)", "mfn": "0.0%", "mfn_rate": 0.0, "valuation": "FOB" }],
-        "PL": [{ "code": "8308.20-00", "desc": "관형·분할 리벳 (EU CN)", "mfn": "2.7%", "mfn_rate": 2.7, "valuation": "CIF" }],
-        "CN": [{ "code": "8308.20-00", "desc": "관형·분할 리벳", "mfn": "10.5%", "mfn_rate": 10.5, "valuation": "CIF" }],
-        "IN": [{ "code": "8308.20-00", "desc": "관형·분할 리벳 (BCD 10%+SWS 1%)", "mfn": "11.0% (실효)", "mfn_rate": 11.0, "valuation": "CIF" }],
-        "MX": [{ "code": "8308.20-99", "desc": "관형·분할 리벳 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "4016.93",
-      "hsk10": ["4016939000"],
-      "name": "Rubber Gaskets, Washers & Seals",
-      "name_kr": "가황고무 개스킷 · 워셔 · 실 (4016939000)",
-      "category": "고무 실링 부품",
-      "is_primary": false,
-      "note": "자동차용 고무 개스킷·실: 미국 USITC 공식 MFN 대조 반영.",
-      "sub_codes": {
-        "KR": [{ "code": "4016.93-9000", "desc": "가황고무제 개스킷·워셔·실 (기타)", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "4016.93-10", "desc": "자동차용 고무 개스킷·실 (USITC API 대조)", "mfn": "2.5%", "mfn_rate": 2.5, "valuation": "FOB" }],
-        "PL": [{ "code": "4016.93-00", "desc": "가황고무 개스킷·실 (EU CN)", "mfn": "2.5%", "mfn_rate": 2.5, "valuation": "CIF" }],
-        "CN": [{ "code": "4016.93-10", "desc": "기계·자동차용 고무 개스킷·실", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "IN": [{ "code": "4016.93-90", "desc": "고무 개스킷·실 (BCD 10%+SWS 1%)", "mfn": "11.0% (실효)", "mfn_rate": 11.0, "valuation": "CIF" }],
-        "MX": [{ "code": "4016.93-99", "desc": "고무 개스킷·실 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "4016.99",
-      "hsk10": ["4016999090"],
-      "name": "Other Vulcanized Rubber Articles",
-      "name_kr": "기타 가황고무 부품 (4016999090)",
-      "category": "고무 부품",
-      "is_primary": false,
-      "note": "기타 가황고무 부품(방진고무·부시 등): 미국 USITC 공식 MFN 대조 반영.",
-      "sub_codes": {
-        "KR": [{ "code": "4016.99-9090", "desc": "기타 가황고무 제품", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
-        "US": [{ "code": "4016.99-03~15", "desc": "자동차용 방진고무·기타 고무부품 (USITC API 공식: 2.7~3.4%)", "mfn": "3.0% (2.7~3.4%)", "mfn_rate": 3.0, "valuation": "FOB" }],
-        "PL": [{ "code": "4016.99-57", "desc": "자동차용 고무부품 (EU CN)", "mfn": "2.5%", "mfn_rate": 2.5, "valuation": "CIF" }],
-        "CN": [{ "code": "4016.99-90", "desc": "기타 가황고무 부품", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
-        "IN": [{ "code": "4016.99-90", "desc": "기타 고무부품 (BCD 10%+SWS 1%)", "mfn": "11.0% (실효)", "mfn_rate": 11.0, "valuation": "CIF" }],
-        "MX": [{ "code": "4016.99-99", "desc": "기타 고무부품 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
-      }
-    },
-    {
-      "hs6": "3926.90",
-      "hsk10": ["3926909090"],
-      "name": "Other Plastic Articles",
-      "name_kr": "기타 플라스틱 사출 부품 (3926909090)",
-      "category": "플라스틱 부품",
-      "is_primary": false,
-      "note": "기타 플라스틱 부품: 미국 USITC 공식 MFN 대조 반영.",
-      "sub_codes": {
-        "KR": [{ "code": "3926.90-9090", "desc": "기타 플라스틱 제품", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
-        "US": [{ "code": "3926.90-10~25", "desc": "기타 플라스틱 부품 (USITC API 공식: 3.1~6.5%)", "mfn": "4.2% (3.1~6.5%)", "mfn_rate": 4.2, "valuation": "FOB" }],
-        "PL": [{ "code": "3926.90-97", "desc": "기타 플라스틱 제품 (EU CN)", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
-        "CN": [{ "code": "3926.90-90", "desc": "기타 플라스틱 제품", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
-        "IN": [{ "code": "3926.90-99", "desc": "기타 플라스틱 부품 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
-        "MX": [{ "code": "3926.90-99", "desc": "기타 플라스틱 부품 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+        "US": [
+          {
+            "code": "8708.94-7510",
+            "desc": "스티어링 컬럼·샤프트 부분품 (유니버설조인트 포함)",
+            "mfn": "2.50%",
+            "mfn_rate": 2.5,
+            "valuation": "FOB"
+          },
+          {
+            "code": "8708.94-5000",
+            "desc": "스티어링 휠·컬럼·박스 (기타 차종)",
+            "mfn": "2.50%",
+            "mfn_rate": 2.5,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8708.94-3500",
+            "desc": "조향휠·조향컬럼·조향박스 (EU CN)",
+            "mfn": "4.5%",
+            "mfn_rate": 4.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8708.94-9000",
+            "desc": "조향장치 및 부분품 (8708949000)",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8708.94-5000",
+            "desc": "조향휠·조향컬럼·조향박스 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8708.94-99",
+            "desc": "조향장치 및 부분품 (PROSEC/IMMEX 0%)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
       }
     },
     {
       "hs6": "3907.10",
-      "hsk10": ["3907100000"],
+      "hsk10": [
+        "3907.10-0000"
+      ],
       "name": "Polyacetals (POM Resin)",
-      "name_kr": "폴리아세탈 수지 · POM (3907100000)",
+      "name_kr": "폴리아세탈 수지 · POM",
       "category": "엔지니어링 플라스틱 원재료",
       "is_primary": false,
       "note": "폴리아세탈(POM) 원재료: 미국 USITC 공식 MFN 대조 반영.",
       "sub_codes": {
-        "KR": [{ "code": "3907.10-0000", "desc": "일차제품 형상의 폴리아세탈", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
-        "US": [{ "code": "3907.10-00", "desc": "폴리아세탈 수지 (USITC API 대조)", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "FOB" }],
-        "PL": [{ "code": "3907.10-00", "desc": "폴리아세탈 (EU CN)", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
-        "CN": [{ "code": "3907.10-10", "desc": "폴리아세탈 (POM)", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
-        "IN": [{ "code": "3907.10-00", "desc": "폴리아세탈 (BCD 7.5%+SWS 0.75%)", "mfn": "8.25% (실효)", "mfn_rate": 8.25, "valuation": "CIF" }],
-        "MX": [{ "code": "3907.10-01", "desc": "폴리아세탈 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+        "KR": [
+          {
+            "code": "3907.10-0000",
+            "desc": "일차제품 형상의 폴리아세탈",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "3907.10.00.00",
+            "desc": "폴리아세탈 수지 (USITC API 대조)",
+            "mfn": "6.5% [USITC]",
+            "mfn_rate": 6.5,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "3907.10-00",
+            "desc": "폴리아세탈 (EU CN)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "3907.10-10",
+            "desc": "폴리아세탈 (POM)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "3907.10-00",
+            "desc": "폴리아세탈 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "3907.10-01",
+            "desc": "폴리아세탈 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "3908.10",
+      "hsk10": [
+        "3908.10-2000"
+      ],
+      "name": "Polyamides (PA6 / PA66 Resin)",
+      "name_kr": "폴리아미드 수지 · PA6/PA66",
+      "category": "엔지니어링 플라스틱 원재료",
+      "is_primary": false,
+      "note": "폴리아미드(나일론 PA6/PA66) 수지: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "3908.10-2000",
+            "desc": "폴리아미드-6,6 (PA66)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "3908.10.00.00",
+            "desc": "폴리아미드 수지 (USITC API 대조)",
+            "mfn": "6.3% [USITC]",
+            "mfn_rate": 6.3,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "3908.10-00",
+            "desc": "폴리아미드 수지 (EU CN)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "3908.10-12",
+            "desc": "폴리아미드-6,6 (PA66)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "3908.10-11",
+            "desc": "폴리아미드 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "3908.10-05",
+            "desc": "폴리아미드 (PROSEC 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "3923.50",
+      "hsk10": [
+        "3923.50-0000"
+      ],
+      "name": "Plastic Stoppers, Lids & Caps",
+      "name_kr": "플라스틱제 마개 · 뚜껑 · 캡",
+      "category": "플라스틱 부품",
+      "is_primary": false,
+      "note": "플라스틱 캡·마개: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "3923.50-0000",
+            "desc": "플라스틱제 마개·뚜껑·캡",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "3923.50.00.00",
+            "desc": "플라스틱 마개·캡 (USITC API 대조)",
+            "mfn": "5.3% [USITC]",
+            "mfn_rate": 5.3,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "3923.50-90",
+            "desc": "플라스틱 마개·캡 (EU CN)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "3923.50-00",
+            "desc": "플라스틱 마개·캡",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "3923.50-10",
+            "desc": "플라스틱 마개·캡 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "3923.50-01",
+            "desc": "플라스틱 마개·캡 (PROSEC 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "3926.90",
+      "hsk10": [
+        "3926.90-9090",
+        "3926.90-9000"
+      ],
+      "name": "Other Plastic Articles",
+      "name_kr": "기타 플라스틱 사출 부품",
+      "category": "플라스틱 부품",
+      "is_primary": false,
+      "note": "기타 플라스틱 부품: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "3926.90-9090",
+            "desc": "기타 플라스틱 제품",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "3926.90.10.00",
+            "desc": "기타 플라스틱 부품 (USITC API 공식: 3.1~6.5%)",
+            "mfn": "3.4% [USITC]",
+            "mfn_rate": 3.4,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "3926.90-97",
+            "desc": "기타 플라스틱 제품 (EU CN)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "3926.90-90",
+            "desc": "기타 플라스틱 제품",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "3926.90-99",
+            "desc": "기타 플라스틱 부품 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "3926.90-99",
+            "desc": "기타 플라스틱 부품 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "4016.93",
+      "hsk10": [
+        "4016.93-9000",
+        "4016.93-0000"
+      ],
+      "name": "Rubber Gaskets, Washers & Seals",
+      "name_kr": "가황고무 개스킷 · 워셔 · 실",
+      "category": "고무 실링 부품",
+      "is_primary": false,
+      "note": "자동차용 고무 개스킷·실: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "4016.93-9000",
+            "desc": "가황고무제 개스킷·워셔·실 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "4016.93.10",
+            "desc": "자동차용 고무 개스킷·실 (USITC API 대조)",
+            "mfn": "2.5% [USITC]",
+            "mfn_rate": 2.5,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "4016.93-00",
+            "desc": "가황고무 개스킷·실 (EU CN)",
+            "mfn": "2.5%",
+            "mfn_rate": 2.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "4016.93-10",
+            "desc": "기계·자동차용 고무 개스킷·실",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "4016.93-90",
+            "desc": "고무 개스킷·실 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "4016.93-99",
+            "desc": "고무 개스킷·실 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "4016.99",
+      "hsk10": [
+        "4016.99-9090",
+        "4016.99-9000"
+      ],
+      "name": "Other Vulcanized Rubber Articles",
+      "name_kr": "기타 가황고무 부품",
+      "category": "고무 부품",
+      "is_primary": false,
+      "note": "기타 가황고무 부품(방진고무·부시 등): 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "4016.99-9090",
+            "desc": "기타 가황고무 제품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "4016.99.03.00",
+            "desc": "자동차용 방진고무·기타 고무부품 (USITC API 공식: 2.7~3.4%)",
+            "mfn": "3.0% [USITC]",
+            "mfn_rate": 3.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "4016.99-57",
+            "desc": "자동차용 고무부품 (EU CN)",
+            "mfn": "2.5%",
+            "mfn_rate": 2.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "4016.99-90",
+            "desc": "기타 가황고무 부품",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "4016.99-90",
+            "desc": "기타 고무부품 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "4016.99-99",
+            "desc": "기타 고무부품 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7215.50",
+      "hsk10": [
+        "7215.50-0000"
+      ],
+      "name": "Cold-formed Non-alloy Steel Bars",
+      "name_kr": "비합금강 냉간성형 봉강 (철강 원소재)",
+      "category": "철강 원소재 · 가공품 (232조·CBAM)",
+      "is_primary": false,
+      "note": "철강 원소재(CN 7215): 2026 EU CBAM 철강 핵심 대상 & 미국 Sec.232 철강 직접 과세 대상!",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7215.50-0000",
+            "desc": "비합금강 냉간성형·냉간완성가공 봉",
+            "mfn": "0.0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7215.50.00",
+            "desc": "냉간성형 비합금강 봉 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7215.50-11",
+            "desc": "비합금강 냉간봉 (EU CBAM 직접 대상)",
+            "mfn": "0.0% (세이프가드 쿼터)",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7215.50-00",
+            "desc": "비합금강 냉간봉",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7215.50-10",
+            "desc": "비합금강 냉간봉 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7215.50-91",
+            "desc": "비합금강 냉간봉 (PROSEC/철강 관세 유의)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.15",
+      "hsk10": [
+        "7318.15-1090",
+        "7318.15-2000"
+      ],
+      "name": "Steel Screws & Bolts",
+      "name_kr": "철강제 기타 볼트 · 나사",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 파스너류: 미국 Sec.232 철강 파생제품 관세 및 EU CBAM(CN 7318 포함) 적용 대상 여부를 필수로 점검해야 합니다.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.15-1090",
+            "desc": "철강제 나사·볼트 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.15.20",
+            "desc": "철강제 볼트·나사 (USITC API 공식: Free)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.15-95",
+            "desc": "철강제 기타 나사·볼트 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.15-00",
+            "desc": "철강제 기타 나사·볼트",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.15-00",
+            "desc": "철강제 나사·볼트 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.15-99",
+            "desc": "철강제 나사·볼트 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.16",
+      "hsk10": [
+        "7318.16-0000"
+      ],
+      "name": "Steel Nuts",
+      "name_kr": "철강제 너트",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 너트류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 대상 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.16-0000",
+            "desc": "철강제 너트",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.16.00",
+            "desc": "철강제 너트 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.16-92",
+            "desc": "철강제 너트 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.16-00",
+            "desc": "철강제 너트",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.16-00",
+            "desc": "철강제 너트 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.16-99",
+            "desc": "철강제 너트 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.21",
+      "hsk10": [
+        "7318.21-0000"
+      ],
+      "name": "Spring & Lock Washers",
+      "name_kr": "철강제 스프링 워셔 · 로크 워셔",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 스프링 워셔: 2026 EU CBAM(CN 7318) 직접 대상 및 미국 Sec.232 철강 파생제품 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.21-0000",
+            "desc": "철강제 스프링 워셔 및 로크 워셔",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.21.00",
+            "desc": "철강제 스프링·로크 워셔 (USITC API 대조)",
+            "mfn": "5.8% [USITC]",
+            "mfn_rate": 5.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.21-00",
+            "desc": "철강제 스프링 워셔 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.21-00",
+            "desc": "철강제 스프링 워셔",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.21-00",
+            "desc": "철강제 스프링 워셔 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.21-99",
+            "desc": "스프링 워셔 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.22",
+      "hsk10": [
+        "7318.22-0001"
+      ],
+      "name": "Steel Other Washers",
+      "name_kr": "철강제 기타 워셔",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 워셔류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.22-0001",
+            "desc": "철강제 기타 워셔",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.22.00.00",
+            "desc": "철강제 기타 워셔 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.22-00",
+            "desc": "철강제 기타 워셔 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.22-00",
+            "desc": "철강제 기타 워셔",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.22-00",
+            "desc": "철강제 기타 워셔 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.22-99",
+            "desc": "철강제 기타 워셔 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.24",
+      "hsk10": [
+        "7318.24-0000"
+      ],
+      "name": "Cotters & Cotter-pins",
+      "name_kr": "철강제 코터 · 코터핀",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 코터핀: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.24-0000",
+            "desc": "철강제 코터 및 코터핀",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.24.00.00",
+            "desc": "철강제 코터·코터핀 (USITC API 대조)",
+            "mfn": "3.8% [USITC]",
+            "mfn_rate": 3.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.24-00",
+            "desc": "철강제 코터·코터핀 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.24-00",
+            "desc": "철강제 코터·코터핀",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.24-00",
+            "desc": "철강제 코터·코터핀 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.24-99",
+            "desc": "철강제 코터·코터핀 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.29",
+      "hsk10": [
+        "7318.29-0000"
+      ],
+      "name": "Other Non-threaded Steel Articles",
+      "name_kr": "철강제 기타 무나사 제품 (핀·클립 등)",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 무나사 파스너(핀·클립): 2026 EU CBAM(CN 7318) 직접 대상 및 미국 Sec.232 파생제품 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.29-0000",
+            "desc": "철강제 기타 무나사 제품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.29.00.00",
+            "desc": "철강제 기타 무나사 제품 (USITC API 대조)",
+            "mfn": "2.8% [USITC]",
+            "mfn_rate": 2.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.29-00",
+            "desc": "철강제 기타 무나사 제품 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.29-00",
+            "desc": "철강제 기타 무나사 제품",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.29-90",
+            "desc": "철강제 기타 무나사 제품 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.29-99",
+            "desc": "철강제 무나사 제품 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7320.10",
+      "hsk10": [
+        "7320.10-2000"
+      ],
+      "name": "Steel Leaf-springs",
+      "name_kr": "철강제 판스프링",
+      "category": "철강 스프링",
+      "is_primary": false,
+      "note": "자동차용 철강 판스프링: 각국 세부 FTA 양허표 확정 시 업데이트 가능.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7320.10-2000",
+            "desc": "자동차용 철강제 판스프링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7320.10.30.00",
+            "desc": "자동차 서스펜션/판스프링 (USITC API 대조)",
+            "mfn": "3.2% [USITC]",
+            "mfn_rate": 3.2,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7320.10-11",
+            "desc": "철강제 판스프링 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7320.10-20",
+            "desc": "자동차용 판스프링",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7320.10-11",
+            "desc": "자동차용 판스프링 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7320.10-99",
+            "desc": "판스프링 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7320.20",
+      "hsk10": [
+        "7320.20-9000",
+        "7320.20-1000"
+      ],
+      "name": "Steel Helical Springs",
+      "name_kr": "철강제 코일 스프링",
+      "category": "철강 스프링",
+      "is_primary": false,
+      "note": "철강 코일스프링: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7320.20-9000",
+            "desc": "철강제 코일 스프링 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7320.20.10.00",
+            "desc": "자동차용 코일 스프링 (USITC API 대조)",
+            "mfn": "3.2% [USITC]",
+            "mfn_rate": 3.2,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7320.20-89",
+            "desc": "철강제 코일 스프링 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7320.20-90",
+            "desc": "철강제 코일 스프링",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7320.20-00",
+            "desc": "코일 스프링 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7320.20-99",
+            "desc": "코일 스프링 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7326.90",
+      "hsk10": [
+        "7326.90-9000"
+      ],
+      "name": "Other Articles of Iron or Steel",
+      "name_kr": "기타 철강제 가공품",
+      "category": "철강 원소재 · 가공품 (232조·CBAM)",
+      "is_primary": false,
+      "note": "기타 철강 가공품(CN 7326): 2026 EU CBAM 대상 및 미국 Sec.232 철강 파생제품 확인 필수!",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7326.90-9000",
+            "desc": "기타 철강제품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7326.90.10.00",
+            "desc": "기타 철강 가공품 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7326.90-98",
+            "desc": "기타 철강 가공품 (EU CBAM 대상)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7326.90-90",
+            "desc": "기타 철강제품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7326.90-99",
+            "desc": "기타 철강제품 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7326.90-99",
+            "desc": "기타 철강제품 (PROSEC 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7616.10",
+      "hsk10": [
+        "7616.10-0000"
+      ],
+      "name": "Aluminium Fasteners (Bolts/Nuts/Rivets)",
+      "name_kr": "알루미늄제 볼트 · 너트 · 워셔 · 리벳",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "알루미늄 파스너: 2026 EU CBAM(CN 7616 알루미늄) 및 미국 Sec.232 알루미늄 파생제품 직접 대상!",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7616.10-0000",
+            "desc": "알루미늄제 못·볼트·너트·워셔·리벳",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7616.10.10.00",
+            "desc": "알루미늄 파스너 (USITC API 대조)",
+            "mfn": "5.7% [USITC]",
+            "mfn_rate": 5.7,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7616.10-00",
+            "desc": "알루미늄 파스너 (EU CBAM 대상)",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7616.10-00",
+            "desc": "알루미늄 파스너",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7616.10-00",
+            "desc": "알루미늄 파스너 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7616.10-99",
+            "desc": "알루미늄 파스너 (PROSEC 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8302.30",
+      "hsk10": [
+        "8302.30-0000"
+      ],
+      "name": "Automotive Mounting Brackets & Fittings",
+      "name_kr": "자동차용 장착구 · 마운팅 브래킷",
+      "category": "금속 체결부품",
+      "is_primary": false,
+      "note": "2차 대상 HS코드 Pool 포함(8302.30-0000): 미국 USITC 공식 MFN 2.0% 대조.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8302.30-0000",
+            "desc": "자동차용 비금속제 장착구·부속품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8302.30.30",
+            "desc": "자동차용 장착구·브래킷 (USITC API 공식: 2.0%)",
+            "mfn": "2.0% [USITC]",
+            "mfn_rate": 2.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8302.30-00",
+            "desc": "자동차용 장착구·브래킷 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8302.30-00",
+            "desc": "자동차용 장착구",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8302.30-90",
+            "desc": "자동차용 장착구 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8302.30-99",
+            "desc": "자동차용 장착구 (PROSEC 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8308.20",
+      "hsk10": [
+        "8308.20-0000"
+      ],
+      "name": "Tubular / Bifurcated Rivets",
+      "name_kr": "비금속제 관형 · 분할 리벳",
+      "category": "금속 체결부품",
+      "is_primary": false,
+      "note": "관형·분할 리벳: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8308.20-0000",
+            "desc": "비금속제 관형·분할 리벳",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8308.20.30.00",
+            "desc": "철강제 관형·분할 리벳 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8308.20-00",
+            "desc": "관형·분할 리벳 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8308.20-00",
+            "desc": "관형·분할 리벳",
+            "mfn": "10.5%",
+            "mfn_rate": 10.5,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8308.20-00",
+            "desc": "관형·분할 리벳 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8308.20-99",
+            "desc": "관형·분할 리벳 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8482.10",
+      "hsk10": [
+        "8482.10-2000"
+      ],
+      "name": "Ball Bearings",
+      "name_kr": "볼 베어링",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "볼 베어링: 대미 수출 시 반덤핑(AD) 대상 품목·규격 여부 별도 확인 권장.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8482.10-2000",
+            "desc": "볼 베어링 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8482.10.10",
+            "desc": "볼 베어링 (USITC API 대조)",
+            "mfn": "2.4% [USITC]",
+            "mfn_rate": 2.4,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8482.10-90",
+            "desc": "볼 베어링 (EU CN)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8482.10-20",
+            "desc": "볼 베어링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8482.10-11",
+            "desc": "볼 베어링 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8482.10-99",
+            "desc": "볼 베어링 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8482.40",
+      "hsk10": [
+        "8482.40-0000"
+      ],
+      "name": "Needle Roller Bearings",
+      "name_kr": "니들 롤러 베어링",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "니들 롤러 베어링: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8482.40-0000",
+            "desc": "니들 롤러 베어링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8482.40.00.00",
+            "desc": "니들 롤러 베어링 (USITC API 대조)",
+            "mfn": "5.8% [USITC]",
+            "mfn_rate": 5.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8482.40-00",
+            "desc": "니들 롤러 베어링 (EU CN)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8482.40-00",
+            "desc": "니들 롤러 베어링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8482.40-00",
+            "desc": "니들 롤러 베어링 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8482.40-01",
+            "desc": "니들 롤러 베어링 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8483.10",
+      "hsk10": [
+        "8483.10-9010"
+      ],
+      "name": "Transmission Shafts & Cranks",
+      "name_kr": "전동축(샤프트) · 크랭크",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "자동차용 전동축/샤프트: 미국 Sec.232 자동차부품 및 각국 FTA 양허표 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8483.10-9010",
+            "desc": "자동차용 전동축 및 크랭크",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8483.10.10",
+            "desc": "자동차용 전동축·샤프트 (USITC API 대조)",
+            "mfn": "2.5% [USITC]",
+            "mfn_rate": 2.5,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8483.10-95",
+            "desc": "전동축 및 크랭크 (EU CN)",
+            "mfn": "4.0%",
+            "mfn_rate": 4.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8483.10-90",
+            "desc": "전동축 및 크랭크",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8483.10-99",
+            "desc": "전동축·크랭크 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8483.10-99",
+            "desc": "전동축·크랭크 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8483.30",
+      "hsk10": [
+        "8483.30-9000"
+      ],
+      "name": "Bearing Housings & Plain Shaft Bearings",
+      "name_kr": "베어링 하우징 · 플레인 샤프트 베어링",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "베어링 하우징·부시류: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8483.30-9000",
+            "desc": "베어링 하우징 및 플레인 샤프트 베어링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8483.30.40",
+            "desc": "베어링 하우징·플레인 베어링 (USITC API 대조)",
+            "mfn": "4.5% [USITC]",
+            "mfn_rate": 4.5,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8483.30-80",
+            "desc": "플레인 샤프트 베어링 (EU CN)",
+            "mfn": "4.5%",
+            "mfn_rate": 4.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8483.30-00",
+            "desc": "베어링 하우징·플레인 베어링",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8483.30-00",
+            "desc": "베어링 하우징 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8483.30-99",
+            "desc": "베어링 하우징 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8483.90",
+      "hsk10": [
+        "8483.90-9000"
+      ],
+      "name": "Toothed Wheels & Shaft Parts",
+      "name_kr": "기어 · 전동축 부분품",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "기어·전동축 부분품: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8483.90-9000",
+            "desc": "기어·클러치·전동축 부분품 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8483.90.10",
+            "desc": "기어·전동축 부분품 (USITC API 대조)",
+            "mfn": "2.8% [USITC]",
+            "mfn_rate": 2.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8483.90-89",
+            "desc": "기어·전동축 부분품 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8483.90-00",
+            "desc": "기어·전동축 부분품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8483.90-00",
+            "desc": "기어·전동축 부분품 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8483.90-99",
+            "desc": "기어·전동축 부분품 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8501.10",
+      "hsk10": [
+        "8501.10-1000"
+      ],
+      "name": "Electric Motors (≤ 37.5W)",
+      "name_kr": "소형 전동기 · 모터 (37.5W 이하)",
+      "category": "전장 · 모터 · 하네스",
+      "is_primary": false,
+      "note": "조향/액추에이터용 소형 DC 모터: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8501.10-1000",
+            "desc": "직류 전동기 (출력 37.5W 이하)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8501.10.20.00",
+            "desc": "소형 전동기 37.5W 이하 (USITC API 대조)",
+            "mfn": "6.7% [USITC]",
+            "mfn_rate": 6.7,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8501.10-99",
+            "desc": "소형 전동기 37.5W 이하 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8501.10-99",
+            "desc": "소형 전동기",
+            "mfn": "9.0%",
+            "mfn_rate": 9.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8501.10-19",
+            "desc": "소형 전동기 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8501.10-99",
+            "desc": "소형 전동기 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8544.42",
+      "hsk10": [
+        "8544.42-2090"
+      ],
+      "name": "Electric Conductors w/ Connectors",
+      "name_kr": "커넥터 부착 와이어링 하네스 · 전선 (1,000V 이하)",
+      "category": "전장 · 모터 · 하네스",
+      "is_primary": false,
+      "note": "전장 와이어링 하네스/케이블: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8544.42-2090",
+            "desc": "접속자 부착 절연전선 (1,000V 이하)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8544.42.10.00",
+            "desc": "커넥터 부착 전선·하네스 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8544.42-90",
+            "desc": "커넥터 부착 전선 (EU CN)",
+            "mfn": "3.3%",
+            "mfn_rate": 3.3,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8544.42-21",
+            "desc": "접속자 부착 전선",
+            "mfn": "0.0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8544.42-99",
+            "desc": "커넥터 부착 전선 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8544.42-99",
+            "desc": "커넥터 부착 전선 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
       }
     }
   ],
@@ -300,7 +1939,11 @@
       "valuation": "FOB",
       "valuation_desc": "본선인도가격(FOB) 기준 과세 (운임·보험료 제외)",
       "summary_note": "실제 적용관세는 MFN 2.5%에 무역확장법 232조(25%)·무역법 301조(25%) 및 양자 합의 상한(한미·EU 15%)을 반영합니다. 멕시코발 수출은 USMCA 역내산율(NC75) 충족 여부에 따라 0%와 27.5%로 크게 갈립니다.",
-      "badges": ["Sec.232", "Sec.301", "USMCA NC75"],
+      "badges": [
+        "Sec.232",
+        "Sec.301",
+        "USMCA NC75"
+      ],
       "routes": {
         "KR": {
           "display_rate": "15%",
@@ -310,9 +1953,18 @@
           "rvc_summary": "한미 합의 상한 15% (한-미 FTA 원산지: CTSH 또는 RVC 35~55%)",
           "composition": "MFN 포함 총액 상한 (한미 합의)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "2.50%" },
-            { "label": "한미 합의 상한 (Sec.232 포함)", "value": "총 15.0% 상한 적용" },
-            { "label": "협정 기본(한-미 FTA)", "value": "0.0% (단, 현행 15% 합의세율 우선 적용)" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "한미 합의 상한 (Sec.232 포함)",
+              "value": "총 15.0% 상한 적용"
+            },
+            {
+              "label": "협정 기본(한-미 FTA)",
+              "value": "0.0% (단, 현행 15% 합의세율 우선 적용)"
+            }
           ],
           "fta": [
             {
@@ -335,9 +1987,18 @@
           "rvc_summary": "USMCA 역내산율 충족 시 0% (승용 NC75↑ · 기타 NC50↑) / 미충족 시 27.5%",
           "composition": "USMCA 충족 시 0% / 미충족 시 2.5% + Sec.232 25%",
           "breakdown": [
-            { "label": "USMCA 역내산율 충족 시", "value": "0.0% (무관세 · Sec.232 면제)" },
-            { "label": "미충족 시 기본세율 (MFN)", "value": "2.50%" },
-            { "label": "미충족 시 추가관세 (Sec.232)", "value": "+25.0% (합계 27.5%)" }
+            {
+              "label": "USMCA 역내산율 충족 시",
+              "value": "0.0% (무관세 · Sec.232 면제)"
+            },
+            {
+              "label": "미충족 시 기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "미충족 시 추가관세 (Sec.232)",
+              "value": "+25.0% (합계 27.5%)"
+            }
           ],
           "fta": [
             {
@@ -359,8 +2020,14 @@
           "rvc_summary": "비특혜 원산지(EU산) 판정 시 총 15% 정액 (미-EU 합의)",
           "composition": "총 15% 정액 (미-EU 합의)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "2.50%" },
-            { "label": "실제 적용관세", "value": "총 15.0% 정액" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "실제 적용관세",
+              "value": "총 15.0% 정액"
+            }
           ],
           "fta": [
             {
@@ -382,9 +2049,18 @@
           "rvc_summary": "FTA 미체결 · 인도산 비특혜 원산지 기준 27.5%",
           "composition": "2.5% + Sec.232 25%",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "2.50%" },
-            { "label": "자동차부품 추가관세 (Sec.232)", "value": "+25.0%" },
-            { "label": "실효 합계", "value": "27.5%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "자동차부품 추가관세 (Sec.232)",
+              "value": "+25.0%"
+            },
+            {
+              "label": "실효 합계",
+              "value": "27.5%"
+            }
           ],
           "fta": [
             {
@@ -406,10 +2082,22 @@
           "rvc_summary": "FTA 미체결 · 중국산 232조+301조 누적 52.5%",
           "composition": "2.5% + Sec.232 25% + Sec.301 25%",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "2.50%" },
-            { "label": "무역확장법 232조 (자동차부품)", "value": "+25.0%" },
-            { "label": "무역법 301조 (대중 제재관세)", "value": "+25.0%" },
-            { "label": "실효 합계", "value": "52.5%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "무역확장법 232조 (자동차부품)",
+              "value": "+25.0%"
+            },
+            {
+              "label": "무역법 301조 (대중 제재관세)",
+              "value": "+25.0%"
+            },
+            {
+              "label": "실효 합계",
+              "value": "52.5%"
+            }
           ],
           "fta": [
             {
@@ -432,7 +2120,11 @@
       "valuation": "CIF",
       "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 과세",
       "summary_note": "EU 관세동맹 기준(기본 4.5%). 한국(MC50)·멕시코(MC40)는 역내산율 충족 시 0%, 인도는 인도-EU FTA 발효 후 5~10년 단계적 철폐(4.5%→0%) 예정. CBAM은 CN 7318(2026 즉시) 및 CN 8708(2028 확대) 단계 관리 필수.",
-      "badges": ["EU", "CBAM", "인도-EU FTA"],
+      "badges": [
+        "EU",
+        "CBAM",
+        "인도-EU FTA"
+      ],
       "cbam_info": "[2026 즉시 시행] CN 7318 철강 파스너(볼트·너트·워셔·코터핀)는 2026.01.01부터 EU CBAM 배출량 검증·인증서 직접 대상입니다.  |  [2028.01 확대 예정] 대표 완제품 CN 8708.94(조향장치)는 EU 417개 가공제품 확대 합의에 따라 2028년부터 본격 적용 예정입니다.",
       "routes": {
         "KR": {
@@ -443,8 +2135,14 @@
           "rvc_summary": "한-EU FTA 역내산율 충족 시 0% (CTH 또는 비원산지 50%↓ = 역내산 50%↑)",
           "composition": "한-EU FTA 특혜 0% (미충족 시 4.5%)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "4.5%" },
-            { "label": "한-EU FTA 적용 (원산지 충족 시)", "value": "0.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "4.5%"
+            },
+            {
+              "label": "한-EU FTA 적용 (원산지 충족 시)",
+              "value": "0.0%"
+            }
           ],
           "fta": [
             {
@@ -457,7 +2155,11 @@
             }
           ],
           "other_taxes": [
-            { "name": "EU CBAM", "rate": "모니터링", "note": "철강·알루미늄 소재 내재배출량 확인" }
+            {
+              "name": "EU CBAM",
+              "rate": "모니터링",
+              "note": "철강·알루미늄 소재 내재배출량 확인"
+            }
           ]
         },
         "US": {
@@ -468,7 +2170,10 @@
           "rvc_summary": "FTA 미체결 · EU 기본관세(MFN) 4.5%",
           "composition": "EU 기본관세(MFN) 4.5%",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "4.5%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "4.5%"
+            }
           ],
           "fta": [
             {
@@ -490,8 +2195,14 @@
           "rvc_summary": "EU-멕시코 협정 충족 시 0% (CTH 또는 비원산지 40%↓ = 역내산 60%↑)",
           "composition": "EU-멕시코 글로벌 협정 0% (미충족 시 4.5%)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "4.5%" },
-            { "label": "EU-멕시코 협정 적용", "value": "0.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "4.5%"
+            },
+            {
+              "label": "EU-멕시코 협정 적용",
+              "value": "0.0%"
+            }
           ],
           "fta": [
             {
@@ -513,8 +2224,14 @@
           "rvc_summary": "인도-EU FTA 발효 후 5~10년 단계적 철폐 적용 시 4.5% → 0%",
           "composition": "현행 4.5% → 인도-EU FTA 5~10년 단계 철폐(0%)",
           "breakdown": [
-            { "label": "현행 기본세율 (MFN)", "value": "4.5%" },
-            { "label": "인도-EU FTA 적용 시", "value": "5~10년 단계적 철폐 → 최종 0.0% (원산지 충족 시)" }
+            {
+              "label": "현행 기본세율 (MFN)",
+              "value": "4.5%"
+            },
+            {
+              "label": "인도-EU FTA 적용 시",
+              "value": "5~10년 단계적 철폐 → 최종 0.0% (원산지 충족 시)"
+            }
           ],
           "fta": [
             {
@@ -527,7 +2244,11 @@
             }
           ],
           "other_taxes": [
-            { "name": "EU CBAM", "rate": "모니터링", "note": "인도산 철강·알루미늄 탄소집약도 유의" }
+            {
+              "name": "EU CBAM",
+              "rate": "모니터링",
+              "note": "인도산 철강·알루미늄 탄소집약도 유의"
+            }
           ]
         },
         "CN": {
@@ -538,7 +2259,10 @@
           "rvc_summary": "FTA 미체결 · EU 기본관세(MFN) 4.5%",
           "composition": "EU 기본관세(MFN) 4.5%",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "4.5%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "4.5%"
+            }
           ],
           "fta": [
             {
@@ -551,7 +2275,11 @@
             }
           ],
           "other_taxes": [
-            { "name": "EU CBAM", "rate": "모니터링", "note": "원소재 배출량 데이터 관리" }
+            {
+              "name": "EU CBAM",
+              "rate": "모니터링",
+              "note": "원소재 배출량 데이터 관리"
+            }
           ]
         }
       }
@@ -563,7 +2291,10 @@
       "valuation": "CIF",
       "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 과세",
       "summary_note": "전 거점 수입 시 기본세율 6.0% 적용. 한-중 FTA, RCEP, APTA 모두 중국 수입 8708.94 세번은 양허 제외 품목이므로 원산지 충족과 무관하게 기본세율 6.0%가 부과됩니다.",
-      "badges": ["MFN 6%", "FTA 양허제외"],
+      "badges": [
+        "MFN 6%",
+        "FTA 양허제외"
+      ],
       "routes": {
         "KR": {
           "display_rate": "6%",
@@ -573,8 +2304,14 @@
           "rvc_summary": "한-중 FTA·RCEP 모두 8708.94 양허 제외 → MFN 6.0%",
           "composition": "기본세율 6.0% (한-중 FTA·RCEP 제외)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "6.0%" },
-            { "label": "한-중 FTA / RCEP", "value": "양허 제외 (특혜 불가, 기본 6.0% 적용)" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            },
+            {
+              "label": "한-중 FTA / RCEP",
+              "value": "양허 제외 (특혜 불가, 기본 6.0% 적용)"
+            }
           ],
           "fta": [
             {
@@ -604,10 +2341,20 @@
           "rvc_summary": "FTA 미체결 · 기본세율 6.0% (보복관세 추이 유의)",
           "composition": "기본세율 6.0%",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "6.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            }
           ],
           "fta": [
-            { "signed": false, "name": "미-중 FTA 미체결", "rate": "-", "origin_rule": "-", "rvc_req": "특혜 없음 (MFN 6.0%)", "cert_method": "-" }
+            {
+              "signed": false,
+              "name": "미-중 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음 (MFN 6.0%)",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": []
         },
@@ -619,10 +2366,20 @@
           "rvc_summary": "FTA 미체결 · 기본세율 6.0%",
           "composition": "기본세율 6.0%",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "6.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            }
           ],
           "fta": [
-            { "signed": false, "name": "중-멕시코 FTA 미체결", "rate": "-", "origin_rule": "-", "rvc_req": "특혜 없음 (MFN 6.0%)", "cert_method": "-" }
+            {
+              "signed": false,
+              "name": "중-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음 (MFN 6.0%)",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": []
         },
@@ -634,10 +2391,20 @@
           "rvc_summary": "FTA 미체결 · 기본세율 6.0%",
           "composition": "기본세율 6.0%",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "6.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            }
           ],
           "fta": [
-            { "signed": false, "name": "중-EU FTA 미체결", "rate": "-", "origin_rule": "-", "rvc_req": "특혜 없음 (MFN 6.0%)", "cert_method": "-" }
+            {
+              "signed": false,
+              "name": "중-EU FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음 (MFN 6.0%)",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": []
         },
@@ -649,14 +2416,31 @@
           "rvc_summary": "APTA 양허 제외 · 기본세율 6.0%",
           "composition": "기본세율 6.0% (APTA 제외)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "6.0%" },
-            { "label": "APTA", "value": "양허 제외" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            },
+            {
+              "label": "APTA",
+              "value": "양허 제외"
+            }
           ],
           "fta": [
-            { "signed": false, "name": "중-인도 FTA 미체결", "rate": "-", "origin_rule": "-", "rvc_req": "APTA 양허 제외 품목", "cert_method": "-" }
+            {
+              "signed": false,
+              "name": "중-인도 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "APTA 양허 제외 품목",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": [
-            { "name": "APTA", "rate": "제외", "note": "8708.94 양허 제외" }
+            {
+              "name": "APTA",
+              "rate": "제외",
+              "note": "8708.94 양허 제외"
+            }
           ]
         }
       }
@@ -668,7 +2452,11 @@
       "valuation": "CIF",
       "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 (PROSEC 자동차 부문 감면 / IMMEX 보세 시 0%)",
       "summary_note": "2026.01.01 멕시코 LIGIE 개정으로 비FTA국(한국·중국·인도) 자동차부품 MFN이 15~35%(일부 50%)로 인상되었으나, NNM 법인의 IMMEX(수출보세)·자동차 PROSEC 및 USMCA·EU-멕시코 협정 적용분은 0% 유지됩니다. (※ 멕시코 내수 판매 전환 시 고관세 부과 및 대미 수출 시 USMCA NC75 별도 충족 필수)",
-      "badges": ["PROSEC 0%", "IMMEX", "USMCA"],
+      "badges": [
+        "PROSEC 0%",
+        "IMMEX",
+        "USMCA"
+      ],
       "routes": {
         "KR": {
           "display_rate": "0%",
@@ -678,8 +2466,14 @@
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0% (한-멕시코 FTA 미체결)",
           "composition": "0% (PROSEC 자동차부문 / IMMEX 적용)",
           "breakdown": [
-            { "label": "실제 적용관세", "value": "0.0% (PROSEC/IMMEX 감면·보세)" },
-            { "label": "한-멕시코 FTA", "value": "미체결 (프로그램 미적용 시 일반 MFN 부과)" }
+            {
+              "label": "실제 적용관세",
+              "value": "0.0% (PROSEC/IMMEX 감면·보세)"
+            },
+            {
+              "label": "한-멕시코 FTA",
+              "value": "미체결 (프로그램 미적용 시 일반 MFN 부과)"
+            }
           ],
           "fta": [
             {
@@ -692,7 +2486,11 @@
             }
           ],
           "other_taxes": [
-            { "name": "PROSEC / IMMEX", "rate": "0.0%", "note": "자동차 제조·수출가공 특례 (미 재수출 시 USMCA NC75 별도 관리)" }
+            {
+              "name": "PROSEC / IMMEX",
+              "rate": "0.0%",
+              "note": "자동차 제조·수출가공 특례 (미 재수출 시 USMCA NC75 별도 관리)"
+            }
           ]
         },
         "US": {
@@ -703,7 +2501,10 @@
           "rvc_summary": "USMCA 역내산율 충족 시 0% (승용 NC75↑ · 기타 NC50↑)",
           "composition": "0% (USMCA / IMMEX)",
           "breakdown": [
-            { "label": "USMCA 적용관세", "value": "0.0%" }
+            {
+              "label": "USMCA 적용관세",
+              "value": "0.0%"
+            }
           ],
           "fta": [
             {
@@ -725,7 +2526,10 @@
           "rvc_summary": "EU-멕시코 협정 충족 시 0% (CTH 또는 비원산지 40%↓ = 역내산 60%↑)",
           "composition": "0% (EU-멕시코 협정 / PROSEC)",
           "breakdown": [
-            { "label": "EU-멕시코 협정 적용관세", "value": "0.0%" }
+            {
+              "label": "EU-멕시코 협정 적용관세",
+              "value": "0.0%"
+            }
           ],
           "fta": [
             {
@@ -747,7 +2551,10 @@
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0%",
           "composition": "0% (PROSEC / IMMEX 적용)",
           "breakdown": [
-            { "label": "실제 적용관세", "value": "0.0% (PROSEC/IMMEX)" }
+            {
+              "label": "실제 적용관세",
+              "value": "0.0% (PROSEC/IMMEX)"
+            }
           ],
           "fta": [
             {
@@ -760,7 +2567,11 @@
             }
           ],
           "other_taxes": [
-            { "name": "PROSEC / IMMEX", "rate": "0.0%", "note": "자동차 제조·수출가공 특례" }
+            {
+              "name": "PROSEC / IMMEX",
+              "rate": "0.0%",
+              "note": "자동차 제조·수출가공 특례"
+            }
           ]
         },
         "CN": {
@@ -771,7 +2582,10 @@
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0% (대중 관세·USMCA 원산지 주의)",
           "composition": "0% (PROSEC / IMMEX 적용)",
           "breakdown": [
-            { "label": "실제 적용관세", "value": "0.0% (PROSEC/IMMEX)" }
+            {
+              "label": "실제 적용관세",
+              "value": "0.0% (PROSEC/IMMEX)"
+            }
           ],
           "fta": [
             {
@@ -784,7 +2598,11 @@
             }
           ],
           "other_taxes": [
-            { "name": "PROSEC / IMMEX", "rate": "0.0%", "note": "대중 임시관세 인상 품목 포함 여부 상시 점검" }
+            {
+              "name": "PROSEC / IMMEX",
+              "rate": "0.0%",
+              "note": "대중 임시관세 인상 품목 포함 여부 상시 점검"
+            }
           ]
         }
       }
@@ -796,7 +2614,11 @@
       "valuation": "CIF",
       "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 과세",
       "summary_note": "1. 기본관세(BCD): 15% | 2. 사회보장세(SWS): BCD×10% (=1.5%) | 3. 부가가치세(IGST): 사내 기준 18%(환급대상) 제외 시 실효 16.5%(BCD+SWS). ※ 인도 8708 일반 표준 IGST는 28%인 세번이 많아 통관 선납 현금흐름은 NNI 실통관 B/E 기준 확인 권장.",
-      "badges": ["BCD 15%", "SWS 1.5%", "IGST 환급"],
+      "badges": [
+        "BCD 15%",
+        "SWS 1.5%",
+        "IGST 환급"
+      ],
       "routes": {
         "KR": {
           "display_rate": "16.5%",
@@ -806,10 +2628,22 @@
           "rvc_summary": "한-인도 CEPA(CTH+BD40)·APTA 모두 8708.94 양허 제외 → 실효 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 18% 환급 제외)",
           "breakdown": [
-            { "label": "① 기본관세 (BCD)", "value": "15.0%" },
-            { "label": "② 사회보장세 (SWS)", "value": "1.5% (BCD × 10%)" },
-            { "label": "▶ 실효 적용관세 (①+②)", "value": "16.5%" },
-            { "label": "③ 부가가치세 (IGST, 환급대상)", "value": "20.97% ((100%+16.5%)×18%, 총 37.5%)" }
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% ((100%+16.5%)×18%, 총 37.5%)"
+            }
           ],
           "fta": [
             {
@@ -830,7 +2664,11 @@
             }
           ],
           "other_taxes": [
-            { "name": "IGST (부가세)", "rate": "18.0%", "note": "환급 가능 (총 부담 37.5% / 엑셀 TTL 40.391% 참고)" }
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "환급 가능 (총 부담 37.5% / 엑셀 TTL 40.391% 참고)"
+            }
           ]
         },
         "US": {
@@ -841,16 +2679,39 @@
           "rvc_summary": "FTA 미체결 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
           "breakdown": [
-            { "label": "① 기본관세 (BCD)", "value": "15.0%" },
-            { "label": "② 사회보장세 (SWS)", "value": "1.5% (BCD × 10%)" },
-            { "label": "▶ 실효 적용관세 (①+②)", "value": "16.5%" },
-            { "label": "③ 부가가치세 (IGST, 환급대상)", "value": "20.97% (총 37.5%)" }
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% (총 37.5%)"
+            }
           ],
           "fta": [
-            { "signed": false, "name": "미-인도 FTA 미체결", "rate": "-", "origin_rule": "-", "rvc_req": "특혜 없음", "cert_method": "-" }
+            {
+              "signed": false,
+              "name": "미-인도 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": [
-            { "name": "IGST (부가세)", "rate": "18.0%", "note": "매입세액 환급대상" }
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "매입세액 환급대상"
+            }
           ]
         },
         "MX": {
@@ -861,16 +2722,39 @@
           "rvc_summary": "FTA 미체결 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
           "breakdown": [
-            { "label": "① 기본관세 (BCD)", "value": "15.0%" },
-            { "label": "② 사회보장세 (SWS)", "value": "1.5% (BCD × 10%)" },
-            { "label": "▶ 실효 적용관세 (①+②)", "value": "16.5%" },
-            { "label": "③ 부가가치세 (IGST, 환급대상)", "value": "20.97% (총 37.5%)" }
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% (총 37.5%)"
+            }
           ],
           "fta": [
-            { "signed": false, "name": "인도-멕시코 FTA 미체결", "rate": "-", "origin_rule": "-", "rvc_req": "특혜 없음", "cert_method": "-" }
+            {
+              "signed": false,
+              "name": "인도-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": [
-            { "name": "IGST (부가세)", "rate": "18.0%", "note": "매입세액 환급대상" }
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "매입세액 환급대상"
+            }
           ]
         },
         "PL": {
@@ -881,16 +2765,39 @@
           "rvc_summary": "인도-EU FTA 발효 전 현행 16.5% (발효 추이 모니터링)",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
           "breakdown": [
-            { "label": "① 기본관세 (BCD)", "value": "15.0%" },
-            { "label": "② 사회보장세 (SWS)", "value": "1.5% (BCD × 10%)" },
-            { "label": "▶ 실효 적용관세 (①+②)", "value": "16.5%" },
-            { "label": "③ 부가가치세 (IGST, 환급대상)", "value": "20.97% (총 37.5%)" }
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% (총 37.5%)"
+            }
           ],
           "fta": [
-            { "signed": false, "name": "인도-EU FTA (인도 수입측 양허 추이 확인)", "rate": "-", "origin_rule": "협정 발효안 확인", "rvc_req": "발효 시 인도측 자동차부품 양허표·역내산율 확인 필요", "cert_method": "-" }
+            {
+              "signed": false,
+              "name": "인도-EU FTA (인도 수입측 양허 추이 확인)",
+              "rate": "-",
+              "origin_rule": "협정 발효안 확인",
+              "rvc_req": "발효 시 인도측 자동차부품 양허표·역내산율 확인 필요",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": [
-            { "name": "IGST (부가세)", "rate": "18.0%", "note": "매입세액 환급대상" }
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "매입세액 환급대상"
+            }
           ]
         },
         "CN": {
@@ -901,16 +2808,39 @@
           "rvc_summary": "APTA 양허 제외 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
           "breakdown": [
-            { "label": "① 기본관세 (BCD)", "value": "15.0%" },
-            { "label": "② 사회보장세 (SWS)", "value": "1.5% (BCD × 10%)" },
-            { "label": "▶ 실효 적용관세 (①+②)", "value": "16.5%" },
-            { "label": "③ 부가가치세 (IGST, 환급대상)", "value": "20.97% (총 37.5%)" }
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% (총 37.5%)"
+            }
           ],
           "fta": [
-            { "signed": true, "name": "APTA (아시아-태평양 무역협정)", "rate": "제외", "origin_rule": "B55", "rvc_req": "인도측 8708.94 양허 제외", "cert_method": "-" }
+            {
+              "signed": true,
+              "name": "APTA (아시아-태평양 무역협정)",
+              "rate": "제외",
+              "origin_rule": "B55",
+              "rvc_req": "인도측 8708.94 양허 제외",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": [
-            { "name": "IGST (부가세)", "rate": "18.0%", "note": "매입세액 환급대상" }
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "매입세액 환급대상"
+            }
           ]
         }
       }
@@ -922,7 +2852,11 @@
       "valuation": "CIF",
       "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 과세",
       "summary_note": "기본세율 8.0%. 역내산율 충족 시 미국(한-미 FTA)·폴란드(한-EU FTA)·인도(한-인도 CEPA) 0%, 멕시코는 미체결 8%, 중국은 한-중 FTA(BD50) 5.6% · APTA(역내산 45%↑) 충족 시 4.0% 적용 가능합니다.",
-      "badges": ["기본 8%", "FTA 0%", "APTA 4%"],
+      "badges": [
+        "기본 8%",
+        "FTA 0%",
+        "APTA 4%"
+      ],
       "routes": {
         "US": {
           "display_rate": "0%",
@@ -932,8 +2866,14 @@
           "rvc_summary": "한-미 FTA 역내산율 충족 시 0% (CTSH 또는 BU35 / NC35 / BD55)",
           "composition": "한-미 FTA 특혜 0.0% (미충족 시 8.0%)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "8.0%" },
-            { "label": "한-미 FTA 적용 (원산지 충족 시)", "value": "0.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            },
+            {
+              "label": "한-미 FTA 적용 (원산지 충족 시)",
+              "value": "0.0%"
+            }
           ],
           "fta": [
             {
@@ -955,10 +2895,20 @@
           "rvc_summary": "한-멕시코 FTA 미체결 · 기본세율 8.0%",
           "composition": "기본세율 8.0% (한-멕시코 FTA 미체결)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "8.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            }
           ],
           "fta": [
-            { "signed": false, "name": "한-멕시코 FTA 미체결", "rate": "-", "origin_rule": "-", "rvc_req": "특혜 없음 (기본세율 8.0%)", "cert_method": "-" }
+            {
+              "signed": false,
+              "name": "한-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음 (기본세율 8.0%)",
+              "cert_method": "-"
+            }
           ],
           "other_taxes": []
         },
@@ -970,8 +2920,14 @@
           "rvc_summary": "한-EU FTA 역내산율 충족 시 0% (CTH 또는 비원산지 50%↓ = 역내산 50%↑)",
           "composition": "한-EU FTA 특혜 0.0% (미충족 시 8.0%)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "8.0%" },
-            { "label": "한-EU FTA 적용 (원산지 충족 시)", "value": "0.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            },
+            {
+              "label": "한-EU FTA 적용 (원산지 충족 시)",
+              "value": "0.0%"
+            }
           ],
           "fta": [
             {
@@ -993,8 +2949,14 @@
           "rvc_summary": "한-인도 CEPA 결합기준 충족 시 0% (CTH + 공제법 역내산율 40%↑)",
           "composition": "한-인도 CEPA 특혜 0.0% (미충족 시 8.0%)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "8.0%" },
-            { "label": "한-인도 CEPA 적용 (원산지 충족 시)", "value": "0.0%" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            },
+            {
+              "label": "한-인도 CEPA 적용 (원산지 충족 시)",
+              "value": "0.0%"
+            }
           ],
           "fta": [
             {
@@ -1016,9 +2978,18 @@
           "rvc_summary": "한-중 FTA(BD50: 역내산 50%↑) 5.6% / APTA(역내산 45%↑) 충족 시 4.0%",
           "composition": "한-중 FTA 5.6% (APTA 적용 시 4.0%)",
           "breakdown": [
-            { "label": "기본세율 (MFN)", "value": "8.0%" },
-            { "label": "한-중 FTA 적용 (BD50 충족 시)", "value": "5.6%" },
-            { "label": "기타 특혜 (APTA 충족 시)", "value": "4.0% (1.6%p 추가 절감 가능)" }
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            },
+            {
+              "label": "한-중 FTA 적용 (BD50 충족 시)",
+              "value": "5.6%"
+            },
+            {
+              "label": "기타 특혜 (APTA 충족 시)",
+              "value": "4.0% (1.6%p 추가 절감 가능)"
+            }
           ],
           "fta": [
             {
@@ -1039,7 +3010,11 @@
             }
           ],
           "other_taxes": [
-            { "name": "APTA (아태무역협정)", "rate": "4.0%", "note": "비원산지 55%↓(역내산율 45%↑) 기관 C/O 충족 시 4.0% 적용 가능" }
+            {
+              "name": "APTA (아태무역협정)",
+              "rate": "4.0%",
+              "note": "비원산지 55%↓(역내산율 45%↑) 기관 C/O 충족 시 4.0% 적용 가능"
+            }
           ]
         }
       }

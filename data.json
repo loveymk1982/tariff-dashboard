@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T10:03+09:00",
+  "generated_at": "2026-12-22T10:29+09:00",
   "meta": {
     "company": "NAMYANG NEXMO",
     "title": "글로벌 법인 관세 대시보드",
@@ -113,8 +113,8 @@
     {
       "hs6": "8708.94",
       "hsk10": [
-        "8708940000",
-        "8708949000"
+        "8708.94-0000",
+        "8708.94-9000"
       ],
       "name": "COLUMN SUB ASS'Y / U-JOINT ASS'Y",
       "name_kr": "스티어링 컬럼 · 조향장치 및 부분품",
@@ -185,65 +185,65 @@
       }
     },
     {
-      "hs6": "7318.15",
+      "hs6": "3907.10",
       "hsk10": [
-        "7318151090"
+        "3907.10-0000"
       ],
-      "name": "Steel Screws & Bolts",
-      "name_kr": "철강제 기타 볼트 · 나사 (7318151090)",
-      "category": "철강 파스너 (232조·CBAM 유의)",
+      "name": "Polyacetals (POM Resin)",
+      "name_kr": "폴리아세탈 수지 · POM",
+      "category": "엔지니어링 플라스틱 원재료",
       "is_primary": false,
-      "note": "철강 파스너류: 미국 Sec.232 철강 파생제품 관세 및 EU CBAM(CN 7318 포함) 적용 대상 여부를 필수로 점검해야 합니다.",
+      "note": "폴리아세탈(POM) 원재료: 미국 USITC 공식 MFN 대조 반영.",
       "sub_codes": {
         "KR": [
           {
-            "code": "7318.15-1090",
-            "desc": "철강제 나사·볼트 (기타)",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
+            "code": "3907.10-0000",
+            "desc": "일차제품 형상의 폴리아세탈",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "US": [
           {
-            "code": "7318.15-20",
-            "desc": "철강제 볼트·나사 (USITC API 공식: Free)",
-            "mfn": "0.0% (Free)",
-            "mfn_rate": 0.0,
+            "code": "3907.10.00.00",
+            "desc": "폴리아세탈 수지 (USITC API 대조)",
+            "mfn": "6.5% [USITC]",
+            "mfn_rate": 6.5,
             "valuation": "FOB"
           }
         ],
         "PL": [
           {
-            "code": "7318.15-95",
-            "desc": "철강제 기타 나사·볼트 (EU CBAM 대상)",
-            "mfn": "3.7%",
-            "mfn_rate": 3.7,
+            "code": "3907.10-00",
+            "desc": "폴리아세탈 (EU CN)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "CN": [
           {
-            "code": "7318.15-00",
-            "desc": "철강제 기타 나사·볼트",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
+            "code": "3907.10-10",
+            "desc": "폴리아세탈 (POM)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "IN": [
           {
-            "code": "7318.15-00",
-            "desc": "철강제 나사·볼트 (BCD 15%+SWS 1.5%)",
-            "mfn": "16.5% (실효)",
-            "mfn_rate": 16.5,
+            "code": "3907.10-00",
+            "desc": "폴리아세탈 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
             "valuation": "CIF"
           }
         ],
         "MX": [
           {
-            "code": "7318.15-99",
-            "desc": "철강제 나사·볼트 (PROSEC 적용 검토)",
+            "code": "3907.10-01",
+            "desc": "폴리아세탈 (PROSEC 적용 검토)",
             "mfn": "PROSEC 0%",
             "mfn_rate": 0.0,
             "valuation": "CIF"
@@ -252,65 +252,65 @@
       }
     },
     {
-      "hs6": "7318.16",
+      "hs6": "3908.10",
       "hsk10": [
-        "7318160000"
+        "3908.10-2000"
       ],
-      "name": "Steel Nuts",
-      "name_kr": "철강제 너트 (7318160000)",
-      "category": "철강 파스너 (232조·CBAM 유의)",
+      "name": "Polyamides (PA6 / PA66 Resin)",
+      "name_kr": "폴리아미드 수지 · PA6/PA66",
+      "category": "엔지니어링 플라스틱 원재료",
       "is_primary": false,
-      "note": "철강 너트류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 대상 여부 확인 필요.",
+      "note": "폴리아미드(나일론 PA6/PA66) 수지: 미국 USITC 공식 MFN 대조 반영.",
       "sub_codes": {
         "KR": [
           {
-            "code": "7318.16-0000",
-            "desc": "철강제 너트",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
+            "code": "3908.10-2000",
+            "desc": "폴리아미드-6,6 (PA66)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "US": [
           {
-            "code": "7318.16-00",
-            "desc": "철강제 너트 (USITC API 대조)",
-            "mfn": "0.0%",
-            "mfn_rate": 0.0,
+            "code": "3908.10.00.00",
+            "desc": "폴리아미드 수지 (USITC API 대조)",
+            "mfn": "6.3% [USITC]",
+            "mfn_rate": 6.3,
             "valuation": "FOB"
           }
         ],
         "PL": [
           {
-            "code": "7318.16-92",
-            "desc": "철강제 너트 (EU CBAM 대상)",
-            "mfn": "3.7%",
-            "mfn_rate": 3.7,
+            "code": "3908.10-00",
+            "desc": "폴리아미드 수지 (EU CN)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "CN": [
           {
-            "code": "7318.16-00",
-            "desc": "철강제 너트",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
+            "code": "3908.10-12",
+            "desc": "폴리아미드-6,6 (PA66)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "IN": [
           {
-            "code": "7318.16-00",
-            "desc": "철강제 너트 (BCD 15%+SWS 1.5%)",
-            "mfn": "16.5% (실효)",
-            "mfn_rate": 16.5,
+            "code": "3908.10-11",
+            "desc": "폴리아미드 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
             "valuation": "CIF"
           }
         ],
         "MX": [
           {
-            "code": "7318.16-99",
-            "desc": "철강제 너트 (PROSEC 적용 검토)",
+            "code": "3908.10-05",
+            "desc": "폴리아미드 (PROSEC 검토)",
             "mfn": "PROSEC 0%",
             "mfn_rate": 0.0,
             "valuation": "CIF"
@@ -319,47 +319,47 @@
       }
     },
     {
-      "hs6": "7318.22",
+      "hs6": "3923.50",
       "hsk10": [
-        "7318220001"
+        "3923.50-0000"
       ],
-      "name": "Steel Other Washers",
-      "name_kr": "철강제 기타 워셔 (7318220001)",
-      "category": "철강 파스너 (232조·CBAM 유의)",
+      "name": "Plastic Stoppers, Lids & Caps",
+      "name_kr": "플라스틱제 마개 · 뚜껑 · 캡",
+      "category": "플라스틱 부품",
       "is_primary": false,
-      "note": "철강 워셔류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
+      "note": "플라스틱 캡·마개: 미국 USITC 공식 MFN 대조 반영.",
       "sub_codes": {
         "KR": [
           {
-            "code": "7318.22-0001",
-            "desc": "철강제 기타 워셔",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
+            "code": "3923.50-0000",
+            "desc": "플라스틱제 마개·뚜껑·캡",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "US": [
           {
-            "code": "7318.22-00",
-            "desc": "철강제 기타 워셔 (USITC API 대조)",
-            "mfn": "0.0%",
-            "mfn_rate": 0.0,
+            "code": "3923.50.00.00",
+            "desc": "플라스틱 마개·캡 (USITC API 대조)",
+            "mfn": "5.3% [USITC]",
+            "mfn_rate": 5.3,
             "valuation": "FOB"
           }
         ],
         "PL": [
           {
-            "code": "7318.22-00",
-            "desc": "철강제 기타 워셔 (EU CBAM 대상)",
-            "mfn": "3.7%",
-            "mfn_rate": 3.7,
+            "code": "3923.50-90",
+            "desc": "플라스틱 마개·캡 (EU CN)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "CN": [
           {
-            "code": "7318.22-00",
-            "desc": "철강제 기타 워셔",
+            "code": "3923.50-00",
+            "desc": "플라스틱 마개·캡",
             "mfn": "10.0%",
             "mfn_rate": 10.0,
             "valuation": "CIF"
@@ -367,8 +367,8 @@
         ],
         "IN": [
           {
-            "code": "7318.22-00",
-            "desc": "철강제 기타 워셔 (BCD 15%+SWS 1.5%)",
+            "code": "3923.50-10",
+            "desc": "플라스틱 마개·캡 (BCD 15%+SWS 1.5%)",
             "mfn": "16.5% (실효)",
             "mfn_rate": 16.5,
             "valuation": "CIF"
@@ -376,8 +376,8 @@
         ],
         "MX": [
           {
-            "code": "7318.22-99",
-            "desc": "철강제 기타 워셔 (PROSEC 적용 검토)",
+            "code": "3923.50-01",
+            "desc": "플라스틱 마개·캡 (PROSEC 검토)",
             "mfn": "PROSEC 0%",
             "mfn_rate": 0.0,
             "valuation": "CIF"
@@ -386,47 +386,48 @@
       }
     },
     {
-      "hs6": "7318.24",
+      "hs6": "3926.90",
       "hsk10": [
-        "7318240000"
+        "3926.90-9090",
+        "3926.90-9000"
       ],
-      "name": "Cotters & Cotter-pins",
-      "name_kr": "철강제 코터 · 코터핀 (7318240000)",
-      "category": "철강 파스너 (232조·CBAM 유의)",
+      "name": "Other Plastic Articles",
+      "name_kr": "기타 플라스틱 사출 부품",
+      "category": "플라스틱 부품",
       "is_primary": false,
-      "note": "철강 코터핀: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
+      "note": "기타 플라스틱 부품: 미국 USITC 공식 MFN 대조 반영.",
       "sub_codes": {
         "KR": [
           {
-            "code": "7318.24-0000",
-            "desc": "철강제 코터 및 코터핀",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
+            "code": "3926.90-9090",
+            "desc": "기타 플라스틱 제품",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "US": [
           {
-            "code": "7318.24-00",
-            "desc": "철강제 코터·코터핀 (USITC API 대조)",
-            "mfn": "3.8%",
-            "mfn_rate": 3.8,
+            "code": "3926.90.10.00",
+            "desc": "기타 플라스틱 부품 (USITC API 공식: 3.1~6.5%)",
+            "mfn": "3.4% [USITC]",
+            "mfn_rate": 3.4,
             "valuation": "FOB"
           }
         ],
         "PL": [
           {
-            "code": "7318.24-00",
-            "desc": "철강제 코터·코터핀 (EU CBAM 대상)",
-            "mfn": "3.7%",
-            "mfn_rate": 3.7,
+            "code": "3926.90-97",
+            "desc": "기타 플라스틱 제품 (EU CN)",
+            "mfn": "6.5%",
+            "mfn_rate": 6.5,
             "valuation": "CIF"
           }
         ],
         "CN": [
           {
-            "code": "7318.24-00",
-            "desc": "철강제 코터·코터핀",
+            "code": "3926.90-90",
+            "desc": "기타 플라스틱 제품",
             "mfn": "10.0%",
             "mfn_rate": 10.0,
             "valuation": "CIF"
@@ -434,8 +435,8 @@
         ],
         "IN": [
           {
-            "code": "7318.24-00",
-            "desc": "철강제 코터·코터핀 (BCD 15%+SWS 1.5%)",
+            "code": "3926.90-99",
+            "desc": "기타 플라스틱 부품 (BCD 15%+SWS 1.5%)",
             "mfn": "16.5% (실효)",
             "mfn_rate": 16.5,
             "valuation": "CIF"
@@ -443,209 +444,8 @@
         ],
         "MX": [
           {
-            "code": "7318.24-99",
-            "desc": "철강제 코터·코터핀 (PROSEC 적용 검토)",
-            "mfn": "PROSEC 0%",
-            "mfn_rate": 0.0,
-            "valuation": "CIF"
-          }
-        ]
-      }
-    },
-    {
-      "hs6": "7320.10",
-      "hsk10": [
-        "7320102000"
-      ],
-      "name": "Steel Leaf-springs",
-      "name_kr": "철강제 판스프링 (7320102000)",
-      "category": "철강 스프링",
-      "is_primary": false,
-      "note": "자동차용 철강 판스프링: 각국 세부 FTA 양허표 확정 시 업데이트 가능.",
-      "sub_codes": {
-        "KR": [
-          {
-            "code": "7320.10-2000",
-            "desc": "자동차용 철강제 판스프링",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
-            "valuation": "CIF"
-          }
-        ],
-        "US": [
-          {
-            "code": "7320.10-60",
-            "desc": "자동차 서스펜션/판스프링 (USITC API 대조)",
-            "mfn": "3.2%",
-            "mfn_rate": 3.2,
-            "valuation": "FOB"
-          }
-        ],
-        "PL": [
-          {
-            "code": "7320.10-11",
-            "desc": "철강제 판스프링 (EU CN)",
-            "mfn": "2.7%",
-            "mfn_rate": 2.7,
-            "valuation": "CIF"
-          }
-        ],
-        "CN": [
-          {
-            "code": "7320.10-20",
-            "desc": "자동차용 판스프링",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
-            "valuation": "CIF"
-          }
-        ],
-        "IN": [
-          {
-            "code": "7320.10-11",
-            "desc": "자동차용 판스프링 (BCD 15%+SWS 1.5%)",
-            "mfn": "16.5% (실효)",
-            "mfn_rate": 16.5,
-            "valuation": "CIF"
-          }
-        ],
-        "MX": [
-          {
-            "code": "7320.10-99",
-            "desc": "판스프링 (PROSEC 적용 검토)",
-            "mfn": "PROSEC 0%",
-            "mfn_rate": 0.0,
-            "valuation": "CIF"
-          }
-        ]
-      }
-    },
-    {
-      "hs6": "7320.20",
-      "hsk10": [
-        "7320209000"
-      ],
-      "name": "Steel Helical Springs",
-      "name_kr": "철강제 코일 스프링 (7320209000)",
-      "category": "철강 스프링",
-      "is_primary": false,
-      "note": "철강 코일스프링: 미국 USITC 공식 MFN 대조 반영.",
-      "sub_codes": {
-        "KR": [
-          {
-            "code": "7320.20-9000",
-            "desc": "철강제 코일 스프링 (기타)",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
-            "valuation": "CIF"
-          }
-        ],
-        "US": [
-          {
-            "code": "7320.20-10",
-            "desc": "자동차용 코일 스프링 (USITC API 대조)",
-            "mfn": "3.2%",
-            "mfn_rate": 3.2,
-            "valuation": "FOB"
-          }
-        ],
-        "PL": [
-          {
-            "code": "7320.20-89",
-            "desc": "철강제 코일 스프링 (EU CN)",
-            "mfn": "2.7%",
-            "mfn_rate": 2.7,
-            "valuation": "CIF"
-          }
-        ],
-        "CN": [
-          {
-            "code": "7320.20-90",
-            "desc": "철강제 코일 스프링",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
-            "valuation": "CIF"
-          }
-        ],
-        "IN": [
-          {
-            "code": "7320.20-00",
-            "desc": "코일 스프링 (BCD 15%+SWS 1.5%)",
-            "mfn": "16.5% (실효)",
-            "mfn_rate": 16.5,
-            "valuation": "CIF"
-          }
-        ],
-        "MX": [
-          {
-            "code": "7320.20-99",
-            "desc": "코일 스프링 (PROSEC 적용 검토)",
-            "mfn": "PROSEC 0%",
-            "mfn_rate": 0.0,
-            "valuation": "CIF"
-          }
-        ]
-      }
-    },
-    {
-      "hs6": "8308.20",
-      "hsk10": [
-        "8308200000"
-      ],
-      "name": "Tubular / Bifurcated Rivets",
-      "name_kr": "비금속제 관형 · 분할 리벳 (8308200000)",
-      "category": "금속 체결부품",
-      "is_primary": false,
-      "note": "관형·분할 리벳: 미국 USITC 공식 MFN 대조 반영.",
-      "sub_codes": {
-        "KR": [
-          {
-            "code": "8308.20-0000",
-            "desc": "비금속제 관형·분할 리벳",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
-            "valuation": "CIF"
-          }
-        ],
-        "US": [
-          {
-            "code": "8308.20-30",
-            "desc": "철강제 관형·분할 리벳 (USITC API 대조)",
-            "mfn": "0.0%",
-            "mfn_rate": 0.0,
-            "valuation": "FOB"
-          }
-        ],
-        "PL": [
-          {
-            "code": "8308.20-00",
-            "desc": "관형·분할 리벳 (EU CN)",
-            "mfn": "2.7%",
-            "mfn_rate": 2.7,
-            "valuation": "CIF"
-          }
-        ],
-        "CN": [
-          {
-            "code": "8308.20-00",
-            "desc": "관형·분할 리벳",
-            "mfn": "10.5%",
-            "mfn_rate": 10.5,
-            "valuation": "CIF"
-          }
-        ],
-        "IN": [
-          {
-            "code": "8308.20-00",
-            "desc": "관형·분할 리벳 (BCD 10%+SWS 1%)",
-            "mfn": "11.0% (실효)",
-            "mfn_rate": 11.0,
-            "valuation": "CIF"
-          }
-        ],
-        "MX": [
-          {
-            "code": "8308.20-99",
-            "desc": "관형·분할 리벳 (PROSEC 적용 검토)",
+            "code": "3926.90-99",
+            "desc": "기타 플라스틱 부품 (PROSEC 적용 검토)",
             "mfn": "PROSEC 0%",
             "mfn_rate": 0.0,
             "valuation": "CIF"
@@ -656,10 +456,11 @@
     {
       "hs6": "4016.93",
       "hsk10": [
-        "4016939000"
+        "4016.93-9000",
+        "4016.93-0000"
       ],
       "name": "Rubber Gaskets, Washers & Seals",
-      "name_kr": "가황고무 개스킷 · 워셔 · 실 (4016939000)",
+      "name_kr": "가황고무 개스킷 · 워셔 · 실",
       "category": "고무 실링 부품",
       "is_primary": false,
       "note": "자동차용 고무 개스킷·실: 미국 USITC 공식 MFN 대조 반영.",
@@ -675,9 +476,9 @@
         ],
         "US": [
           {
-            "code": "4016.93-10",
+            "code": "4016.93.10",
             "desc": "자동차용 고무 개스킷·실 (USITC API 대조)",
-            "mfn": "2.5%",
+            "mfn": "2.5% [USITC]",
             "mfn_rate": 2.5,
             "valuation": "FOB"
           }
@@ -723,10 +524,11 @@
     {
       "hs6": "4016.99",
       "hsk10": [
-        "4016999090"
+        "4016.99-9090",
+        "4016.99-9000"
       ],
       "name": "Other Vulcanized Rubber Articles",
-      "name_kr": "기타 가황고무 부품 (4016999090)",
+      "name_kr": "기타 가황고무 부품",
       "category": "고무 부품",
       "is_primary": false,
       "note": "기타 가황고무 부품(방진고무·부시 등): 미국 USITC 공식 MFN 대조 반영.",
@@ -742,9 +544,9 @@
         ],
         "US": [
           {
-            "code": "4016.99-03~15",
+            "code": "4016.99.03.00",
             "desc": "자동차용 방진고무·기타 고무부품 (USITC API 공식: 2.7~3.4%)",
-            "mfn": "3.0% (2.7~3.4%)",
+            "mfn": "3.0% [USITC]",
             "mfn_rate": 3.0,
             "valuation": "FOB"
           }
@@ -788,65 +590,65 @@
       }
     },
     {
-      "hs6": "3926.90",
+      "hs6": "7215.50",
       "hsk10": [
-        "3926909090"
+        "7215.50-0000"
       ],
-      "name": "Other Plastic Articles",
-      "name_kr": "기타 플라스틱 사출 부품 (3926909090)",
-      "category": "플라스틱 부품",
+      "name": "Cold-formed Non-alloy Steel Bars",
+      "name_kr": "비합금강 냉간성형 봉강 (철강 원소재)",
+      "category": "철강 원소재 · 가공품 (232조·CBAM)",
       "is_primary": false,
-      "note": "기타 플라스틱 부품: 미국 USITC 공식 MFN 대조 반영.",
+      "note": "철강 원소재(CN 7215): 2026 EU CBAM 철강 핵심 대상 & 미국 Sec.232 철강 직접 과세 대상!",
       "sub_codes": {
         "KR": [
           {
-            "code": "3926.90-9090",
-            "desc": "기타 플라스틱 제품",
-            "mfn": "6.5%",
-            "mfn_rate": 6.5,
+            "code": "7215.50-0000",
+            "desc": "비합금강 냉간성형·냉간완성가공 봉",
+            "mfn": "0.0%",
+            "mfn_rate": 0.0,
             "valuation": "CIF"
           }
         ],
         "US": [
           {
-            "code": "3926.90-10~25",
-            "desc": "기타 플라스틱 부품 (USITC API 공식: 3.1~6.5%)",
-            "mfn": "4.2% (3.1~6.5%)",
-            "mfn_rate": 4.2,
+            "code": "7215.50.00",
+            "desc": "냉간성형 비합금강 봉 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
             "valuation": "FOB"
           }
         ],
         "PL": [
           {
-            "code": "3926.90-97",
-            "desc": "기타 플라스틱 제품 (EU CN)",
-            "mfn": "6.5%",
-            "mfn_rate": 6.5,
+            "code": "7215.50-11",
+            "desc": "비합금강 냉간봉 (EU CBAM 직접 대상)",
+            "mfn": "0.0% (세이프가드 쿼터)",
+            "mfn_rate": 0.0,
             "valuation": "CIF"
           }
         ],
         "CN": [
           {
-            "code": "3926.90-90",
-            "desc": "기타 플라스틱 제품",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
+            "code": "7215.50-00",
+            "desc": "비합금강 냉간봉",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
             "valuation": "CIF"
           }
         ],
         "IN": [
           {
-            "code": "3926.90-99",
-            "desc": "기타 플라스틱 부품 (BCD 15%+SWS 1.5%)",
-            "mfn": "16.5% (실효)",
-            "mfn_rate": 16.5,
+            "code": "7215.50-10",
+            "desc": "비합금강 냉간봉 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
             "valuation": "CIF"
           }
         ],
         "MX": [
           {
-            "code": "3926.90-99",
-            "desc": "기타 플라스틱 부품 (PROSEC 적용 검토)",
+            "code": "7215.50-91",
+            "desc": "비합금강 냉간봉 (PROSEC/철강 관세 유의)",
             "mfn": "PROSEC 0%",
             "mfn_rate": 0.0,
             "valuation": "CIF"
@@ -855,56 +657,862 @@
       }
     },
     {
-      "hs6": "3907.10",
+      "hs6": "7318.15",
       "hsk10": [
-        "3907100000"
+        "7318.15-1090",
+        "7318.15-2000"
       ],
-      "name": "Polyacetals (POM Resin)",
-      "name_kr": "폴리아세탈 수지 · POM (3907100000)",
-      "category": "엔지니어링 플라스틱 원재료",
+      "name": "Steel Screws & Bolts",
+      "name_kr": "철강제 기타 볼트 · 나사",
+      "category": "철강 파스너 (232조·CBAM 유의)",
       "is_primary": false,
-      "note": "폴리아세탈(POM) 원재료: 미국 USITC 공식 MFN 대조 반영.",
+      "note": "철강 파스너류: 미국 Sec.232 철강 파생제품 관세 및 EU CBAM(CN 7318 포함) 적용 대상 여부를 필수로 점검해야 합니다.",
       "sub_codes": {
         "KR": [
           {
-            "code": "3907.10-0000",
-            "desc": "일차제품 형상의 폴리아세탈",
-            "mfn": "6.5%",
-            "mfn_rate": 6.5,
+            "code": "7318.15-1090",
+            "desc": "철강제 나사·볼트 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
             "valuation": "CIF"
           }
         ],
         "US": [
           {
-            "code": "3907.10-00",
-            "desc": "폴리아세탈 수지 (USITC API 대조)",
-            "mfn": "6.5%",
-            "mfn_rate": 6.5,
+            "code": "7318.15.20",
+            "desc": "철강제 볼트·나사 (USITC API 공식: Free)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
             "valuation": "FOB"
           }
         ],
         "PL": [
           {
-            "code": "3907.10-00",
-            "desc": "폴리아세탈 (EU CN)",
-            "mfn": "6.5%",
-            "mfn_rate": 6.5,
+            "code": "7318.15-95",
+            "desc": "철강제 기타 나사·볼트 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
             "valuation": "CIF"
           }
         ],
         "CN": [
           {
-            "code": "3907.10-10",
-            "desc": "폴리아세탈 (POM)",
-            "mfn": "6.5%",
-            "mfn_rate": 6.5,
+            "code": "7318.15-00",
+            "desc": "철강제 기타 나사·볼트",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
             "valuation": "CIF"
           }
         ],
         "IN": [
           {
-            "code": "3907.10-00",
-            "desc": "폴리아세탈 (BCD 7.5%+SWS 0.75%)",
+            "code": "7318.15-00",
+            "desc": "철강제 나사·볼트 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.15-99",
+            "desc": "철강제 나사·볼트 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.16",
+      "hsk10": [
+        "7318.16-0000"
+      ],
+      "name": "Steel Nuts",
+      "name_kr": "철강제 너트",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 너트류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 대상 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.16-0000",
+            "desc": "철강제 너트",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.16.00",
+            "desc": "철강제 너트 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.16-92",
+            "desc": "철강제 너트 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.16-00",
+            "desc": "철강제 너트",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.16-00",
+            "desc": "철강제 너트 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.16-99",
+            "desc": "철강제 너트 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.21",
+      "hsk10": [
+        "7318.21-0000"
+      ],
+      "name": "Spring & Lock Washers",
+      "name_kr": "철강제 스프링 워셔 · 로크 워셔",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 스프링 워셔: 2026 EU CBAM(CN 7318) 직접 대상 및 미국 Sec.232 철강 파생제품 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.21-0000",
+            "desc": "철강제 스프링 워셔 및 로크 워셔",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.21.00",
+            "desc": "철강제 스프링·로크 워셔 (USITC API 대조)",
+            "mfn": "5.8% [USITC]",
+            "mfn_rate": 5.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.21-00",
+            "desc": "철강제 스프링 워셔 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.21-00",
+            "desc": "철강제 스프링 워셔",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.21-00",
+            "desc": "철강제 스프링 워셔 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.21-99",
+            "desc": "스프링 워셔 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.22",
+      "hsk10": [
+        "7318.22-0001"
+      ],
+      "name": "Steel Other Washers",
+      "name_kr": "철강제 기타 워셔",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 워셔류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.22-0001",
+            "desc": "철강제 기타 워셔",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.22.00.00",
+            "desc": "철강제 기타 워셔 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.22-00",
+            "desc": "철강제 기타 워셔 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.22-00",
+            "desc": "철강제 기타 워셔",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.22-00",
+            "desc": "철강제 기타 워셔 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.22-99",
+            "desc": "철강제 기타 워셔 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.24",
+      "hsk10": [
+        "7318.24-0000"
+      ],
+      "name": "Cotters & Cotter-pins",
+      "name_kr": "철강제 코터 · 코터핀",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 코터핀: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.24-0000",
+            "desc": "철강제 코터 및 코터핀",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.24.00.00",
+            "desc": "철강제 코터·코터핀 (USITC API 대조)",
+            "mfn": "3.8% [USITC]",
+            "mfn_rate": 3.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.24-00",
+            "desc": "철강제 코터·코터핀 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.24-00",
+            "desc": "철강제 코터·코터핀",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.24-00",
+            "desc": "철강제 코터·코터핀 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.24-99",
+            "desc": "철강제 코터·코터핀 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7318.29",
+      "hsk10": [
+        "7318.29-0000"
+      ],
+      "name": "Other Non-threaded Steel Articles",
+      "name_kr": "철강제 기타 무나사 제품 (핀·클립 등)",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 무나사 파스너(핀·클립): 2026 EU CBAM(CN 7318) 직접 대상 및 미국 Sec.232 파생제품 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7318.29-0000",
+            "desc": "철강제 기타 무나사 제품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7318.29.00.00",
+            "desc": "철강제 기타 무나사 제품 (USITC API 대조)",
+            "mfn": "2.8% [USITC]",
+            "mfn_rate": 2.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7318.29-00",
+            "desc": "철강제 기타 무나사 제품 (EU CBAM 대상)",
+            "mfn": "3.7%",
+            "mfn_rate": 3.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7318.29-00",
+            "desc": "철강제 기타 무나사 제품",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7318.29-90",
+            "desc": "철강제 기타 무나사 제품 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7318.29-99",
+            "desc": "철강제 무나사 제품 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7320.10",
+      "hsk10": [
+        "7320.10-2000"
+      ],
+      "name": "Steel Leaf-springs",
+      "name_kr": "철강제 판스프링",
+      "category": "철강 스프링",
+      "is_primary": false,
+      "note": "자동차용 철강 판스프링: 각국 세부 FTA 양허표 확정 시 업데이트 가능.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7320.10-2000",
+            "desc": "자동차용 철강제 판스프링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7320.10.30.00",
+            "desc": "자동차 서스펜션/판스프링 (USITC API 대조)",
+            "mfn": "3.2% [USITC]",
+            "mfn_rate": 3.2,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7320.10-11",
+            "desc": "철강제 판스프링 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7320.10-20",
+            "desc": "자동차용 판스프링",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7320.10-11",
+            "desc": "자동차용 판스프링 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7320.10-99",
+            "desc": "판스프링 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7320.20",
+      "hsk10": [
+        "7320.20-9000",
+        "7320.20-1000"
+      ],
+      "name": "Steel Helical Springs",
+      "name_kr": "철강제 코일 스프링",
+      "category": "철강 스프링",
+      "is_primary": false,
+      "note": "철강 코일스프링: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7320.20-9000",
+            "desc": "철강제 코일 스프링 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7320.20.10.00",
+            "desc": "자동차용 코일 스프링 (USITC API 대조)",
+            "mfn": "3.2% [USITC]",
+            "mfn_rate": 3.2,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7320.20-89",
+            "desc": "철강제 코일 스프링 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7320.20-90",
+            "desc": "철강제 코일 스프링",
+            "mfn": "10.0%",
+            "mfn_rate": 10.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7320.20-00",
+            "desc": "코일 스프링 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7320.20-99",
+            "desc": "코일 스프링 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7326.90",
+      "hsk10": [
+        "7326.90-9000"
+      ],
+      "name": "Other Articles of Iron or Steel",
+      "name_kr": "기타 철강제 가공품",
+      "category": "철강 원소재 · 가공품 (232조·CBAM)",
+      "is_primary": false,
+      "note": "기타 철강 가공품(CN 7326): 2026 EU CBAM 대상 및 미국 Sec.232 철강 파생제품 확인 필수!",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7326.90-9000",
+            "desc": "기타 철강제품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7326.90.10.00",
+            "desc": "기타 철강 가공품 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7326.90-98",
+            "desc": "기타 철강 가공품 (EU CBAM 대상)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7326.90-90",
+            "desc": "기타 철강제품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7326.90-99",
+            "desc": "기타 철강제품 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7326.90-99",
+            "desc": "기타 철강제품 (PROSEC 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "7616.10",
+      "hsk10": [
+        "7616.10-0000"
+      ],
+      "name": "Aluminium Fasteners (Bolts/Nuts/Rivets)",
+      "name_kr": "알루미늄제 볼트 · 너트 · 워셔 · 리벳",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "알루미늄 파스너: 2026 EU CBAM(CN 7616 알루미늄) 및 미국 Sec.232 알루미늄 파생제품 직접 대상!",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "7616.10-0000",
+            "desc": "알루미늄제 못·볼트·너트·워셔·리벳",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "7616.10.10.00",
+            "desc": "알루미늄 파스너 (USITC API 대조)",
+            "mfn": "5.7% [USITC]",
+            "mfn_rate": 5.7,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "7616.10-00",
+            "desc": "알루미늄 파스너 (EU CBAM 대상)",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "7616.10-00",
+            "desc": "알루미늄 파스너",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "7616.10-00",
+            "desc": "알루미늄 파스너 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "7616.10-99",
+            "desc": "알루미늄 파스너 (PROSEC 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8302.30",
+      "hsk10": [
+        "8302.30-0000"
+      ],
+      "name": "Automotive Mounting Brackets & Fittings",
+      "name_kr": "자동차용 장착구 · 마운팅 브래킷",
+      "category": "금속 체결부품",
+      "is_primary": false,
+      "note": "2차 대상 HS코드 Pool 포함(8302.30-0000): 미국 USITC 공식 MFN 2.0% 대조.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8302.30-0000",
+            "desc": "자동차용 비금속제 장착구·부속품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8302.30.30",
+            "desc": "자동차용 장착구·브래킷 (USITC API 공식: 2.0%)",
+            "mfn": "2.0% [USITC]",
+            "mfn_rate": 2.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8302.30-00",
+            "desc": "자동차용 장착구·브래킷 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8302.30-00",
+            "desc": "자동차용 장착구",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8302.30-90",
+            "desc": "자동차용 장착구 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8302.30-99",
+            "desc": "자동차용 장착구 (PROSEC 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8308.20",
+      "hsk10": [
+        "8308.20-0000"
+      ],
+      "name": "Tubular / Bifurcated Rivets",
+      "name_kr": "비금속제 관형 · 분할 리벳",
+      "category": "금속 체결부품",
+      "is_primary": false,
+      "note": "관형·분할 리벳: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8308.20-0000",
+            "desc": "비금속제 관형·분할 리벳",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8308.20.30.00",
+            "desc": "철강제 관형·분할 리벳 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8308.20-00",
+            "desc": "관형·분할 리벳 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8308.20-00",
+            "desc": "관형·분할 리벳",
+            "mfn": "10.5%",
+            "mfn_rate": 10.5,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8308.20-00",
+            "desc": "관형·분할 리벳 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8308.20-99",
+            "desc": "관형·분할 리벳 (PROSEC 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8482.10",
+      "hsk10": [
+        "8482.10-2000"
+      ],
+      "name": "Ball Bearings",
+      "name_kr": "볼 베어링",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "볼 베어링: 대미 수출 시 반덤핑(AD) 대상 품목·규격 여부 별도 확인 권장.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8482.10-2000",
+            "desc": "볼 베어링 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8482.10.10",
+            "desc": "볼 베어링 (USITC API 대조)",
+            "mfn": "2.4% [USITC]",
+            "mfn_rate": 2.4,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8482.10-90",
+            "desc": "볼 베어링 (EU CN)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8482.10-20",
+            "desc": "볼 베어링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8482.10-11",
+            "desc": "볼 베어링 (BCD 7.5%+SWS 0.75%)",
             "mfn": "8.25% (실효)",
             "mfn_rate": 8.25,
             "valuation": "CIF"
@@ -912,8 +1520,410 @@
         ],
         "MX": [
           {
-            "code": "3907.10-01",
-            "desc": "폴리아세탈 (PROSEC 적용 검토)",
+            "code": "8482.10-99",
+            "desc": "볼 베어링 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8482.40",
+      "hsk10": [
+        "8482.40-0000"
+      ],
+      "name": "Needle Roller Bearings",
+      "name_kr": "니들 롤러 베어링",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "니들 롤러 베어링: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8482.40-0000",
+            "desc": "니들 롤러 베어링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8482.40.00.00",
+            "desc": "니들 롤러 베어링 (USITC API 대조)",
+            "mfn": "5.8% [USITC]",
+            "mfn_rate": 5.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8482.40-00",
+            "desc": "니들 롤러 베어링 (EU CN)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8482.40-00",
+            "desc": "니들 롤러 베어링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8482.40-00",
+            "desc": "니들 롤러 베어링 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8482.40-01",
+            "desc": "니들 롤러 베어링 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8483.10",
+      "hsk10": [
+        "8483.10-9010"
+      ],
+      "name": "Transmission Shafts & Cranks",
+      "name_kr": "전동축(샤프트) · 크랭크",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "자동차용 전동축/샤프트: 미국 Sec.232 자동차부품 및 각국 FTA 양허표 확인 필요.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8483.10-9010",
+            "desc": "자동차용 전동축 및 크랭크",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8483.10.10",
+            "desc": "자동차용 전동축·샤프트 (USITC API 대조)",
+            "mfn": "2.5% [USITC]",
+            "mfn_rate": 2.5,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8483.10-95",
+            "desc": "전동축 및 크랭크 (EU CN)",
+            "mfn": "4.0%",
+            "mfn_rate": 4.0,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8483.10-90",
+            "desc": "전동축 및 크랭크",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8483.10-99",
+            "desc": "전동축·크랭크 (BCD 15%+SWS 1.5%)",
+            "mfn": "16.5% (실효)",
+            "mfn_rate": 16.5,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8483.10-99",
+            "desc": "전동축·크랭크 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8483.30",
+      "hsk10": [
+        "8483.30-9000"
+      ],
+      "name": "Bearing Housings & Plain Shaft Bearings",
+      "name_kr": "베어링 하우징 · 플레인 샤프트 베어링",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "베어링 하우징·부시류: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8483.30-9000",
+            "desc": "베어링 하우징 및 플레인 샤프트 베어링",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8483.30.40",
+            "desc": "베어링 하우징·플레인 베어링 (USITC API 대조)",
+            "mfn": "4.5% [USITC]",
+            "mfn_rate": 4.5,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8483.30-80",
+            "desc": "플레인 샤프트 베어링 (EU CN)",
+            "mfn": "4.5%",
+            "mfn_rate": 4.5,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8483.30-00",
+            "desc": "베어링 하우징·플레인 베어링",
+            "mfn": "6.0%",
+            "mfn_rate": 6.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8483.30-00",
+            "desc": "베어링 하우징 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8483.30-99",
+            "desc": "베어링 하우징 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8483.90",
+      "hsk10": [
+        "8483.90-9000"
+      ],
+      "name": "Toothed Wheels & Shaft Parts",
+      "name_kr": "기어 · 전동축 부분품",
+      "category": "베어링 · 전동축 · 기어",
+      "is_primary": false,
+      "note": "기어·전동축 부분품: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8483.90-9000",
+            "desc": "기어·클러치·전동축 부분품 (기타)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8483.90.10",
+            "desc": "기어·전동축 부분품 (USITC API 대조)",
+            "mfn": "2.8% [USITC]",
+            "mfn_rate": 2.8,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8483.90-89",
+            "desc": "기어·전동축 부분품 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8483.90-00",
+            "desc": "기어·전동축 부분품",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8483.90-00",
+            "desc": "기어·전동축 부분품 (BCD 7.5%+SWS 0.75%)",
+            "mfn": "8.25% (실효)",
+            "mfn_rate": 8.25,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8483.90-99",
+            "desc": "기어·전동축 부분품 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8501.10",
+      "hsk10": [
+        "8501.10-1000"
+      ],
+      "name": "Electric Motors (≤ 37.5W)",
+      "name_kr": "소형 전동기 · 모터 (37.5W 이하)",
+      "category": "전장 · 모터 · 하네스",
+      "is_primary": false,
+      "note": "조향/액추에이터용 소형 DC 모터: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8501.10-1000",
+            "desc": "직류 전동기 (출력 37.5W 이하)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8501.10.20.00",
+            "desc": "소형 전동기 37.5W 이하 (USITC API 대조)",
+            "mfn": "6.7% [USITC]",
+            "mfn_rate": 6.7,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8501.10-99",
+            "desc": "소형 전동기 37.5W 이하 (EU CN)",
+            "mfn": "2.7%",
+            "mfn_rate": 2.7,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8501.10-99",
+            "desc": "소형 전동기",
+            "mfn": "9.0%",
+            "mfn_rate": 9.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8501.10-19",
+            "desc": "소형 전동기 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8501.10-99",
+            "desc": "소형 전동기 (PROSEC/IMMEX 검토)",
+            "mfn": "PROSEC 0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8544.42",
+      "hsk10": [
+        "8544.42-2090"
+      ],
+      "name": "Electric Conductors w/ Connectors",
+      "name_kr": "커넥터 부착 와이어링 하네스 · 전선 (1,000V 이하)",
+      "category": "전장 · 모터 · 하네스",
+      "is_primary": false,
+      "note": "전장 와이어링 하네스/케이블: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8544.42-2090",
+            "desc": "접속자 부착 절연전선 (1,000V 이하)",
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8544.42.10.00",
+            "desc": "커넥터 부착 전선·하네스 (USITC API 대조)",
+            "mfn": "0.0% (Free) [USITC]",
+            "mfn_rate": 0.0,
+            "valuation": "FOB"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8544.42-90",
+            "desc": "커넥터 부착 전선 (EU CN)",
+            "mfn": "3.3%",
+            "mfn_rate": 3.3,
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8544.42-21",
+            "desc": "접속자 부착 전선",
+            "mfn": "0.0%",
+            "mfn_rate": 0.0,
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8544.42-99",
+            "desc": "커넥터 부착 전선 (BCD 10%+SWS 1%)",
+            "mfn": "11.0% (실효)",
+            "mfn_rate": 11.0,
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8544.42-99",
+            "desc": "커넥터 부착 전선 (PROSEC/IMMEX 검토)",
             "mfn": "PROSEC 0%",
             "mfn_rate": 0.0,
             "valuation": "CIF"
@@ -2034,7 +3044,7 @@
   "api_checks": {
     "usitc": {
       "8708.94": {
-        "checked_at": "2026-12-22T10:03+09:00",
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 8,
         "items": [
           {
@@ -2096,8 +3106,358 @@
         ],
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
+      "3907.10": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 1,
+        "items": [
+          {
+            "htsno": "3907.10.00.00",
+            "description": "Polyacetals",
+            "general": "6.5%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "2.2¢/kg + 33.5%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "3908.10": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 1,
+        "items": [
+          {
+            "htsno": "3908.10.00.00",
+            "description": "Polyamide-6, -11, -12, -6,6, -6,9, -6,10 or -6,12",
+            "general": "6.3%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "15.4¢/kg + 51.5%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "3923.50": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 1,
+        "items": [
+          {
+            "htsno": "3923.50.00.00",
+            "description": "Stoppers, lids, caps and other closures",
+            "general": "5.3%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "3926.90": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 43,
+        "items": [
+          {
+            "htsno": "3926.90.10.00",
+            "description": "Buckets and pails",
+            "general": "3.4%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          },
+          {
+            "htsno": "3926.90.16.00",
+            "description": "Pacifiers",
+            "general": "3.1%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "3926.90.21.00",
+            "description": "Ice bags; douche bags, enema bags, hot water bottles, and fittings therefor; invalid and similar nursing cushions; dress shields; pessaries;",
+            "general": "4.2%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "3926.90.25.00",
+            "description": "Handles and knobs, not elsewhere specified or included, of plastics",
+            "general": "6.5%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "57.5%"
+          },
+          {
+            "htsno": "3926.90.30.00",
+            "description": "Parts for yachts or pleasure boats of heading 8903; parts of canoes, racing shells, pneumatic craft and pleasure boats which are not of a ty",
+            "general": "4.2%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "30%"
+          },
+          {
+            "htsno": "3926.90.33.00",
+            "description": "Handbags",
+            "general": "6.5%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "60%"
+          },
+          {
+            "htsno": "3926.90.35.00",
+            "description": "Other",
+            "general": "6.5%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "60%"
+          },
+          {
+            "htsno": "3926.90.40.00",
+            "description": "Imitation gemstones",
+            "general": "2.8%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "20%"
+          },
+          {
+            "htsno": "3926.90.45",
+            "description": "Gaskets, washers and other seals",
+            "general": "3.5%",
+            "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "3926.90.45.10",
+            "description": "O-Rings",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "3926.90.45.90",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "3926.90.48.00",
+            "description": "Photo albums",
+            "general": "3.4%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "4016.93": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 8,
+        "items": [
+          {
+            "htsno": "4016.93.10",
+            "description": "Of a kind used in the automotive goods of chapter 87",
+            "general": "2.5%",
+            "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "4016.93.10.10",
+            "description": "O-Rings",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "4016.93.10.20",
+            "description": "Oil seals",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "4016.93.10.50",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "4016.93.50",
+            "description": "Other",
+            "general": "2.5%",
+            "special": "Free (A*,AU,BH,C,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "4016.93.50.10",
+            "description": "O-Rings",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "4016.93.50.20",
+            "description": "Oil seals",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "4016.93.50.50",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "4016.99": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 13,
+        "items": [
+          {
+            "htsno": "4016.99.03.00",
+            "description": "Containers, with or without their closures, of a kind used for the packing, transporting or marketing of merchandise",
+            "general": "3%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          },
+          {
+            "htsno": "4016.99.05.00",
+            "description": "Household articles not elsewhere specified or included",
+            "general": "3.4%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          },
+          {
+            "htsno": "4016.99.10.00",
+            "description": "Handles and knobs",
+            "general": "3.3%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "57.5%"
+          },
+          {
+            "htsno": "4016.99.15.00",
+            "description": "Caps, lids, seals, stoppers and other closures",
+            "general": "2.7%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          },
+          {
+            "htsno": "4016.99.20.00",
+            "description": "Toys for pets",
+            "general": "4.3%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          },
+          {
+            "htsno": "4016.99.30.00",
+            "description": "Vibration control goods of a kind used in the vehicles of headings 8701 through 8705",
+            "general": "Free",
+            "special": "-",
+            "other": "35%"
+          },
+          {
+            "htsno": "4016.99.35",
+            "description": "Other",
+            "general": "Free",
+            "special": "-",
+            "other": "35%"
+          },
+          {
+            "htsno": "4016.99.35.10",
+            "description": "Rubber bands",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "4016.99.35.50",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "4016.99.55.00",
+            "description": "Vibration control goods of a kind used in the vehicles of headings 8701 through 8705",
+            "general": "2.5%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          },
+          {
+            "htsno": "4016.99.60",
+            "description": "Other",
+            "general": "2.5%",
+            "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "80%"
+          },
+          {
+            "htsno": "4016.99.60.10",
+            "description": "Mechanical articles for motor vehicles",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "7215.50": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 8,
+        "items": [
+          {
+            "htsno": "7215.50.00",
+            "description": "Other, not further worked than cold-formed or cold-finished",
+            "general": "Free",
+            "special": "-",
+            "other": "0.3¢/kg + 20%"
+          },
+          {
+            "htsno": "7215.50.00.16",
+            "description": "With a diameter or cross section measuring less than 76 mm",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7215.50.00.18",
+            "description": "With a diameter or cross section measuring 76 mm or more but not exceeding 228 mm",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7215.50.00.20",
+            "description": "With a diameter or cross section exceeding 228 mm",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7215.50.00.61",
+            "description": "With a diameter or cross section measuring less than 76 mm",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7215.50.00.63",
+            "description": "With a diameter or cross section measuring 76 mm or more but not exceeding 228 mm",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7215.50.00.65",
+            "description": "With a diameter or cross section exceeding 228 mm",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7215.50.00.90",
+            "description": "Containing by weight 0.6 percent or more of carbon",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
       "7318.15": {
-        "checked_at": "2026-12-22T10:03+09:00",
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 32,
         "items": [
           {
@@ -2188,7 +3548,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.16": {
-        "checked_at": "2026-12-22T10:03+09:00",
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 6,
         "items": [
           {
@@ -2236,8 +3596,36 @@
         ],
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
+      "7318.21": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 3,
+        "items": [
+          {
+            "htsno": "7318.21.00",
+            "description": "Spring washers and other lock washers",
+            "general": "5.8%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG) 2.9% (JP)",
+            "other": "35%"
+          },
+          {
+            "htsno": "7318.21.00.30",
+            "description": "Helical spring lock washers",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7318.21.00.90",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
       "7318.22": {
-        "checked_at": "2026-12-22T10:03+09:00",
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 1,
         "items": [
           {
@@ -2251,7 +3639,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.24": {
-        "checked_at": "2026-12-22T10:03+09:00",
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 1,
         "items": [
           {
@@ -2264,8 +3652,22 @@
         ],
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
+      "7318.29": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 1,
+        "items": [
+          {
+            "htsno": "7318.29.00.00",
+            "description": "Other",
+            "general": "2.8%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
       "7320.10": {
-        "checked_at": "2026-12-22T10:03+09:00",
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 7,
         "items": [
           {
@@ -2321,7 +3723,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7320.20": {
-        "checked_at": "2026-12-22T10:03+09:00",
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 6,
         "items": [
           {
@@ -2369,8 +3771,204 @@
         ],
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
+      "7326.90": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 16,
+        "items": [
+          {
+            "htsno": "7326.90.10.00",
+            "description": "Of tinplate",
+            "general": "Free",
+            "special": "-",
+            "other": "45%"
+          },
+          {
+            "htsno": "7326.90.25.00",
+            "description": "Cable or inner wire for caliper and cantilever brakes and casing therefor, whether or not cut to length",
+            "general": "Free",
+            "special": "-",
+            "other": "45%"
+          },
+          {
+            "htsno": "7326.90.35.00",
+            "description": "Containers of a kind normally carried on the person, in the pocket or in the handbag",
+            "general": "7.8%",
+            "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+            "other": "110%"
+          },
+          {
+            "htsno": "7326.90.45.00",
+            "description": "Horse and mule shoes",
+            "general": "Free",
+            "special": "-",
+            "other": "10%"
+          },
+          {
+            "htsno": "7326.90.60.00",
+            "description": "Coated or plated with precious metal",
+            "general": "8.6%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "65%"
+          },
+          {
+            "htsno": "7326.90.86",
+            "description": "Other",
+            "general": "2.9%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "7326.90.86.05",
+            "description": "Rods for electrical grounding",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7326.90.86.10",
+            "description": "Laminated goods consisting of two or more flat-rolled sheets of iron or steel held together with an adhesive or having a core of non-metalli",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7326.90.86.30",
+            "description": "Hangers and similar supports for tubes and pipes",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7326.90.86.35",
+            "description": "Fence posts, studded with corrugations, knobs, studs, notches or similar protrusions, with or without anchor plates",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7326.90.86.45",
+            "description": "Barbed tape",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7326.90.86.60",
+            "description": "Ladders",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "7616.10": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 9,
+        "items": [
+          {
+            "htsno": "7616.10.10.00",
+            "description": "Nails, tacks and staples",
+            "general": "5.7%",
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "7616.10.30.00",
+            "description": "Rivets",
+            "general": "4.7%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "7616.10.50.00",
+            "description": "Cotters and cotter pins",
+            "general": "5.7%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "7616.10.70",
+            "description": "Having shanks, threads or holes over 6 mm in diameter",
+            "general": "5.5%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG) 2.75% (JP)",
+            "other": "45%"
+          },
+          {
+            "htsno": "7616.10.70.30",
+            "description": "Threaded fasteners",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7616.10.70.90",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7616.10.90",
+            "description": "Other",
+            "general": "6%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "7616.10.90.30",
+            "description": "Threaded fasteners",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "7616.10.90.90",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "8302.30": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 4,
+        "items": [
+          {
+            "htsno": "8302.30.30",
+            "description": "Of iron or steel, of aluminum or of zinc",
+            "general": "2%",
+            "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "8302.30.30.10",
+            "description": "Pneumatic cylinders for lifting, lowering, dampening or counter-balancing",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8302.30.30.60",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8302.30.60.00",
+            "description": "Other",
+            "general": "3.5%",
+            "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
       "8308.20": {
-        "checked_at": "2026-12-22T10:03+09:00",
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 2,
         "items": [
           {
@@ -2390,153 +3988,90 @@
         ],
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
-      "4016.93": {
-        "checked_at": "2026-12-22T10:03+09:00",
-        "count": 8,
+      "8482.10": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 19,
         "items": [
           {
-            "htsno": "4016.93.10",
-            "description": "Of a kind used in the automotive goods of chapter 87",
-            "general": "2.5%",
-            "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "25%"
-          },
-          {
-            "htsno": "4016.93.10.10",
-            "description": "O-Rings",
-            "general": "-",
-            "special": "-",
-            "other": "-"
-          },
-          {
-            "htsno": "4016.93.10.20",
-            "description": "Oil seals",
-            "general": "-",
-            "special": "-",
-            "other": "-"
-          },
-          {
-            "htsno": "4016.93.10.50",
-            "description": "Other",
-            "general": "-",
-            "special": "-",
-            "other": "-"
-          },
-          {
-            "htsno": "4016.93.50",
-            "description": "Other",
-            "general": "2.5%",
-            "special": "Free (A*,AU,BH,C,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "25%"
-          },
-          {
-            "htsno": "4016.93.50.10",
-            "description": "O-Rings",
-            "general": "-",
-            "special": "-",
-            "other": "-"
-          },
-          {
-            "htsno": "4016.93.50.20",
-            "description": "Oil seals",
-            "general": "-",
-            "special": "-",
-            "other": "-"
-          },
-          {
-            "htsno": "4016.93.50.50",
-            "description": "Other",
-            "general": "-",
-            "special": "-",
-            "other": "-"
-          }
-        ],
-        "source": "USITC Harmonized Tariff Schedule REST API"
-      },
-      "4016.99": {
-        "checked_at": "2026-12-22T10:03+09:00",
-        "count": 13,
-        "items": [
-          {
-            "htsno": "4016.99.03.00",
-            "description": "Containers, with or without their closures, of a kind used for the packing, transporting or marketing of merchandise",
-            "general": "3%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "80%"
-          },
-          {
-            "htsno": "4016.99.05.00",
-            "description": "Household articles not elsewhere specified or included",
-            "general": "3.4%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "80%"
-          },
-          {
-            "htsno": "4016.99.10.00",
-            "description": "Handles and knobs",
-            "general": "3.3%",
-            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "57.5%"
-          },
-          {
-            "htsno": "4016.99.15.00",
-            "description": "Caps, lids, seals, stoppers and other closures",
-            "general": "2.7%",
-            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "80%"
-          },
-          {
-            "htsno": "4016.99.20.00",
-            "description": "Toys for pets",
-            "general": "4.3%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "80%"
-          },
-          {
-            "htsno": "4016.99.30.00",
-            "description": "Vibration control goods of a kind used in the vehicles of headings 8701 through 8705",
-            "general": "Free",
-            "special": "-",
+            "htsno": "8482.10.10",
+            "description": "Ball bearings with integral shafts",
+            "general": "2.4%",
+            "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
             "other": "35%"
           },
           {
-            "htsno": "4016.99.35",
-            "description": "Other",
-            "general": "Free",
-            "special": "-",
-            "other": "35%"
-          },
-          {
-            "htsno": "4016.99.35.10",
-            "description": "Rubber bands",
+            "htsno": "8482.10.10.40",
+            "description": "Bearings having an outside diameter not over 30 mm",
             "general": "-",
             "special": "-",
             "other": "-"
           },
           {
-            "htsno": "4016.99.35.50",
+            "htsno": "8482.10.10.80",
             "description": "Other",
             "general": "-",
             "special": "-",
             "other": "-"
           },
           {
-            "htsno": "4016.99.55.00",
-            "description": "Vibration control goods of a kind used in the vehicles of headings 8701 through 8705",
-            "general": "2.5%",
-            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "80%"
-          },
-          {
-            "htsno": "4016.99.60",
+            "htsno": "8482.10.50",
             "description": "Other",
-            "general": "2.5%",
-            "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "80%"
+            "general": "9%",
+            "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "67%"
           },
           {
-            "htsno": "4016.99.60.10",
-            "description": "Mechanical articles for motor vehicles",
+            "htsno": "8482.10.50.04",
+            "description": "Unground bearings",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8482.10.50.08",
+            "description": "Thrust bearings",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8482.10.50.12",
+            "description": "Linear bearings",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8482.10.50.16",
+            "description": "Flanged",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8482.10.50.24",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8482.10.50.28",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8482.10.50.32",
+            "description": "Maximum or full capacity type",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8482.10.50.36",
+            "description": "Under 9 mm",
             "general": "-",
             "special": "-",
             "other": "-"
@@ -2544,107 +4079,387 @@
         ],
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
-      "3926.90": {
-        "checked_at": "2026-12-22T10:03+09:00",
-        "count": 43,
-        "items": [
-          {
-            "htsno": "3926.90.10.00",
-            "description": "Buckets and pails",
-            "general": "3.4%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "80%"
-          },
-          {
-            "htsno": "3926.90.16.00",
-            "description": "Pacifiers",
-            "general": "3.1%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "25%"
-          },
-          {
-            "htsno": "3926.90.21.00",
-            "description": "Ice bags; douche bags, enema bags, hot water bottles, and fittings therefor; invalid and similar nursing cushions; dress shields; pessaries;",
-            "general": "4.2%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "25%"
-          },
-          {
-            "htsno": "3926.90.25.00",
-            "description": "Handles and knobs, not elsewhere specified or included, of plastics",
-            "general": "6.5%",
-            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "57.5%"
-          },
-          {
-            "htsno": "3926.90.30.00",
-            "description": "Parts for yachts or pleasure boats of heading 8903; parts of canoes, racing shells, pneumatic craft and pleasure boats which are not of a ty",
-            "general": "4.2%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "30%"
-          },
-          {
-            "htsno": "3926.90.33.00",
-            "description": "Handbags",
-            "general": "6.5%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "60%"
-          },
-          {
-            "htsno": "3926.90.35.00",
-            "description": "Other",
-            "general": "6.5%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "60%"
-          },
-          {
-            "htsno": "3926.90.40.00",
-            "description": "Imitation gemstones",
-            "general": "2.8%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "20%"
-          },
-          {
-            "htsno": "3926.90.45",
-            "description": "Gaskets, washers and other seals",
-            "general": "3.5%",
-            "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "25%"
-          },
-          {
-            "htsno": "3926.90.45.10",
-            "description": "O-Rings",
-            "general": "-",
-            "special": "-",
-            "other": "-"
-          },
-          {
-            "htsno": "3926.90.45.90",
-            "description": "Other",
-            "general": "-",
-            "special": "-",
-            "other": "-"
-          },
-          {
-            "htsno": "3926.90.48.00",
-            "description": "Photo albums",
-            "general": "3.4%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "80%"
-          }
-        ],
-        "source": "USITC Harmonized Tariff Schedule REST API"
-      },
-      "3907.10": {
-        "checked_at": "2026-12-22T10:03+09:00",
+      "8482.40": {
+        "checked_at": "2026-12-22T10:29+09:00",
         "count": 1,
         "items": [
           {
-            "htsno": "3907.10.00.00",
-            "description": "Polyacetals",
-            "general": "6.5%",
-            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
-            "other": "2.2¢/kg + 33.5%"
+            "htsno": "8482.40.00.00",
+            "description": "Needle roller bearings, including cage and needle roller assemblies",
+            "general": "5.8%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "67%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "8483.10": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 8,
+        "items": [
+          {
+            "htsno": "8483.10.10",
+            "description": "Designed for use solely or principally with spark-ignition internal combustion piston engines or rotary engines",
+            "general": "2.5%",
+            "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "35%"
+          },
+          {
+            "htsno": "8483.10.10.10",
+            "description": "For motorcycles",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.10.10.30",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.10.10.50",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.10.30",
+            "description": "Other",
+            "general": "2.5%",
+            "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "35%"
+          },
+          {
+            "htsno": "8483.10.30.10",
+            "description": "For vehicles of chapter 87",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.10.30.50",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.10.50.00",
+            "description": "Other transmission shafts and cranks",
+            "general": "Free",
+            "special": "-",
+            "other": "30%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "8483.30": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 12,
+        "items": [
+          {
+            "htsno": "8483.30.40",
+            "description": "Flange, take-up, cartridge and hanger units",
+            "general": "4.5%",
+            "special": "Free (A,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "8483.30.40.40",
+            "description": "Ball or roller bearing type",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.40.80",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.80",
+            "description": "Other",
+            "general": "4.5%",
+            "special": "Free (A+,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "8483.30.80.20",
+            "description": "Ball or roller bearing type",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.80.40",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.80.55",
+            "description": "Rod end bearings",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.80.65",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.80.71",
+            "description": "Of copper or copper alloys",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.80.79",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.80.81",
+            "description": "Of copper or copper alloys",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.30.80.89",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "8483.90": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 14,
+        "items": [
+          {
+            "htsno": "8483.90.10",
+            "description": "Chain sprockets and parts thereof",
+            "general": "2.8%",
+            "special": "Free (A*,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "8483.90.10.10",
+            "description": "Forged",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.90.10.50",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.90.20.00",
+            "description": "Parts of flange, take-up, cartridge and hanger units",
+            "general": "4.5%",
+            "special": "Free (A*,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "8483.90.30.00",
+            "description": "Other",
+            "general": "4.5%",
+            "special": "Free (A+,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "8483.90.50",
+            "description": "Parts of gearing, gear boxes and other speed changers",
+            "general": "2.5%",
+            "special": "Free (A*,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "27.5%"
+          },
+          {
+            "htsno": "8483.90.50.10",
+            "description": "Forged gear blanks",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.90.50.20",
+            "description": "Parts of gear boxes and speed changers for wind turbines",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.90.50.80",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8483.90.70.00",
+            "description": "Parts of articles of subheading 8483.20",
+            "general": "5.5%",
+            "special": "Free (A+,AU,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "8483.90.80",
+            "description": "Other",
+            "general": "2.8%",
+            "special": "Free (A+,AU,B,BH, C,CL,CO,D,E, IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          },
+          {
+            "htsno": "8483.90.80.10",
+            "description": "Parts of articles of subheading 8483.60.80",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "8501.10": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 11,
+        "items": [
+          {
+            "htsno": "8501.10.20.00",
+            "description": "Synchronous, valued not over $4 each",
+            "general": "6.7%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "90%"
+          },
+          {
+            "htsno": "8501.10.40",
+            "description": "Other",
+            "general": "4.4%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "35%"
+          },
+          {
+            "htsno": "8501.10.40.20",
+            "description": "AC",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8501.10.40.40",
+            "description": "Brushless",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8501.10.40.60",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8501.10.40.80",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8501.10.60",
+            "description": "Of 18.65 W or more but not exceeding 37.5 W",
+            "general": "2.8%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "35%"
+          },
+          {
+            "htsno": "8501.10.60.20",
+            "description": "AC",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8501.10.60.40",
+            "description": "Brushless",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8501.10.60.60",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8501.10.60.80",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "8544.42": {
+        "checked_at": "2026-12-22T10:29+09:00",
+        "count": 5,
+        "items": [
+          {
+            "htsno": "8544.42.10.00",
+            "description": "Fitted with modular telephone connectors",
+            "general": "Free",
+            "special": "-",
+            "other": "35%"
+          },
+          {
+            "htsno": "8544.42.20.00",
+            "description": "Of a kind used for telecommunications",
+            "general": "Free",
+            "special": "-",
+            "other": "35%"
+          },
+          {
+            "htsno": "8544.42.90",
+            "description": "Other",
+            "general": "2.6%",
+            "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "35%"
+          },
+          {
+            "htsno": "8544.42.90.10",
+            "description": "Extension cords as defined in statistical note 7 to this chapter",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8544.42.90.90",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
           }
         ],
         "source": "USITC Harmonized Tariff Schedule REST API"

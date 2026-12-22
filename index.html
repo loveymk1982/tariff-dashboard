@@ -1178,7 +1178,10 @@ function initSim(){
   const hsSel = document.getElementById("sim-hs");
   expSel.innerHTML = ORDER.map(c => `<option value="${c}">${DATA.countries[c].name} (${c})</option>`).join("");
   impSel.innerHTML = ["US", "PL", "CN", "MX", "IN", "KR"].map(c => `<option value="${c}">${DATA.countries[c].name} - ${DATA.countries[c].entity}</option>`).join("");
-  hsSel.innerHTML = (DATA.products || []).map(p => `<option value="${p.hs6}">${p.hs6} · ${p.name_kr}</option>`).join("");
+  hsSel.innerHTML = (DATA.products || []).map(p => {
+    const c10 = (p.hsk10 && p.hsk10.length) ? ` [${p.hsk10[0]}]` : "";
+    return `<option value="${p.hs6}">${p.hs6} · ${p.name_kr}${c10}</option>`;
+  }).join("");
   expSel.value = "MX";
   impSel.value = "US";
 
