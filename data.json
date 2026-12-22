@@ -1,0 +1,1517 @@
+{
+  "generated_at": "2026-12-22T09:42+09:00",
+  "meta": {
+    "company": "NAMYANG NEXMO",
+    "title": "글로벌 법인 관세 대시보드",
+    "subtitle": "HS 8708.94 (스티어링 컬럼) · 실제 관세 기준 ('26년 7월 업데이트)",
+    "premise": "역내산율(원산지 결정기준) 충족 전제 기준 · 미충족 시 기본세율(MFN) 및 추가관세 적용",
+    "base_date": "2026-07-01",
+    "excel_ref_date": "2026-03-31",
+    "default_hs": "8708.94"
+  },
+  "origin_glossary": [
+    {
+      "code": "CTH",
+      "name": "4단위 세번변경",
+      "desc": "비원산지 재료와 최종 완제품의 HS코드 앞 4자리가 다를 것"
+    },
+    {
+      "code": "CTSH",
+      "name": "6단위 세번변경",
+      "desc": "비원산지 재료와 최종 완제품의 HS코드 앞 6자리가 다를 것"
+    },
+    {
+      "code": "RVC / BD",
+      "name": "역내부가가치율 (공제법)",
+      "desc": "(FOB가격 - 비원산지재료비) ÷ FOB가격 × 100 ≥ 기준% (예: BD50 = 역내산율 50%↑)"
+    },
+    {
+      "code": "BU",
+      "name": "역내부가가치율 (집적법)",
+      "desc": "원산지재료비 ÷ FOB가격 × 100 ≥ 기준% (예: BU35 = 35%↑)"
+    },
+    {
+      "code": "NC",
+      "name": "역내부가가치율 (순원가법)",
+      "desc": "(순원가 - 비원산지재료비) ÷ 순원가 × 100 ≥ 기준% (예: USMCA NC75 = 75%↑)"
+    },
+    {
+      "code": "MC",
+      "name": "비원산지재료 최대허용비율",
+      "desc": "비원산지재료비 ÷ 공장도가격(EXW) ≤ 기준% (예: MC50 = 비원산지 50%↓, 즉 역내산율 50%↑)"
+    }
+  ],
+  "countries": {
+    "KR": {
+      "code": "KR",
+      "name": "한국",
+      "name_en": "KOREA",
+      "entity": "NNK (남양넥스모 국내공장)",
+      "type": "plant",
+      "currency": "KRW",
+      "flag": "🇰🇷",
+      "is_exporter": true,
+      "is_importer": true
+    },
+    "MX": {
+      "code": "MX",
+      "name": "멕시코",
+      "name_en": "MEXICO",
+      "entity": "NNM (남양넥스모 멕시코공장)",
+      "type": "plant",
+      "currency": "MXN",
+      "flag": "🇲🇽",
+      "is_exporter": true,
+      "is_importer": true
+    },
+    "IN": {
+      "code": "IN",
+      "name": "인도",
+      "name_en": "INDIA",
+      "entity": "NNI (남양넥스모 인도공장)",
+      "type": "plant",
+      "currency": "INR",
+      "flag": "🇮🇳",
+      "is_exporter": true,
+      "is_importer": true
+    },
+    "PL": {
+      "code": "PL",
+      "name": "폴란드",
+      "name_en": "POLAND",
+      "entity": "NNP (남양넥스모 폴란드공장 · EU)",
+      "type": "plant",
+      "currency": "EUR",
+      "flag": "🇵🇱",
+      "is_exporter": true,
+      "is_importer": true
+    },
+    "CN": {
+      "code": "CN",
+      "name": "중국",
+      "name_en": "CHINA",
+      "entity": "NNC (남양넥스모 중국공장)",
+      "type": "plant",
+      "currency": "CNY",
+      "flag": "🇨🇳",
+      "is_exporter": true,
+      "is_importer": true
+    },
+    "US": {
+      "code": "US",
+      "name": "미국",
+      "name_en": "U.S",
+      "entity": "미국 (수입거점 · 오피스)",
+      "type": "office",
+      "currency": "USD",
+      "flag": "🇺🇸",
+      "is_exporter": true,
+      "is_importer": true
+    }
+  },
+  "products": [
+    {
+      "hs6": "8708.94",
+      "name": "COLUMN SUB ASS'Y / U-JOINT ASS'Y",
+      "name_kr": "스티어링 컬럼 · 조향장치 및 부분품",
+      "is_primary": true,
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8708.94-0000",
+            "desc": "핸들·조향축·조향기어박스 및 부분품",
+            "mfn": "8.0%",
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8708.94-7510",
+            "desc": "스티어링 컬럼·샤프트 부분품 (유니버설조인트 포함)",
+            "mfn": "2.50%",
+            "valuation": "FOB",
+            "usitc_hts": "8708.94.75"
+          },
+          {
+            "code": "8708.94-5000",
+            "desc": "스티어링 휠·컬럼·박스 (기타 차종)",
+            "mfn": "2.50%",
+            "valuation": "FOB",
+            "usitc_hts": "8708.94.50"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8708.94-3500",
+            "desc": "조향휠·조향컬럼·조향박스 (EU CN)",
+            "mfn": "4.5%",
+            "valuation": "CIF"
+          },
+          {
+            "code": "8708.94-9900",
+            "desc": "조향장치 기타 부분품 (참고)",
+            "mfn": "3.5%",
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8708.94-9000",
+            "desc": "조향장치 및 부분품 (기타)",
+            "mfn": "6.0%",
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8708.94-5000",
+            "desc": "조향휠·조향컬럼·조향박스 (인도 세번)",
+            "mfn": "15.0% (BCD)",
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8708.94-99",
+            "desc": "조향장치 및 부분품 (TIGIE 대표 세번 · 확인필요)",
+            "mfn": "PROSEC 0% (일반 MFN 별도)",
+            "valuation": "CIF"
+          }
+        ]
+      }
+    },
+    {
+      "hs6": "8302.30",
+      "name": "Mounting Bracket",
+      "name_kr": "자동차용 마운팅 브래킷 (비금속 장착구)",
+      "is_primary": false,
+      "note": "엑셀 우측 품목(8302.30) 확장 템플릿입니다. 사내 확정 세번·세율은 config.json에서 바로 업데이트할 수 있습니다.",
+      "sub_codes": {
+        "KR": [
+          {
+            "code": "8302.30-0000",
+            "desc": "자동차용 장착구·부속품 및 유사품",
+            "mfn": "8.0%",
+            "valuation": "CIF"
+          }
+        ],
+        "US": [
+          {
+            "code": "8302.30-3060",
+            "desc": "철강·알루미늄·아연제 자동차 장착구",
+            "mfn": "2.00%",
+            "valuation": "FOB",
+            "usitc_hts": "8302.30.30"
+          }
+        ],
+        "PL": [
+          {
+            "code": "8302.30-0000",
+            "desc": "자동차용 장착구·브래킷 (EU CN)",
+            "mfn": "2.7%",
+            "valuation": "CIF"
+          }
+        ],
+        "CN": [
+          {
+            "code": "8302.30-0000",
+            "desc": "자동차용 비금속 장착구",
+            "mfn": "6.0%",
+            "valuation": "CIF"
+          }
+        ],
+        "IN": [
+          {
+            "code": "8302.30-9000",
+            "desc": "자동차용 장착구 기타 (BCD+SWS)",
+            "mfn": "15.0% (BCD)",
+            "valuation": "CIF"
+          }
+        ],
+        "MX": [
+          {
+            "code": "8302.30-99",
+            "desc": "자동차용 장착구 (PROSEC/IMMEX 적용 검토)",
+            "mfn": "PROSEC 0%",
+            "valuation": "CIF"
+          }
+        ]
+      }
+    }
+  ],
+  "importers": {
+    "US": {
+      "hs_code": "8708.94-7510",
+      "mfn_rate": 2.5,
+      "mfn_label": "2.50%",
+      "valuation": "FOB",
+      "valuation_desc": "본선인도가격(FOB) 기준 과세 (운임·보험료 제외)",
+      "summary_note": "실제 적용관세는 MFN 2.5%에 무역확장법 232조(25%)·무역법 301조(25%) 및 양자 합의 상한(한미·EU 15%)을 반영합니다. 멕시코발 수출은 USMCA 역내산율(NC75) 충족 여부에 따라 0%와 27.5%로 크게 갈립니다.",
+      "badges": [
+        "Sec.232",
+        "Sec.301",
+        "USMCA NC75"
+      ],
+      "routes": {
+        "KR": {
+          "display_rate": "15%",
+          "effective_rate": 15.0,
+          "alt_rate": null,
+          "status": "warn",
+          "rvc_summary": "한미 합의 상한 15% (한-미 FTA 원산지: CTSH 또는 RVC 35~55%)",
+          "composition": "MFN 포함 총액 상한 (한미 합의)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "한미 합의 상한 (Sec.232 포함)",
+              "value": "총 15.0% 상한 적용"
+            },
+            {
+              "label": "협정 기본(한-미 FTA)",
+              "value": "0.0% (단, 현행 15% 합의세율 우선 적용)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "한-미 FTA",
+              "rate": "0.0% (현행 합의 15% 우선)",
+              "origin_rule": "CTSH or BU 35% or NC35 or BD55",
+              "rvc_req": "역내산율: 집적법 35%↑ / 순원가 35%↑ / 공제법 55%↑ (또는 6단위 세번변경)",
+              "cert_method": "자율증명 (수출자·생산자·수입자 작성, 한국산 원산지 입증 필수)"
+            }
+          ],
+          "other_taxes": []
+        },
+        "MX": {
+          "display_rate": "0% / 27.5%",
+          "short_rate": "0/27.5%",
+          "effective_rate": 0.0,
+          "alt_rate": 27.5,
+          "status": "cond",
+          "rvc_summary": "USMCA 역내산율 충족 시 0% (승용 NC75↑ · 기타 NC50↑) / 미충족 시 27.5%",
+          "composition": "USMCA 충족 시 0% / 미충족 시 2.5% + Sec.232 25%",
+          "breakdown": [
+            {
+              "label": "USMCA 역내산율 충족 시",
+              "value": "0.0% (무관세 · Sec.232 면제)"
+            },
+            {
+              "label": "미충족 시 기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "미충족 시 추가관세 (Sec.232)",
+              "value": "+25.0% (합계 27.5%)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "USMCA (미-멕시코-캐나다 협정)",
+              "rate": "0.0% (미충족 시 27.5%)",
+              "origin_rule": "(승용차 부품) NC75 / (기타 부품) CTH or NC50",
+              "rvc_req": "승용 핵심부품 순원가 역내산율 75%↑ (기타 50%↑) + 철강·알루미늄 역내조달 70%·LVC 요건",
+              "cert_method": "자율증명 (USMCA 원산지증명서 + BOM 원가명세서 상시 비치 필수)"
+            }
+          ],
+          "other_taxes": []
+        },
+        "PL": {
+          "display_rate": "15%",
+          "effective_rate": 15.0,
+          "alt_rate": null,
+          "status": "warn",
+          "rvc_summary": "비특혜 원산지(EU산) 판정 시 총 15% 정액 (미-EU 합의)",
+          "composition": "총 15% 정액 (미-EU 합의)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "실제 적용관세",
+              "value": "총 15.0% 정액"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "미-EU FTA 미체결",
+              "rate": "-",
+              "origin_rule": "비특혜 원산지(실질적 변형 기준) EU산 입증",
+              "rvc_req": "FTA 미체결 (단, 중국산 부품 단순조립 시 우회수출·301조 리스크 유의)",
+              "cert_method": "비특혜 원산지증명(필요 시 상공회의소 C/O)"
+            }
+          ],
+          "other_taxes": []
+        },
+        "IN": {
+          "display_rate": "27.5%",
+          "effective_rate": 27.5,
+          "alt_rate": null,
+          "status": "high",
+          "rvc_summary": "FTA 미체결 · 인도산 비특혜 원산지 기준 27.5%",
+          "composition": "2.5% + Sec.232 25%",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "자동차부품 추가관세 (Sec.232)",
+              "value": "+25.0%"
+            },
+            {
+              "label": "실효 합계",
+              "value": "27.5%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "미-인도 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "비특혜 원산지 기준",
+              "rvc_req": "특혜 역내산율 없음 (인도산 실질적 변형 입증)",
+              "cert_method": "비특혜 C/O"
+            }
+          ],
+          "other_taxes": []
+        },
+        "CN": {
+          "display_rate": "52.5%",
+          "effective_rate": 52.5,
+          "alt_rate": null,
+          "status": "critical",
+          "rvc_summary": "FTA 미체결 · 중국산 232조+301조 누적 52.5%",
+          "composition": "2.5% + Sec.232 25% + Sec.301 25%",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "2.50%"
+            },
+            {
+              "label": "무역확장법 232조 (자동차부품)",
+              "value": "+25.0%"
+            },
+            {
+              "label": "무역법 301조 (대중 제재관세)",
+              "value": "+25.0%"
+            },
+            {
+              "label": "실효 합계",
+              "value": "52.5%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "미-중 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "비특혜 원산지 (중국산)",
+              "rvc_req": "특혜 없음 · 제3국 경유 시에도 실질적 변형 미충족이면 중국산 52.5% 부과",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": []
+        }
+      }
+    },
+    "PL": {
+      "hs_code": "8708.94-3500",
+      "mfn_rate": 4.5,
+      "mfn_label": "4.5%",
+      "valuation": "CIF",
+      "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 과세",
+      "summary_note": "EU 관세동맹 기준(기본 4.5%). 한국(MC50)·멕시코(MC40)는 역내산율 충족 시 0%, 인도는 인도-EU FTA 발효·원산지 충족 시 4.5%→0% 인하 예정. 철강·알루미늄 소재 부품은 EU CBAM 관리 필수.",
+      "badges": [
+        "EU",
+        "CBAM",
+        "인도-EU FTA"
+      ],
+      "cbam_info": "EU 탄소국경조정제도(CBAM): 2026년 본격 시행 및 가공제품 확대 추세. 철강·알루미늄 원소재 및 적용 가공품 수입 시 내재 탄소배출량 검증 보고 및 CBAM 인증서 비용 발생 가능(공급망 배출데이터 관리 필수).",
+      "routes": {
+        "KR": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": 4.5,
+          "status": "zero",
+          "rvc_summary": "한-EU FTA 역내산율 충족 시 0% (CTH 또는 비원산지 50%↓ = 역내산 50%↑)",
+          "composition": "한-EU FTA 특혜 0% (미충족 시 4.5%)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "4.5%"
+            },
+            {
+              "label": "한-EU FTA 적용 (원산지 충족 시)",
+              "value": "0.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "한-EU FTA",
+              "rate": "0.0%",
+              "origin_rule": "CTH or MC50",
+              "rvc_req": "4단위 세번변경(CTH) 또는 비원산지 재료비 50% 이하 (역내산율 50% 이상)",
+              "cert_method": "자율증명 — 6,000유로 초과 선적 시 세관 '원산지인증수출자' 인증번호 필수"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "EU CBAM",
+              "rate": "모니터링",
+              "note": "철강·알루미늄 소재 내재배출량 확인"
+            }
+          ]
+        },
+        "US": {
+          "display_rate": "4.5%",
+          "effective_rate": 4.5,
+          "alt_rate": null,
+          "status": "low",
+          "rvc_summary": "FTA 미체결 · EU 기본관세(MFN) 4.5%",
+          "composition": "EU 기본관세(MFN) 4.5%",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "4.5%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "미-EU FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 역내산율 기준 없음 (MFN 4.5% 적용)",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": []
+        },
+        "MX": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": 4.5,
+          "status": "zero",
+          "rvc_summary": "EU-멕시코 협정 충족 시 0% (CTH 또는 비원산지 40%↓ = 역내산 60%↑)",
+          "composition": "EU-멕시코 글로벌 협정 0% (미충족 시 4.5%)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "4.5%"
+            },
+            {
+              "label": "EU-멕시코 협정 적용",
+              "value": "0.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "EU-멕시코 글로벌 협정 (구 협정)",
+              "rate": "0.0%",
+              "origin_rule": "CTH or MC40",
+              "rvc_req": "4단위 세번변경(CTH) 또는 비원산지 재료비 40% 이하 (역내산율 60% 이상)",
+              "cert_method": "EUR.1 이동증명서(세관 발급) 또는 인증수출자 송품장 신고"
+            }
+          ],
+          "other_taxes": []
+        },
+        "IN": {
+          "display_rate": "4.5→0%",
+          "effective_rate": 4.5,
+          "alt_rate": 0.0,
+          "status": "cond",
+          "rvc_summary": "인도-EU FTA 발효 및 원산지 충족 시 4.5% → 0%",
+          "composition": "현행 4.5% → 인도-EU FTA 적용 시 0%",
+          "breakdown": [
+            {
+              "label": "현행 기본세율 (MFN)",
+              "value": "4.5%"
+            },
+            {
+              "label": "인도-EU FTA 적용 시",
+              "value": "0.0% (발효·원산지 충족 시)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "인도-EU FTA (적용 시)",
+              "rate": "4.5% → 0.0%",
+              "origin_rule": "협정 발효 PSR 기준 적용 예정",
+              "rvc_req": "최종 발효 시 품목별 원산지기준(PSR)·역내산율(예상 45~55%) 충족 필수",
+              "cert_method": "REX 등록수출자 자율증명 또는 지정기관 C/O (발효안 확인)"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "EU CBAM",
+              "rate": "모니터링",
+              "note": "인도산 철강·알루미늄 탄소집약도 유의"
+            }
+          ]
+        },
+        "CN": {
+          "display_rate": "4.5%",
+          "effective_rate": 4.5,
+          "alt_rate": null,
+          "status": "low",
+          "rvc_summary": "FTA 미체결 · EU 기본관세(MFN) 4.5%",
+          "composition": "EU 기본관세(MFN) 4.5%",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "4.5%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "중-EU FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 역내산율 기준 없음 (MFN 4.5% 적용)",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "EU CBAM",
+              "rate": "모니터링",
+              "note": "원소재 배출량 데이터 관리"
+            }
+          ]
+        }
+      }
+    },
+    "CN": {
+      "hs_code": "8708.94-9000",
+      "mfn_rate": 6.0,
+      "mfn_label": "6.0%",
+      "valuation": "CIF",
+      "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 과세",
+      "summary_note": "전 거점 수입 시 기본세율 6.0% 적용. 한-중 FTA, RCEP, APTA 모두 중국 수입 8708.94 세번은 양허 제외 품목이므로 원산지 충족과 무관하게 기본세율 6.0%가 부과됩니다.",
+      "badges": [
+        "MFN 6%",
+        "FTA 양허제외"
+      ],
+      "routes": {
+        "KR": {
+          "display_rate": "6%",
+          "effective_rate": 6.0,
+          "alt_rate": null,
+          "status": "low",
+          "rvc_summary": "한-중 FTA·RCEP 모두 8708.94 양허 제외 → MFN 6.0%",
+          "composition": "기본세율 6.0% (한-중 FTA·RCEP 제외)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            },
+            {
+              "label": "한-중 FTA / RCEP",
+              "value": "양허 제외 (특혜 불가, 기본 6.0% 적용)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "한-중 FTA",
+              "rate": "제외 (MFN 6.0%)",
+              "origin_rule": "양허 제외",
+              "rvc_req": "8708.94는 중국측 양허 제외 품목으로 원산지증명 시에도 감면 없음",
+              "cert_method": "특혜 불가"
+            },
+            {
+              "signed": true,
+              "name": "RCEP",
+              "rate": "제외 (MFN 6.0%)",
+              "origin_rule": "양허 제외",
+              "rvc_req": "중국측 양허 제외 품목",
+              "cert_method": "특혜 불가"
+            }
+          ],
+          "other_taxes": []
+        },
+        "US": {
+          "display_rate": "6%",
+          "effective_rate": 6.0,
+          "alt_rate": null,
+          "status": "low",
+          "rvc_summary": "FTA 미체결 · 기본세율 6.0% (보복관세 추이 유의)",
+          "composition": "기본세율 6.0%",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "미-중 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음 (MFN 6.0%)",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": []
+        },
+        "MX": {
+          "display_rate": "6%",
+          "effective_rate": 6.0,
+          "alt_rate": null,
+          "status": "low",
+          "rvc_summary": "FTA 미체결 · 기본세율 6.0%",
+          "composition": "기본세율 6.0%",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "중-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음 (MFN 6.0%)",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": []
+        },
+        "PL": {
+          "display_rate": "6%",
+          "effective_rate": 6.0,
+          "alt_rate": null,
+          "status": "low",
+          "rvc_summary": "FTA 미체결 · 기본세율 6.0%",
+          "composition": "기본세율 6.0%",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "중-EU FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음 (MFN 6.0%)",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": []
+        },
+        "IN": {
+          "display_rate": "6%",
+          "effective_rate": 6.0,
+          "alt_rate": null,
+          "status": "low",
+          "rvc_summary": "APTA 양허 제외 · 기본세율 6.0%",
+          "composition": "기본세율 6.0% (APTA 제외)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "6.0%"
+            },
+            {
+              "label": "APTA",
+              "value": "양허 제외"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "중-인도 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "APTA 양허 제외 품목",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "APTA",
+              "rate": "제외",
+              "note": "8708.94 양허 제외"
+            }
+          ]
+        }
+      }
+    },
+    "MX": {
+      "hs_code": "8708.94-99 (확인필요)",
+      "mfn_rate": 0.0,
+      "mfn_label": "0% (PROSEC/IMMEX)",
+      "valuation": "CIF",
+      "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 (PROSEC 자동차 부문 감면 / IMMEX 보세 시 0%)",
+      "summary_note": "멕시코 법인의 자동차 부문 PROSEC 감면 / IMMEX 보세 프로그램 및 USMCA·EU-멕시코 협정 충족 전제 하에 전 거점 0% 적용. 단, 멕시코 생산 후 미국 수출 시에는 USMCA 역내산율(NC75) 별도 충족 필수.",
+      "badges": [
+        "PROSEC 0%",
+        "IMMEX",
+        "USMCA"
+      ],
+      "routes": {
+        "KR": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": null,
+          "status": "zero",
+          "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0% (한-멕시코 FTA 미체결)",
+          "composition": "0% (PROSEC 자동차부문 / IMMEX 적용)",
+          "breakdown": [
+            {
+              "label": "실제 적용관세",
+              "value": "0.0% (PROSEC/IMMEX 감면·보세)"
+            },
+            {
+              "label": "한-멕시코 FTA",
+              "value": "미체결 (프로그램 미적용 시 일반 MFN 부과)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "한-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "PROSEC/IMMEX 등록·승인 요건",
+              "rvc_req": "FTA 역내산율 대신 멕시코 경제부 PROSEC(제19조 자동차)/IMMEX 자격 유지로 0% 적용",
+              "cert_method": "멕시코 수입법인 PROSEC/IMMEX 인증번호 신고"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "PROSEC / IMMEX",
+              "rate": "0.0%",
+              "note": "자동차 제조·수출가공 특례 (미 재수출 시 USMCA NC75 별도 관리)"
+            }
+          ]
+        },
+        "US": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": null,
+          "status": "zero",
+          "rvc_summary": "USMCA 역내산율 충족 시 0% (승용 NC75↑ · 기타 NC50↑)",
+          "composition": "0% (USMCA / IMMEX)",
+          "breakdown": [
+            {
+              "label": "USMCA 적용관세",
+              "value": "0.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "USMCA",
+              "rate": "0.0%",
+              "origin_rule": "(승용차 부품) NC75 / (기타 부품) CTH or NC50",
+              "rvc_req": "순원가 역내산율 75%↑ (기타 50%↑ 또는 4단위 세번변경)",
+              "cert_method": "USMCA 자율 원산지증명서"
+            }
+          ],
+          "other_taxes": []
+        },
+        "PL": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": null,
+          "status": "zero",
+          "rvc_summary": "EU-멕시코 협정 충족 시 0% (CTH 또는 비원산지 40%↓ = 역내산 60%↑)",
+          "composition": "0% (EU-멕시코 협정 / PROSEC)",
+          "breakdown": [
+            {
+              "label": "EU-멕시코 협정 적용관세",
+              "value": "0.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "EU-멕시코 글로벌 협정",
+              "rate": "0.0%",
+              "origin_rule": "CTH or MC40",
+              "rvc_req": "4단위 세번변경(CTH) 또는 비원산지 재료비 40% 이하 (역내산율 60% 이상)",
+              "cert_method": "EUR.1 증명서 또는 인증수출자 송품장 신고"
+            }
+          ],
+          "other_taxes": []
+        },
+        "IN": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": null,
+          "status": "zero",
+          "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0%",
+          "composition": "0% (PROSEC / IMMEX 적용)",
+          "breakdown": [
+            {
+              "label": "실제 적용관세",
+              "value": "0.0% (PROSEC/IMMEX)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "인도-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "PROSEC/IMMEX 등록 요건",
+              "rvc_req": "멕시코 법인 PROSEC/IMMEX 자격 유지로 0% 적용",
+              "cert_method": "PROSEC/IMMEX 신고"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "PROSEC / IMMEX",
+              "rate": "0.0%",
+              "note": "자동차 제조·수출가공 특례"
+            }
+          ]
+        },
+        "CN": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": null,
+          "status": "zero",
+          "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0% (대중 관세·USMCA 원산지 주의)",
+          "composition": "0% (PROSEC / IMMEX 적용)",
+          "breakdown": [
+            {
+              "label": "실제 적용관세",
+              "value": "0.0% (PROSEC/IMMEX)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "중-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "PROSEC/IMMEX 등록 요건",
+              "rvc_req": "IMMEX/PROSEC 자격으로 0% 적용 (단, 중국산 투입 비중 과다 시 대미 USMCA NC75 미충족 위험)",
+              "cert_method": "PROSEC/IMMEX 신고"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "PROSEC / IMMEX",
+              "rate": "0.0%",
+              "note": "대중 임시관세 인상 품목 포함 여부 상시 점검"
+            }
+          ]
+        }
+      }
+    },
+    "IN": {
+      "hs_code": "8708.94-5000",
+      "mfn_rate": 16.5,
+      "mfn_label": "BCD 15% + SWS 1.5% = 16.5%",
+      "valuation": "CIF",
+      "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 과세",
+      "summary_note": "1. 기본관세(BCD): 15% | 2. 사회보장세(SWS): BCD×10% (=1.5%) | 3. 부가가치세(IGST): (116.5%)×18% (=20.97%). 총 관세 37.5%(엑셀 참고 TTL 40.391%)이나 IGST는 환급대상으로 실효관세 16.5%(BCD+SWS)만 반영합니다.",
+      "badges": [
+        "BCD 15%",
+        "SWS 1.5%",
+        "IGST 환급"
+      ],
+      "routes": {
+        "KR": {
+          "display_rate": "16.5%",
+          "effective_rate": 16.5,
+          "alt_rate": 37.5,
+          "status": "warn",
+          "rvc_summary": "한-인도 CEPA(CTH+BD40)·APTA 모두 8708.94 양허 제외 → 실효 16.5%",
+          "composition": "BCD 15% + SWS 1.5% (IGST 18% 환급 제외)",
+          "breakdown": [
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% ((100%+16.5%)×18%, 총 37.5%)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "한-인도 CEPA",
+              "rate": "제외 (실효 16.5%)",
+              "origin_rule": "CTH+BD40",
+              "rvc_req": "기준은 세번변경+공제법 40%↑이나, 인도측 8708.94 양허 제외로 감면 불가",
+              "cert_method": "기관발급(단, 본 세번 특혜 제외)"
+            },
+            {
+              "signed": true,
+              "name": "APTA (아시아-태평양 무역협정)",
+              "rate": "제외",
+              "origin_rule": "B55 (비원산지 55%↓)",
+              "rvc_req": "역내산율 45%↑ 기준이나 인도측 8708.94 양허 제외",
+              "cert_method": "기관발급(특혜 제외)"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "환급 가능 (총 부담 37.5% / 엑셀 TTL 40.391% 참고)"
+            }
+          ]
+        },
+        "US": {
+          "display_rate": "16.5%",
+          "effective_rate": 16.5,
+          "alt_rate": 37.5,
+          "status": "warn",
+          "rvc_summary": "FTA 미체결 · BCD 15% + SWS 1.5% = 16.5%",
+          "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "breakdown": [
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% (총 37.5%)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "미-인도 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "매입세액 환급대상"
+            }
+          ]
+        },
+        "MX": {
+          "display_rate": "16.5%",
+          "effective_rate": 16.5,
+          "alt_rate": 37.5,
+          "status": "warn",
+          "rvc_summary": "FTA 미체결 · BCD 15% + SWS 1.5% = 16.5%",
+          "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "breakdown": [
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% (총 37.5%)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "인도-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "매입세액 환급대상"
+            }
+          ]
+        },
+        "PL": {
+          "display_rate": "16.5%",
+          "effective_rate": 16.5,
+          "alt_rate": 37.5,
+          "status": "warn",
+          "rvc_summary": "인도-EU FTA 발효 전 현행 16.5% (발효 추이 모니터링)",
+          "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "breakdown": [
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% (총 37.5%)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "인도-EU FTA (인도 수입측 양허 추이 확인)",
+              "rate": "-",
+              "origin_rule": "협정 발효안 확인",
+              "rvc_req": "발효 시 인도측 자동차부품 양허표·역내산율 확인 필요",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "매입세액 환급대상"
+            }
+          ]
+        },
+        "CN": {
+          "display_rate": "16.5%",
+          "effective_rate": 16.5,
+          "alt_rate": 37.5,
+          "status": "warn",
+          "rvc_summary": "APTA 양허 제외 · BCD 15% + SWS 1.5% = 16.5%",
+          "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "breakdown": [
+            {
+              "label": "① 기본관세 (BCD)",
+              "value": "15.0%"
+            },
+            {
+              "label": "② 사회보장세 (SWS)",
+              "value": "1.5% (BCD × 10%)"
+            },
+            {
+              "label": "▶ 실효 적용관세 (①+②)",
+              "value": "16.5%"
+            },
+            {
+              "label": "③ 부가가치세 (IGST, 환급대상)",
+              "value": "20.97% (총 37.5%)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "APTA (아시아-태평양 무역협정)",
+              "rate": "제외",
+              "origin_rule": "B55",
+              "rvc_req": "인도측 8708.94 양허 제외",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "IGST (부가세)",
+              "rate": "18.0%",
+              "note": "매입세액 환급대상"
+            }
+          ]
+        }
+      }
+    },
+    "KR": {
+      "hs_code": "8708.94-0000",
+      "mfn_rate": 8.0,
+      "mfn_label": "8.0%",
+      "valuation": "CIF",
+      "valuation_desc": "운임·보험료 포함 가격(CIF) 기준 과세",
+      "summary_note": "기본세율 8.0%. 역내산율 충족 시 미국(한-미 FTA)·폴란드(한-EU FTA)·인도(한-인도 CEPA) 0%, 멕시코는 미체결 8%, 중국은 한-중 FTA(BD50) 5.6% · APTA(역내산 45%↑) 충족 시 4.0% 적용 가능합니다.",
+      "badges": [
+        "기본 8%",
+        "FTA 0%",
+        "APTA 4%"
+      ],
+      "routes": {
+        "US": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": 8.0,
+          "status": "zero",
+          "rvc_summary": "한-미 FTA 역내산율 충족 시 0% (CTSH 또는 BU35 / NC35 / BD55)",
+          "composition": "한-미 FTA 특혜 0.0% (미충족 시 8.0%)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            },
+            {
+              "label": "한-미 FTA 적용 (원산지 충족 시)",
+              "value": "0.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "한-미 FTA",
+              "rate": "0.0%",
+              "origin_rule": "CTSH or BU/35 or NC35 or BD55",
+              "rvc_req": "6단위 세번변경(CTSH) 또는 역내산율 집적법 35%↑ / 순원가 35%↑ / 공제법 55%↑",
+              "cert_method": "자율증명 (수출자·생산자·수입자 작성 원산지증명서)"
+            }
+          ],
+          "other_taxes": []
+        },
+        "MX": {
+          "display_rate": "8%",
+          "effective_rate": 8.0,
+          "alt_rate": null,
+          "status": "mid",
+          "rvc_summary": "한-멕시코 FTA 미체결 · 기본세율 8.0%",
+          "composition": "기본세율 8.0% (한-멕시코 FTA 미체결)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": false,
+              "name": "한-멕시코 FTA 미체결",
+              "rate": "-",
+              "origin_rule": "-",
+              "rvc_req": "특혜 없음 (기본세율 8.0%)",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": []
+        },
+        "PL": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": 8.0,
+          "status": "zero",
+          "rvc_summary": "한-EU FTA 역내산율 충족 시 0% (CTH 또는 비원산지 50%↓ = 역내산 50%↑)",
+          "composition": "한-EU FTA 특혜 0.0% (미충족 시 8.0%)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            },
+            {
+              "label": "한-EU FTA 적용 (원산지 충족 시)",
+              "value": "0.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "한-EU FTA",
+              "rate": "0.0%",
+              "origin_rule": "CTH or MC50",
+              "rvc_req": "4단위 세번변경(CTH) 또는 비원산지 재료비 50% 이하 (역내산율 50% 이상)",
+              "cert_method": "자율증명 — 6,000유로 초과 시 EU 세관 인증수출자 번호 필수"
+            }
+          ],
+          "other_taxes": []
+        },
+        "IN": {
+          "display_rate": "0%",
+          "effective_rate": 0.0,
+          "alt_rate": 8.0,
+          "status": "zero",
+          "rvc_summary": "한-인도 CEPA 결합기준 충족 시 0% (CTH + 공제법 역내산율 40%↑)",
+          "composition": "한-인도 CEPA 특혜 0.0% (미충족 시 8.0%)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            },
+            {
+              "label": "한-인도 CEPA 적용 (원산지 충족 시)",
+              "value": "0.0%"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "한-인도 CEPA",
+              "rate": "0.0%",
+              "origin_rule": "CTH + BD40 (결합기준)",
+              "rvc_req": "4단위 세번변경(CTH)과 공제법 역내부가가치율 40% 이상을 '동시에' 충족",
+              "cert_method": "기관발급 (인도 지정 발급기관 C/O 원본 제출 필수)"
+            }
+          ],
+          "other_taxes": []
+        },
+        "CN": {
+          "display_rate": "5.6%",
+          "effective_rate": 5.6,
+          "alt_rate": 4.0,
+          "status": "low",
+          "rvc_summary": "한-중 FTA(BD50: 역내산 50%↑) 5.6% / APTA(역내산 45%↑) 충족 시 4.0%",
+          "composition": "한-중 FTA 5.6% (APTA 적용 시 4.0%)",
+          "breakdown": [
+            {
+              "label": "기본세율 (MFN)",
+              "value": "8.0%"
+            },
+            {
+              "label": "한-중 FTA 적용 (BD50 충족 시)",
+              "value": "5.6%"
+            },
+            {
+              "label": "기타 특혜 (APTA 충족 시)",
+              "value": "4.0% (1.6%p 추가 절감 가능)"
+            }
+          ],
+          "fta": [
+            {
+              "signed": true,
+              "name": "한-중 FTA",
+              "rate": "5.6%",
+              "origin_rule": "BD50",
+              "rvc_req": "공제법 역내부가가치율(역내산율) 50% 이상 충족",
+              "cert_method": "기관발급 (중국 해관/CCPIT 원산지증명서)"
+            },
+            {
+              "signed": true,
+              "name": "RCEP",
+              "rate": "제외",
+              "origin_rule": "-",
+              "rvc_req": "양허 제외",
+              "cert_method": "-"
+            }
+          ],
+          "other_taxes": [
+            {
+              "name": "APTA (아태무역협정)",
+              "rate": "4.0%",
+              "note": "비원산지 55%↓(역내산율 45%↑) 기관 C/O 충족 시 4.0% 적용 가능"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "notes": [
+    "전제 기준: 본 대시보드 특혜관세(0% 등)는 각 협정별 역내산율(원산지 결정기준) 충족을 전제로 하며, 미충족 시 MFN·추가관세가 부과됩니다.",
+    "미국 수출: 한국·폴란드 15% 합의 상한, 멕시코 USMCA(NC75) 충족 시 0%(미충족 27.5%), 인도 27.5%, 중국 52.5% 적용",
+    "폴란드(EU) 수입: 한(MC50)·멕(MC40) 0%, 인도-EU FTA 발효 시 4.5%→0% 인하 예정, 철강·알루미늄 CBAM 관리 병행",
+    "인도 수입: 총 관세 37.5%(BCD 15% + SWS 1.5% + IGST 20.97%) 중 환급 가능한 IGST 제외 시 실효 16.5%"
+  ],
+  "manual_brief": [],
+  "fx": {
+    "base": "USD",
+    "date": "2026-12-21",
+    "source": "ECB 기준환율 (Frankfurter API)",
+    "rates": {
+      "CNY": 6.7042,
+      "EUR": 0.934,
+      "INR": 92.38,
+      "KRW": 1333.26,
+      "MXN": 19.9776,
+      "USD": 1.0
+    }
+  },
+  "api_checks": {
+    "usitc": {
+      "8708.94": {
+        "checked_at": "2026-12-22T09:42+09:00",
+        "count": 8,
+        "items": [
+          {
+            "htsno": "8708.94.10.00",
+            "description": "For tractors suitable for agricultural use",
+            "general": "Free",
+            "special": "-",
+            "other": "Free"
+          },
+          {
+            "htsno": "8708.94.50.00",
+            "description": "For other vehicles",
+            "general": "2.5%",
+            "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "8708.94.60.00",
+            "description": "For tractors suitable for agricultural use",
+            "general": "Free",
+            "special": "-",
+            "other": "Free"
+          },
+          {
+            "htsno": "8708.94.65.00",
+            "description": "For other tractors (except road tractors)",
+            "general": "Free",
+            "special": "-",
+            "other": "27.5%"
+          },
+          {
+            "htsno": "8708.94.70.00",
+            "description": "Of cast iron",
+            "general": "Free",
+            "special": "-",
+            "other": "Free"
+          },
+          {
+            "htsno": "8708.94.75",
+            "description": "Other",
+            "general": "2.5%",
+            "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "8708.94.75.10",
+            "description": "Steering shaft assemblies incorporating universal joints",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8708.94.75.50",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      },
+      "8302.30": {
+        "checked_at": "2026-12-22T09:42+09:00",
+        "count": 4,
+        "items": [
+          {
+            "htsno": "8302.30.30",
+            "description": "Of iron or steel, of aluminum or of zinc",
+            "general": "2%",
+            "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "25%"
+          },
+          {
+            "htsno": "8302.30.30.10",
+            "description": "Pneumatic cylinders for lifting, lowering, dampening or counter-balancing",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8302.30.30.60",
+            "description": "Other",
+            "general": "-",
+            "special": "-",
+            "other": "-"
+          },
+          {
+            "htsno": "8302.30.60.00",
+            "description": "Other",
+            "general": "3.5%",
+            "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+            "other": "45%"
+          }
+        ],
+        "source": "USITC Harmonized Tariff Schedule REST API"
+      }
+    },
+    "unipass_fx": null,
+    "wto": null
+  },
+  "ai_brief": [
+    {
+      "tag": "통상",
+      "summary": "트럼프, 무연탄 수입품에 100% 관세 부과…한국 15% 상한 유지",
+      "source": "머니투데이",
+      "url": "https://www.mt.co.kr/world/2026/12/22/2026122209085033102",
+      "pub": "Tue, 22 Dec 2026"
+    },
+    {
+      "tag": "통상",
+      "summary": "EU CBAM 검증기관 부족…기본값 적용 시 탄소비용 2~4배, ICC 인상 유예 요구",
+      "source": "임팩트온",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5mMHE2VktWQ3lvSEJHbGlDU2FmeU5QZDVLYTliYnZ3UmpZZkwxVVB5eUNaRTVPQ3k1NzRvY29lNjE4QVZXS2lKOVhrSVc5RzhtMlB4eFFwX3VzY3lpRloxbFVlbFpYWGdUMXc?oc=5",
+      "pub": "Mon, 14 Dec 2026"
+    },
+    {
+      "tag": "통상",
+      "summary": "EU, CBAM 적용 대상 417개 가공제품 추가…2028년부터 탄소규제 확대",
+      "source": "에너지프로슈머",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE55SW1DaVQ0dWdDU1luRW9uYm9qYnFaUUlzM2dUS2JIOW9UVEJUWVp6ZVZUSnZRVUJVajlJSjdGVU93eDFhX2RxUzduVXQ?oc=5",
+      "pub": "Mon, 14 Dec 2026"
+    }
+  ],
+  "news": [
+    {
+      "title": "트럼프, 무연탄 수입품에 100% 관세 부과…한국 15% 상한 유지",
+      "source": "머니투데이",
+      "url": "https://www.mt.co.kr/world/2026/12/22/2026122209085033102",
+      "pub": "Tue, 22 Dec 2026"
+    },
+    {
+      "title": "EU CBAM 검증기관 부족…기본값 적용 시 탄소비용 2~4배, ICC 인상 유예 요구",
+      "source": "임팩트온",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5mMHE2VktWQ3lvSEJHbGlDU2FmeU5QZDVLYTliYnZ3UmpZZkwxVVB5eUNaRTVPQ3k1NzRvY29lNjE4QVZXS2lKOVhrSVc5RzhtMlB4eFFwX3VzY3lpRloxbFVlbFpYWGdUMXc?oc=5",
+      "pub": "Mon, 14 Dec 2026"
+    },
+    {
+      "title": "EU, CBAM 적용 대상 417개 가공제품 추가…2028년부터 탄소규제 확대",
+      "source": "에너지프로슈머",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE55SW1DaVQ0dWdDU1luRW9uYm9qYnFaUUlzM2dUS2JIOW9UVEJUWVp6ZVZUSnZRVUJVajlJSjdGVU93eDFhX2RxUzduVXQ?oc=5",
+      "pub": "Mon, 14 Dec 2026"
+    },
+    {
+      "title": "내년부터 EU CBAM 비용부담…기업 대응역량 강화",
+      "source": "이투뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1PYS1NVDhEWVozVWpGR2xNM1FWdExXMDF4ZnlERXFGYjlLSV9zcUJsR3F2NkhaRXYyUUY4VHJ6Z2dveHp0aEFpcGZpNzBmbktpdTBNc2ppT2kxeTVuU0pUcW5keEJ3X1nSAWtBVV95cUxQV2FBYzRsNXZSVDNSR25BTDhiTEJnNi1DeFo0SVloXzN6UTFMV3ZZdTExcy1OVUNsQ0NDa3hpRDFyU1dRbV82S0JsUFdYTUhqbUNiMFRfb3dvdzRoOGNMLV9KQjlGc0hseW9nMA?oc=5",
+      "pub": "Tue, 08 Dec 2026"
+    },
+    {
+      "title": "인도·EU FTA 이후 유럽 브랜드 조달 확대 관측, 관건은 원산지·인증",
+      "source": "글로벌이코노믹",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQbG5WamhfcDlSSjFkM2g3MnZGWmxpRWZ3Qm9EQTJUcUxQaWZ6a1cxN05Gb2JkMEIxSV9KeWVLb1o4eDF5WDdYb2hNQUVOTGE4Rjg1S2VBbTRPTXUyN2dZMjRwbk5TNXpWM2l0SU51N1VtdHBVQXBPVGZjMWcydndPNFdn?oc=5",
+      "pub": "Sun, 20 Dec 2026"
+    },
+    {
+      "title": "2027년 CBAM 인증서 판매 개시…기본값 페널티 30%와 수출 협력사 비용 전가 비상",
+      "source": "센머니",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Xb1g4cWFEWXpyYVJTRFU2QnM5OTYtem5ySGpmTzNtMWhWZFlnTGJVUDN0VG55M2NFXzdDNl9hT1pGdk9pT3dScUtwOXJIbG5MTE1PUlhmV3FZS2dHTnZoNGxacWEzRkhHZzBLag?oc=5",
+      "pub": "Sat, 19 Dec 2026"
+    }
+  ],
+  "errors": []
+}
