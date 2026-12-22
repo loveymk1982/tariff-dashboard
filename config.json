@@ -87,57 +87,208 @@
   "products": [
     {
       "hs6": "8708.94",
+      "hsk10": ["8708940000", "8708949000"],
       "name": "COLUMN SUB ASS'Y / U-JOINT ASS'Y",
       "name_kr": "스티어링 컬럼 · 조향장치 및 부분품",
+      "category": "조향 완제품/어셈블리",
       "is_primary": true,
       "sub_codes": {
-        "KR": [
-          { "code": "8708.94-0000", "desc": "핸들·조향축·조향기어박스 및 부분품", "mfn": "8.0%", "valuation": "CIF" }
-        ],
+        "KR": [{ "code": "8708.94-0000", "desc": "핸들·조향축·조향기어박스 및 부분품", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
         "US": [
-          { "code": "8708.94-7510", "desc": "스티어링 컬럼·샤프트 부분품 (유니버설조인트 포함)", "mfn": "2.50%", "valuation": "FOB", "usitc_hts": "8708.94.75" },
-          { "code": "8708.94-5000", "desc": "스티어링 휠·컬럼·박스 (기타 차종)", "mfn": "2.50%", "valuation": "FOB", "usitc_hts": "8708.94.50" }
+          { "code": "8708.94-7510", "desc": "스티어링 컬럼·샤프트 부분품 (유니버설조인트 포함)", "mfn": "2.50%", "mfn_rate": 2.5, "valuation": "FOB" },
+          { "code": "8708.94-5000", "desc": "스티어링 휠·컬럼·박스 (기타 차종)", "mfn": "2.50%", "mfn_rate": 2.5, "valuation": "FOB" }
         ],
-        "PL": [
-          { "code": "8708.94-3500", "desc": "조향휠·조향컬럼·조향박스 (EU CN)", "mfn": "4.5%", "valuation": "CIF" },
-          { "code": "8708.94-9900", "desc": "조향장치 기타 부분품 (참고)", "mfn": "3.5%", "valuation": "CIF" }
-        ],
-        "CN": [
-          { "code": "8708.94-9000", "desc": "조향장치 및 부분품 (기타)", "mfn": "6.0%", "valuation": "CIF" }
-        ],
-        "IN": [
-          { "code": "8708.94-5000", "desc": "조향휠·조향컬럼·조향박스 (인도 세번)", "mfn": "15.0% (BCD)", "valuation": "CIF" }
-        ],
-        "MX": [
-          { "code": "8708.94-99", "desc": "조향장치 및 부분품 (TIGIE 대표 세번 · 확인필요)", "mfn": "PROSEC 0% (일반 MFN 별도)", "valuation": "CIF" }
-        ]
+        "PL": [{ "code": "8708.94-3500", "desc": "조향휠·조향컬럼·조향박스 (EU CN)", "mfn": "4.5%", "mfn_rate": 4.5, "valuation": "CIF" }],
+        "CN": [{ "code": "8708.94-9000", "desc": "조향장치 및 부분품 (8708949000)", "mfn": "6.0%", "mfn_rate": 6.0, "valuation": "CIF" }],
+        "IN": [{ "code": "8708.94-5000", "desc": "조향휠·조향컬럼·조향박스 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
+        "MX": [{ "code": "8708.94-99", "desc": "조향장치 및 부분품 (PROSEC/IMMEX 0%)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
       }
     },
     {
-      "hs6": "8302.30",
-      "name": "Mounting Bracket",
-      "name_kr": "자동차용 마운팅 브래킷 (비금속 장착구)",
+      "hs6": "7318.15",
+      "hsk10": ["7318151090"],
+      "name": "Steel Screws & Bolts",
+      "name_kr": "철강제 기타 볼트 · 나사 (7318151090)",
+      "category": "철강 파스너 (232조·CBAM 유의)",
       "is_primary": false,
-      "note": "엑셀 우측 품목(8302.30) 확장 템플릿입니다. 세부 협정세율 엑셀을 주시면 전 노선 100% 반영됩니다.",
+      "note": "철강 파스너류: 미국 Sec.232 철강 파생제품 관세 및 EU CBAM(CN 7318 포함) 적용 대상 여부를 필수로 점검해야 합니다.",
       "sub_codes": {
-        "KR": [
-          { "code": "8302.30-0000", "desc": "자동차용 장착구·부속품 및 유사품", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }
-        ],
-        "US": [
-          { "code": "8302.30-3060", "desc": "철강·알루미늄·아연제 자동차 장착구 (USITC API 확인)", "mfn": "2.00%", "mfn_rate": 2.0, "valuation": "FOB", "usitc_hts": "8302.30.30" }
-        ],
-        "PL": [
-          { "code": "8302.30-0000", "desc": "자동차용 장착구·브래킷 (EU CN)", "mfn": "2.7%", "mfn_rate": 2.7, "valuation": "CIF" }
-        ],
-        "CN": [
-          { "code": "8302.30-0000", "desc": "자동차용 비금속 장착구", "mfn": "6.0%", "mfn_rate": 6.0, "valuation": "CIF" }
-        ],
-        "IN": [
-          { "code": "8302.30-9000", "desc": "자동차용 장착구 기타 (BCD 15% + SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }
-        ],
-        "MX": [
-          { "code": "8302.30-99", "desc": "자동차용 장착구 (PROSEC/IMMEX 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }
-        ]
+        "KR": [{ "code": "7318.15-1090", "desc": "철강제 나사·볼트 (기타)", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "7318.15-20~80", "desc": "철강제 볼트·나사 (USITC API 대조)", "mfn": "0.0~8.5%", "mfn_rate": 3.7, "valuation": "FOB" }],
+        "PL": [{ "code": "7318.15-95", "desc": "철강제 기타 나사·볼트 (EU CBAM 대상)", "mfn": "3.7%", "mfn_rate": 3.7, "valuation": "CIF" }],
+        "CN": [{ "code": "7318.15-00", "desc": "철강제 기타 나사·볼트", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "IN": [{ "code": "7318.15-00", "desc": "철강제 나사·볼트 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
+        "MX": [{ "code": "7318.15-99", "desc": "철강제 나사·볼트 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "7318.16",
+      "hsk10": ["7318160000"],
+      "name": "Steel Nuts",
+      "name_kr": "철강제 너트 (7318160000)",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 너트류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 대상 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [{ "code": "7318.16-0000", "desc": "철강제 너트", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "7318.16-00", "desc": "철강제 너트 (USITC API 대조)", "mfn": "0.0%", "mfn_rate": 0.0, "valuation": "FOB" }],
+        "PL": [{ "code": "7318.16-92", "desc": "철강제 너트 (EU CBAM 대상)", "mfn": "3.7%", "mfn_rate": 3.7, "valuation": "CIF" }],
+        "CN": [{ "code": "7318.16-00", "desc": "철강제 너트", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "IN": [{ "code": "7318.16-00", "desc": "철강제 너트 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
+        "MX": [{ "code": "7318.16-99", "desc": "철강제 너트 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "7318.22",
+      "hsk10": ["7318220001"],
+      "name": "Steel Other Washers",
+      "name_kr": "철강제 기타 워셔 (7318220001)",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 워셔류: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [{ "code": "7318.22-0001", "desc": "철강제 기타 워셔", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "7318.22-00", "desc": "철강제 기타 워셔 (USITC API 대조)", "mfn": "0.0%", "mfn_rate": 0.0, "valuation": "FOB" }],
+        "PL": [{ "code": "7318.22-00", "desc": "철강제 기타 워셔 (EU CBAM 대상)", "mfn": "3.7%", "mfn_rate": 3.7, "valuation": "CIF" }],
+        "CN": [{ "code": "7318.22-00", "desc": "철강제 기타 워셔", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
+        "IN": [{ "code": "7318.22-00", "desc": "철강제 기타 워셔 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
+        "MX": [{ "code": "7318.22-99", "desc": "철강제 기타 워셔 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "7318.24",
+      "hsk10": ["7318240000"],
+      "name": "Cotters & Cotter-pins",
+      "name_kr": "철강제 코터 · 코터핀 (7318240000)",
+      "category": "철강 파스너 (232조·CBAM 유의)",
+      "is_primary": false,
+      "note": "철강 코터핀: EU CBAM(7318 계열) 및 미국 Sec.232 철강 파생제품 적용 여부 확인 필요.",
+      "sub_codes": {
+        "KR": [{ "code": "7318.24-0000", "desc": "철강제 코터 및 코터핀", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "7318.24-00", "desc": "철강제 코터·코터핀 (USITC API 대조)", "mfn": "3.8%", "mfn_rate": 3.8, "valuation": "FOB" }],
+        "PL": [{ "code": "7318.24-00", "desc": "철강제 코터·코터핀 (EU CBAM 대상)", "mfn": "3.7%", "mfn_rate": 3.7, "valuation": "CIF" }],
+        "CN": [{ "code": "7318.24-00", "desc": "철강제 코터·코터핀", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
+        "IN": [{ "code": "7318.24-00", "desc": "철강제 코터·코터핀 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
+        "MX": [{ "code": "7318.24-99", "desc": "철강제 코터·코터핀 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "7320.10",
+      "hsk10": ["7320102000"],
+      "name": "Steel Leaf-springs",
+      "name_kr": "철강제 판스프링 (7320102000)",
+      "category": "철강 스프링",
+      "is_primary": false,
+      "note": "자동차용 철강 판스프링: 각국 세부 FTA 양허표 확정 시 업데이트 가능.",
+      "sub_codes": {
+        "KR": [{ "code": "7320.10-2000", "desc": "자동차용 철강제 판스프링", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "7320.10-60", "desc": "자동차 서스펜션/판스프링 (USITC API 대조)", "mfn": "3.2%", "mfn_rate": 3.2, "valuation": "FOB" }],
+        "PL": [{ "code": "7320.10-11", "desc": "철강제 판스프링 (EU CN)", "mfn": "2.7%", "mfn_rate": 2.7, "valuation": "CIF" }],
+        "CN": [{ "code": "7320.10-20", "desc": "자동차용 판스프링", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
+        "IN": [{ "code": "7320.10-11", "desc": "자동차용 판스프링 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
+        "MX": [{ "code": "7320.10-99", "desc": "판스프링 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "7320.20",
+      "hsk10": ["7320209000"],
+      "name": "Steel Helical Springs",
+      "name_kr": "철강제 코일 스프링 (7320209000)",
+      "category": "철강 스프링",
+      "is_primary": false,
+      "note": "철강 코일스프링: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [{ "code": "7320.20-9000", "desc": "철강제 코일 스프링 (기타)", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "7320.20-10", "desc": "자동차용 코일 스프링 (USITC API 대조)", "mfn": "3.2%", "mfn_rate": 3.2, "valuation": "FOB" }],
+        "PL": [{ "code": "7320.20-89", "desc": "철강제 코일 스프링 (EU CN)", "mfn": "2.7%", "mfn_rate": 2.7, "valuation": "CIF" }],
+        "CN": [{ "code": "7320.20-90", "desc": "철강제 코일 스프링", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
+        "IN": [{ "code": "7320.20-00", "desc": "코일 스프링 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
+        "MX": [{ "code": "7320.20-99", "desc": "코일 스프링 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "8308.20",
+      "hsk10": ["8308200000"],
+      "name": "Tubular / Bifurcated Rivets",
+      "name_kr": "비금속제 관형 · 분할 리벳 (8308200000)",
+      "category": "금속 체결부품",
+      "is_primary": false,
+      "note": "관형·분할 리벳: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [{ "code": "8308.20-0000", "desc": "비금속제 관형·분할 리벳", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "8308.20-30", "desc": "철강제 관형·분할 리벳 (USITC API 대조)", "mfn": "0.0%", "mfn_rate": 0.0, "valuation": "FOB" }],
+        "PL": [{ "code": "8308.20-00", "desc": "관형·분할 리벳 (EU CN)", "mfn": "2.7%", "mfn_rate": 2.7, "valuation": "CIF" }],
+        "CN": [{ "code": "8308.20-00", "desc": "관형·분할 리벳", "mfn": "10.5%", "mfn_rate": 10.5, "valuation": "CIF" }],
+        "IN": [{ "code": "8308.20-00", "desc": "관형·분할 리벳 (BCD 10%+SWS 1%)", "mfn": "11.0% (실효)", "mfn_rate": 11.0, "valuation": "CIF" }],
+        "MX": [{ "code": "8308.20-99", "desc": "관형·분할 리벳 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "4016.93",
+      "hsk10": ["4016939000"],
+      "name": "Rubber Gaskets, Washers & Seals",
+      "name_kr": "가황고무 개스킷 · 워셔 · 실 (4016939000)",
+      "category": "고무 실링 부품",
+      "is_primary": false,
+      "note": "자동차용 고무 개스킷·실: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [{ "code": "4016.93-9000", "desc": "가황고무제 개스킷·워셔·실 (기타)", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "4016.93-10", "desc": "자동차용 고무 개스킷·실 (USITC API 대조)", "mfn": "2.5%", "mfn_rate": 2.5, "valuation": "FOB" }],
+        "PL": [{ "code": "4016.93-00", "desc": "가황고무 개스킷·실 (EU CN)", "mfn": "2.5%", "mfn_rate": 2.5, "valuation": "CIF" }],
+        "CN": [{ "code": "4016.93-10", "desc": "기계·자동차용 고무 개스킷·실", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "IN": [{ "code": "4016.93-90", "desc": "고무 개스킷·실 (BCD 10%+SWS 1%)", "mfn": "11.0% (실효)", "mfn_rate": 11.0, "valuation": "CIF" }],
+        "MX": [{ "code": "4016.93-99", "desc": "고무 개스킷·실 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "4016.99",
+      "hsk10": ["4016999090"],
+      "name": "Other Vulcanized Rubber Articles",
+      "name_kr": "기타 가황고무 부품 (4016999090)",
+      "category": "고무 부품",
+      "is_primary": false,
+      "note": "기타 가황고무 부품(방진고무·부시 등): 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [{ "code": "4016.99-9090", "desc": "기타 가황고무 제품", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }],
+        "US": [{ "code": "4016.99-55", "desc": "자동차용 방진고무·기타 고무부품 (USITC API 대조)", "mfn": "2.5%", "mfn_rate": 2.5, "valuation": "FOB" }],
+        "PL": [{ "code": "4016.99-57", "desc": "자동차용 고무부품 (EU CN)", "mfn": "2.5%", "mfn_rate": 2.5, "valuation": "CIF" }],
+        "CN": [{ "code": "4016.99-90", "desc": "기타 가황고무 부품", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
+        "IN": [{ "code": "4016.99-90", "desc": "기타 고무부품 (BCD 10%+SWS 1%)", "mfn": "11.0% (실효)", "mfn_rate": 11.0, "valuation": "CIF" }],
+        "MX": [{ "code": "4016.99-99", "desc": "기타 고무부품 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "3926.90",
+      "hsk10": ["3926909090"],
+      "name": "Other Plastic Articles",
+      "name_kr": "기타 플라스틱 사출 부품 (3926909090)",
+      "category": "플라스틱 부품",
+      "is_primary": false,
+      "note": "기타 플라스틱 부품: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [{ "code": "3926.90-9090", "desc": "기타 플라스틱 제품", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
+        "US": [{ "code": "3926.90-99", "desc": "기타 플라스틱 부품 (USITC API 대조)", "mfn": "5.3%", "mfn_rate": 5.3, "valuation": "FOB" }],
+        "PL": [{ "code": "3926.90-97", "desc": "기타 플라스틱 제품 (EU CN)", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
+        "CN": [{ "code": "3926.90-90", "desc": "기타 플라스틱 제품", "mfn": "10.0%", "mfn_rate": 10.0, "valuation": "CIF" }],
+        "IN": [{ "code": "3926.90-99", "desc": "기타 플라스틱 부품 (BCD 15%+SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }],
+        "MX": [{ "code": "3926.90-99", "desc": "기타 플라스틱 부품 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
+      }
+    },
+    {
+      "hs6": "3907.10",
+      "hsk10": ["3907100000"],
+      "name": "Polyacetals (POM Resin)",
+      "name_kr": "폴리아세탈 수지 · POM (3907100000)",
+      "category": "엔지니어링 플라스틱 원재료",
+      "is_primary": false,
+      "note": "폴리아세탈(POM) 원재료: 미국 USITC 공식 MFN 대조 반영.",
+      "sub_codes": {
+        "KR": [{ "code": "3907.10-0000", "desc": "일차제품 형상의 폴리아세탈", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
+        "US": [{ "code": "3907.10-00", "desc": "폴리아세탈 수지 (USITC API 대조)", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "FOB" }],
+        "PL": [{ "code": "3907.10-00", "desc": "폴리아세탈 (EU CN)", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
+        "CN": [{ "code": "3907.10-10", "desc": "폴리아세탈 (POM)", "mfn": "6.5%", "mfn_rate": 6.5, "valuation": "CIF" }],
+        "IN": [{ "code": "3907.10-00", "desc": "폴리아세탈 (BCD 7.5%+SWS 0.75%)", "mfn": "8.25% (실효)", "mfn_rate": 8.25, "valuation": "CIF" }],
+        "MX": [{ "code": "3907.10-01", "desc": "폴리아세탈 (PROSEC 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }]
       }
     }
   ],

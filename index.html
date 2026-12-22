@@ -85,7 +85,7 @@ header{
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#e2e8f0;
   flex-shrink:0;
 }
-.brand-mark b{color:#fbbf24}
+.brand-mark b{color:#F7B230}
 .brand-title{font-size:13.5px;font-weight:800;letter-spacing:-.25px;overflow:hidden;text-overflow:ellipsis}
 .brand-hs{
   font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;
@@ -202,11 +202,11 @@ body.force-landscape .map-shell{height:calc(100vw - var(--hdr-h) - 10px);max-hei
 
 /* SVG 인터랙션 & Executive 애니메이션 */
 .country-poly{
-  fill:url(#active-sapphire);stroke:#ffffff;stroke-width:0.9;
+  fill:url(#active-brand);stroke:#c9850c;stroke-width:0.85;
   cursor:pointer;transition:filter .18s ease;
 }
 html[data-theme="dark"] .country-poly{stroke:#090f1a}
-.country-poly:hover{filter:brightness(1.16) drop-shadow(0 0 8px rgba(37,99,235,.5))}
+.country-poly:hover{filter:brightness(1.07) drop-shadow(0 0 8px rgba(247,178,48,.6))}
 .hub-click{cursor:pointer}
 .rate-node{cursor:pointer}
 .rate-node:hover .rate-box{filter:brightness(.95);stroke-width:1.7}
@@ -445,8 +445,8 @@ body.force-landscape .modal-backdrop{
         </div>
         <div class="card">
           <div class="card-hd">
-            <h2>세부 HS코드별 수입국 세번·기본세율 비교</h2>
-            <span class="chip-note">대표 품목(8708.94) 및 추가 품목(8302.30 등)</span>
+            <h2>대상 HS코드 Pool별 수입국 세번·기본세율 비교 (총 12개 품목)</h2>
+            <span class="chip-note">대표 품목(8708.94) 및 부품 Pool 전체 (시뮬레이터 연동)</span>
           </div>
           <div class="matrix-scroll" id="products-container"></div>
         </div>
@@ -598,9 +598,10 @@ function getSvgDefs(){
   <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="122%">
     <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="${dk ? "#000000" : "#0f172a"}" flood-opacity="${dk ? "0.45" : "0.10"}"/>
   </filter>
-  <linearGradient id="active-sapphire" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="${dk ? "#3b82f6" : "#2563eb"}"/>
-    <stop offset="100%" stop-color="${dk ? "#1d4ed8" : "#1e3a8a"}"/>
+  <linearGradient id="active-brand" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FAC858"/>
+    <stop offset="55%" stop-color="#F7B230"/>
+    <stop offset="100%" stop-color="#E09614"/>
   </linearGradient>
 
   <!-- KR 한국 -->
@@ -855,8 +856,8 @@ function renderMap(){
       <rect x="1088" y="378" width="172" height="252" rx="8" fill="${dk ? "#0d1524" : "#f1f5f9"}" stroke="${dk ? "#24344d" : "#dde5f0"}" stroke-width="1"/>
       ${krInsetPath}
       <g class="hub-click" data-imp="KR">
-        <circle cx="1152" cy="434" r="5" fill="#fbbf24" stroke="#0f234a" stroke-width="2"/>
-        <circle cx="1196" cy="508" r="5" fill="#fbbf24" stroke="#0f234a" stroke-width="2"/>
+        <circle cx="1152" cy="434" r="5.5" fill="#0f234a" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="1196" cy="508" r="5.5" fill="#0f234a" stroke="#ffffff" stroke-width="2"/>
         <rect x="1116" y="590" width="116" height="22" rx="5" fill="#0f234a"/>
         <text x="1174" y="605" font-size="11" font-weight="800" letter-spacing="0.4" fill="#ffffff" text-anchor="middle">KOREA · NNK</text>
         <text x="1174" y="624" font-size="9" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}" text-anchor="middle">클릭하여 원산지 상세</text>
@@ -1117,7 +1118,7 @@ function initSim(){
   const hsSel = document.getElementById("sim-hs");
   expSel.innerHTML = ORDER.map(c => `<option value="${c}">${DATA.countries[c].name} (${c})</option>`).join("");
   impSel.innerHTML = ["US", "PL", "CN", "MX", "IN", "KR"].map(c => `<option value="${c}">${DATA.countries[c].name} - ${DATA.countries[c].entity}</option>`).join("");
-  hsSel.innerHTML = (DATA.products || []).map(p => `<option value="${p.hs6}">${p.hs6} · ${p.name}</option>`).join("");
+  hsSel.innerHTML = (DATA.products || []).map(p => `<option value="${p.hs6}">${p.hs6} · ${p.name_kr}</option>`).join("");
   expSel.value = "MX";
   impSel.value = "US";
 
