@@ -529,6 +529,24 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
 .src-body h4{margin:8px 0 4px;color:var(--ink)}
 .src-body ul{margin:0;padding-left:18px}
 .src-body a{color:#2563eb;overflow-wrap:anywhere}
+.tab-btn{border:1px solid rgba(255,255,255,.75)!important;font-weight:800!important}
+.tab-btn.active{border-color:#fff!important}
+.tab-no{font-size:.75em;font-weight:700;opacity:.8;margin-right:-2px}
+body.force-landscape .tab-no{display:none}
+@media (max-width:900px){.tab-no{display:none}}
+#cbam-pop .cbam-tbl{min-width:0;font-size:11.5px}
+#cbam-pop .cbam-tbl td:first-child,#cbam-pop .cbam-tbl th:first-child{position:static}
+.pop-foot{padding:0 14px 10px;flex-shrink:0}
+body.force-landscape #cbam-pop .modal{width:min(780px,100%)!important;max-height:100%}
+body.force-landscape #cbam-pop-body{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;font-size:11px;line-height:1.4;padding:8px 12px}
+body.force-landscape #cbam-pop .cbam-tbl th,body.force-landscape #cbam-pop .cbam-tbl td{padding:2px 5px}
+body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
+@media (orientation:landscape) and (max-height:520px){
+  #cbam-pop .modal{width:min(780px,100%)!important;max-height:100%}
+  #cbam-pop-body{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;font-size:11px;line-height:1.4;padding:8px 12px}
+  #cbam-pop .cbam-tbl th,#cbam-pop .cbam-tbl td{padding:2px 5px}
+  #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
+}
 </style>
 </head>
 <body>
@@ -543,23 +561,23 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
     <nav class="nav-tabs" aria-label="화면 전환">
       <button class="tab-btn active" data-tab="map" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        관세 지도
+        <span class="tab-no">1.</span>관세 지도
       </button>
       <button class="tab-btn" data-tab="matrix" type="button">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-        매트릭스
+        <span class="tab-no">2.</span>매트릭스
       </button>
       <button class="tab-btn" data-tab="sim" type="button">
         <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
-        시뮬레이터
-      </button>
-      <button class="tab-btn" data-tab="info" type="button">
-        <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
-        통상·API
+        <span class="tab-no">3.</span>시뮬레이터
       </button>
       <button class="tab-btn" data-tab="cbam" type="button">
         <svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.7-1.5A5 5 0 0 0 7 19z"/></svg>
-        CBAM
+        <span class="tab-no">4.</span>CBAM
+      </button>
+      <button class="tab-btn" data-tab="info" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
+        <span class="tab-no">5.</span>통상·API
       </button>
       <button class="icon-btn" id="theme-btn" type="button" title="라이트/다크 테마 전환">
         <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -710,10 +728,10 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
           <div class="cbam-warn" id="cbam-premise"></div>
           <div class="cbam-ctrls">
             <div class="field wide"><label for="cbam-cn">CN코드 (재질)</label><select id="cbam-cn"></select></div>
-            <div class="field"><label for="cbam-ton">중량(톤)</label><input id="cbam-ton" type="number" min="0" step="1" value="1"></div>
+            <div class="field"><label for="cbam-ton">중량(톤)</label><input id="cbam-ton" type="text" inputmode="decimal" autocomplete="off" value="1"></div>
             <div class="field"><label for="cbam-price">인증서 가격(€/tCO₂)</label><input id="cbam-price" type="number" min="0" step="0.01"></div>
             <div class="field"><label for="cbam-fx">환율(원/€)</label><input id="cbam-fx" type="number" min="0" step="0.1"></div>
-            <div class="field"><label for="cbam-unit">표시 단위</label><select id="cbam-unit"><option value="krw">만원</option><option value="eur">€</option></select></div>
+            <div class="field"><label for="cbam-unit">표시 단위</label><select id="cbam-unit"><option value="krw">백만원</option><option value="eur">€</option></select></div>
           </div>
           <div id="cbam-material"></div>
           <div class="table-scroll" id="cbam-table"></div>
@@ -775,6 +793,18 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
     </div>
     <div class="exporter-bar" id="modal-exporters"></div>
     <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- CBAM 요약 팝업 -->
+<div class="modal-backdrop" id="cbam-pop" role="dialog" aria-modal="true" aria-label="CBAM 요약">
+  <div class="modal" style="width:min(560px,100%)">
+    <div class="modal-head">
+      <div class="modal-title">EU CBAM 요약</div>
+      <button class="modal-close" id="cbam-pop-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="src-body" id="cbam-pop-body"></div>
+    <div class="pop-foot"><button class="quick-sim-btn" id="cbam-pop-go" type="button">CBAM 상세 보기</button></div>
   </div>
 </div>
 
@@ -1810,6 +1840,43 @@ function calcSim(){
 }
 
 /* ===== 5. CBAM 톤당 비용 ===== */
+const fmtMil = won => { const v = won / 1e6; return numFmt(v, v < 100 ? 2 : 1); };
+/* 중량 입력 천단위 쉼표 (커서 위치 유지) */
+function commaInput(el){
+  const before = el.value.slice(0, el.selectionStart).replace(/[^\d.]/g, "").length;
+  const [int, ...dec] = el.value.replace(/[^\d.]/g, "").split(".");
+  el.value = int.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (dec.length ? "." + dec.join("") : "");
+  let pos = 0, n = 0;
+  while(pos < el.value.length && n < before){ if(el.value[pos] !== ",") n++; pos++; }
+  el.setSelectionRange(pos, pos);
+}
+document.getElementById("cbam-ton").addEventListener("input", e => commaInput(e.target));
+
+function openCbamPop(){
+  if(!CBAM){ switchTab("cbam"); return; }
+  const c = CBAM.codes[0], years = ["2027", "2028", "2030", "2034"];
+  const r = DATA.fx?.rates, fx = r?.KRW && r?.EUR ? +(r.KRW / r.EUR).toFixed(1) : 1435;
+  document.getElementById("cbam-pop-body").innerHTML =
+    `<div><h4 style="margin-top:0">CBAM(탄소국경조정제도)이란</h4>
+     <p style="margin:0 0 6px">EU가 수입품 생산 때 나온 탄소 배출량만큼 CBAM 인증서를 사도록 하는 제도입니다. 철강·알루미늄은 2026년부터 적용 중이고, 조향 부품(CN 8708 94)은 2028년 확대 대상안에 포함되어 있습니다(최종 확정 전).</p>
+     <div class="cbam-warn">⚠ ${esc(CBAM.premise)}</div></div>
+     <div><h4 style="margin-top:0">톤당 비용 요약 (백만원)</h4>
+     <div style="margin-bottom:6px">${matTag(c)} <b>CN ${esc(c.cn)}</b> · ${esc(c.material)}</div>
+     <table class="cbam-tbl"><thead><tr><th>수출국</th>${years.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
+    CBAM.exporters.map(ex => `<tr><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b></td>${years.map(y => `<td>${fmtMil(cbamEurPerTon(c, ex, y, CBAM.price_eur) * fx)}</td>`).join("")}</tr>`).join("") +
+    `</tbody></table>
+     <p style="margin:6px 0 0;font-size:10.8px">소재 1톤 기준 추정 · 인증서 ${esc(CBAM.price_eur)}€ · ${numFmt(fx, 1)}원/€ · 기준일 ${esc(CBAM.as_of)}</p></div>`;
+  document.getElementById("cbam-pop").classList.add("open");
+  }
+const closeCbamPop = () => document.getElementById("cbam-pop").classList.remove("open");
+document.getElementById("tariff-map").addEventListener("click", e => {
+  if(e.target.closest(".cbam-btn") && !MAP_PAN_MOVED) openCbamPop();
+  if(e.target.closest(".cbam-btn")) MAP_PAN_MOVED = false;
+});
+document.getElementById("cbam-pop-go").addEventListener("click", () => { closeCbamPop(); switchTab("cbam"); });
+document.getElementById("cbam-pop-close").addEventListener("click", closeCbamPop);
+document.getElementById("cbam-pop").addEventListener("click", e => { if(e.target.id === "cbam-pop") closeCbamPop(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeCbamPop(); });
 let CBAM = null;
 const cbamBm = (c, ex, y) => c.bm_by_country ? c.bm_by_country[ex] : (typeof c.bm === "number" ? c.bm : c.bm[y >= 2028 ? "2028" : "2027"]);
 const cbamEurPerTon = (c, ex, y, price) => Math.max(0, c.dv[ex] * (1 + CBAM.markup[y]) - CBAM.factors[y] * cbamBm(c, ex, y)) * price;
@@ -1818,7 +1885,7 @@ const matTag = c => `<span class="mat-tag mat-${c.metal}">${c.metal === "alu" ? 
 function drawCbam(){
   if(!CBAM) return;
   const c = CBAM.codes[document.getElementById("cbam-cn").selectedIndex] || CBAM.codes[0];
-  const val = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+  const val = id => Math.max(0, parseFloat(document.getElementById(id).value.replace(/,/g, "")) || 0);
   const ton = val("cbam-ton"), price = val("cbam-price"), fx = val("cbam-fx");
   const isKrw = document.getElementById("cbam-unit").value === "krw";
   const years = Object.keys(CBAM.factors);
@@ -1838,11 +1905,11 @@ function drawCbam(){
     CBAM.exporters.map(ex => `<tr><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b> (${c.dv[ex].toFixed(3)})</td>` +
       years.map(y => {
         const eur = cbamEurPerTon(c, ex, y, price) * ton;
-        return `<td>${isKrw ? numFmt(eur * fx / 10000, 1) : numFmt(eur, 0)}</td>`;
+        return `<td>${isKrw ? fmtMil(eur * fx) : numFmt(eur, 0)}</td>`;
       }).join("") + `</tr>`).join("") + `</tbody></table>`;
 
   document.getElementById("cbam-foot").textContent =
-    `${numFmt(ton, ton % 1 ? 2 : 0)}톤 기준 · 단위 ${isKrw ? "만원" : "€"} · '27년은 현행 대상 철강·알루미늄 품목 기준이며 조향 부품(8708 94)은 '28년부터 확대 예정`;
+    `${numFmt(ton, ton % 1 ? 2 : 0)}톤 기준 · 단위 ${isKrw ? "백만원" : "€"} · '27년은 현행 대상 철강·알루미늄 품목 기준이며 조향 부품(8708 94)은 '28년부터 확대 예정`;
   document.querySelectorAll("#cbam-codes tbody tr").forEach((tr, i) => tr.classList.toggle("on", CBAM.codes[i] === c));
 }
 
