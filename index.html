@@ -462,6 +462,11 @@ body.force-landscape .modal-backdrop{
 .quick-sim-btn{margin-top:8px;width:100%;appearance:none;border:0;background:linear-gradient(95deg,#0f234a,#1e40af);color:#fff;font:inherit;font-size:12px;font-weight:800;padding:8px 10px;border-radius:7px;cursor:pointer}
 .quick-sim-btn:hover{filter:brightness(1.08)}
 .svg-flag{width:18px;height:12px;border-radius:2px;vertical-align:-1.5px;box-shadow:0 0 0 .5px rgba(0,0,0,.22);flex-shrink:0}
+.cp-mark{
+  font-size:10.5px;font-weight:700;color:#475569;
+  padding:4px 2px 2px;letter-spacing:.2px;text-align:left;
+}
+html[data-theme="dark"] .cp-mark{color:#94a3b8}
 </style>
 </head>
 <body>
@@ -554,6 +559,7 @@ body.force-landscape .modal-backdrop{
           </div>
           <div class="matrix-scroll sticky-pool" id="products-container"></div>
         </div>
+        <div class="cp-mark">Copyright © YMK</div>
       </div>
     </section>
 
@@ -615,6 +621,7 @@ body.force-landscape .modal-backdrop{
             </div>
           </div>
         </div>
+        <div class="cp-mark">Copyright © YMK</div>
       </div>
     </section>
 
@@ -643,6 +650,7 @@ body.force-landscape .modal-backdrop{
             <div id="extra-api-box" style="margin-top:10px"></div>
           </div>
         </div>
+        <div class="cp-mark">Copyright © YMK</div>
       </div>
     </section>
   </main>
@@ -971,15 +979,16 @@ function renderMap(){
     </g>
   `);
 
-  // 좌측 하단 Executive 시뮬레이터 런처
+  // 좌측 하단 Executive 시뮬레이터 런처 + 카피라이트
   cards.push(`
     <g class="sim-badge" id="map-sim-btn" filter="url(#card-shadow)">
-      <rect x="10" y="564" width="166" height="72" rx="10" fill="${dk ? "#101929" : "#ffffff"}" stroke="${dk ? "#3b82f6" : "#0f234a"}" stroke-width="1.5"/>
-      <rect x="10" y="564" width="5" height="72" rx="2.5" fill="#2563eb"/>
-      <text x="26" y="588" font-size="12.5" font-weight="900" fill="${dk ? "#f1f5f9" : "#0f234a"}">관세 시뮬레이션</text>
-      <text x="26" y="606" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">역내산 충족·미충족 비교</text>
-      <text x="26" y="623" font-size="10" font-weight="800" fill="#2563eb">실시간 환율 계산기 열기 ›</text>
+      <rect x="10" y="560" width="166" height="72" rx="10" fill="${dk ? "#101929" : "#ffffff"}" stroke="${dk ? "#3b82f6" : "#0f234a"}" stroke-width="1.5"/>
+      <rect x="10" y="560" width="5" height="72" rx="2.5" fill="#2563eb"/>
+      <text x="26" y="584" font-size="12.5" font-weight="900" fill="${dk ? "#f1f5f9" : "#0f234a"}">관세 시뮬레이션</text>
+      <text x="26" y="602" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">역내산 충족·미충족 비교</text>
+      <text x="26" y="619" font-size="10" font-weight="800" fill="#2563eb">실시간 환율 계산기 열기 ›</text>
     </g>
+    <text x="14" y="648" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK</text>
   `);
 
   svg.innerHTML = `
