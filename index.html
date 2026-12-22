@@ -514,15 +514,12 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
 .auto-tag{font-size:8.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .trade-flag{display:block;width:max-content;margin:3px auto 0;font-size:9px;font-weight:800;padding:0 6px;border-radius:8px;background:var(--l-bg);color:var(--l-tx);border:1px solid var(--l-bd)}
 .cbam-warn{padding:8px 10px;border-radius:8px;background:var(--c-bg);border:1.5px solid var(--c-bd);color:var(--c-tx);font-size:12px;font-weight:800;line-height:1.45;margin-bottom:8px;word-break:keep-all}
-.cn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
-.cn-row select{flex:1 1 220px;min-width:0}
-.ef-badge{display:flex;flex-direction:column;justify-content:center;padding:2px 10px;border-radius:7px;border:1.5px solid #2563eb;background:var(--l-bg);color:var(--ink);font-size:11.5px;line-height:1.3;white-space:nowrap}
-.ef-badge b{font-size:13.5px}
-.ef-badge small{font-size:9.5px;color:var(--muted)}
-.ef-line{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:11.2px;color:var(--ink-2);margin-bottom:8px}
-.ef-line b{color:var(--ink)}
-.ef-line span{white-space:nowrap}
-.ef-line .ef-src{color:var(--muted);white-space:normal}
+.ef-box{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;min-height:34px;padding:3px 10px;border-radius:7px;border:1.5px solid #2563eb;background:var(--l-bg);color:var(--ink)}
+.ef-box b{font-size:17px}
+.ef-box{min-width:0}.ef-box small{font-size:10px;color:var(--muted);word-break:keep-all}
+.ef-line{font-size:11px;color:var(--muted);margin-bottom:8px}
+.ef-line b{color:#c2410c}
+.cbam-tbl tbody tr.sel td{background:var(--l-bg);font-weight:800}
 .cbam-warn-sub{font-size:10.8px;font-weight:600;margin-top:4px}
 .cbam-basis{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 11px;margin-bottom:8px;border-radius:8px;border:2px solid #2563eb;background:var(--surface-2);color:var(--ink);word-break:keep-all}
 .cbam-basis span{font-size:11.5px;font-weight:700;color:var(--muted)}
@@ -537,8 +534,9 @@ html[data-theme="dark"] .cbam-basis button{color:#93c5fd;border-color:#93c5fd}
 .basis-tbl tr.on th,.basis-tbl tr.on td{background:var(--l-bg)}
 .basis-fx{font-size:12.4px;font-weight:800;color:var(--ink);padding:2px 0;word-break:keep-all}
 .cbam-ef td small{display:block;font-size:10px;color:var(--muted)}
-.cbam-ctrls{display:grid;grid-template-columns:2.4fr repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
-@media (max-width:640px){body:not(.force-landscape) .cbam-ctrls{grid-template-columns:1fr 1fr}body:not(.force-landscape) .cbam-ctrls .wide{grid-column:1/-1}}
+.cbam-ctrls{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.cbam-ctrls .field{grid-column:span 3;min-width:0}.cbam-ctrls .field.wide{grid-column:span 6}.cbam-ctrls .field.ctry{grid-column:span 2}.cbam-ctrls .field.efv{grid-column:span 4}
+@media (max-width:640px){body:not(.force-landscape) .cbam-ctrls .field{grid-column:span 6}body:not(.force-landscape) .cbam-ctrls .field.wide{grid-column:1/-1}}
 .mat-card{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 11px;border-radius:8px;border:1px solid var(--line);border-left:5px solid var(--mc);background:var(--surface-2);margin-bottom:8px;font-size:11.5px;color:var(--ink-2);line-height:1.45}
 .mat-tag{display:inline-block;white-space:nowrap;font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;color:#fff;background:var(--mc)}
 .mat-steel{--mc:#475569}.mat-alu{--mc:#0e7490}
@@ -754,7 +752,9 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
           <div class="cbam-basis" id="cbam-basis"></div>
           <div class="cbam-warn" id="cbam-premise"></div>
           <div class="cbam-ctrls">
-            <div class="field wide"><label for="cbam-cn">CN코드 (재질)</label><div class="cn-row"><select id="cbam-cn"></select><span class="ef-badge" id="cbam-ef-badge"></span></div></div>
+            <div class="field wide"><label for="cbam-cn">CN코드 (재질)</label><select id="cbam-cn"></select></div>
+            <div class="field ctry"><label for="cbam-country">국가(생산국)</label><select id="cbam-country"></select></div>
+            <div class="field efv"><label for="cbam-ef-val">배출계수 (tCO₂/t)</label><output class="ef-box" id="cbam-ef-val"></output></div>
             <div class="field"><label for="cbam-ton">중량(톤)</label><input id="cbam-ton" type="text" inputmode="decimal" autocomplete="off" value="1"></div>
             <div class="field"><label for="cbam-price">인증서 가격(€/tCO₂) <small class="auto-tag">(자동갱신)</small></label><input id="cbam-price" type="number" min="0" step="0.01"></div>
             <div class="field"><label for="cbam-fx">환율(원/€) <small class="auto-tag">(자동갱신)</small></label><input id="cbam-fx" type="number" min="0" step="0.1"></div>
@@ -1928,12 +1928,12 @@ function drawCbam(){
   const years = Object.keys(CBAM.factors);
   const bmTxt = c.bm_by_country ? "1차(K) 1.485 / 2차(L) 0.148" : (typeof c.bm === "number" ? c.bm : `${c.bm["2027"]} ('27) → ${c.bm["2028"]} ('28~)`);
 
-  /* 선택한 CN코드의 배출계수와 기준 시점 */
-  const eb = CBAM.ef_basis, m27 = 1 + CBAM.markup["2027"], m28 = 1 + CBAM.markup["2028"];
-  document.getElementById("cbam-ef-badge").innerHTML = `<span>배출계수 · 한국</span><b>${c.dv.KR.toFixed(3)}</b><small>할증 후 '27 ${(c.dv.KR * m27).toFixed(3)} · '28~ ${(c.dv.KR * m28).toFixed(3)}</small>`;
-  document.getElementById("cbam-ef-line").innerHTML = `<b>배출계수(tCO₂/t)</b> ` +
-    CBAM.exporters.map(ex => `<span>${esc(DATA.countries[ex].name)} ${c.dv[ex].toFixed(3)}</span>`).join("") +
-    `<span class="ef-src">최신 기준: ${esc(eb.law)} (${esc(eb.dated)}) · 확인 ${esc(eb.checked)}</span>`;
+  /* 선택한 CN코드·국가의 배출계수와 기준 시점 */
+  const eb = CBAM.ef_basis, chk = DATA.ef_check, sc = document.getElementById("cbam-country").value || CBAM.exporters[0];
+  document.getElementById("cbam-ef-val").innerHTML = `<b>${c.dv[sc].toFixed(3)}</b><small>할증 후 '27 ${(c.dv[sc] * (1 + CBAM.markup["2027"])).toFixed(3)} · '28~ ${(c.dv[sc] * (1 + CBAM.markup["2028"])).toFixed(3)}</small><small>벤치마크 ${cbamBm(c, sc, "2027").toFixed(3)}${typeof c.bm === "object" ? ` ('28~ ${cbamBm(c, sc, "2028").toFixed(3)})` : ""}</small>`;
+  const st = efStatus();
+  document.getElementById("cbam-ef-line").innerHTML = `배출계수 기준: ${esc(eb.law)} (${esc(eb.dated)}) · 개정 확인 ${esc(st.date)}` +
+    (st.warn ? ` · <b>⚠ ${esc(st.warn)}</b>` : "");
 
   document.getElementById("cbam-material").innerHTML = `
     <div class="mat-card mat-${c.metal}">
@@ -1946,7 +1946,7 @@ function drawCbam(){
 
   document.getElementById("cbam-table").innerHTML = `<table class="cbam-tbl"><thead><tr><th>수출국<small>기본계수 tCO₂/t</small></th>` +
     years.map(y => `<th>'${y.slice(2)}<small>계수 ${+(CBAM.factors[y] * 100).toFixed(1)}%</small></th>`).join("") + `</tr></thead><tbody>` +
-    CBAM.exporters.map(ex => `<tr><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b> (${c.dv[ex].toFixed(3)})</td>` +
+    CBAM.exporters.map(ex => `<tr class="${ex === sc ? "sel" : ""}"><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b> (${c.dv[ex].toFixed(3)})</td>` +
       years.map(y => {
         const eur = cbamEurPerTon(c, ex, y, price) * ton;
         return `<td>${isKrw ? fmtMil(eur * fx) : numFmt(eur, 0)}</td>`;
@@ -1964,6 +1964,16 @@ function cbamPrice(){
     : { price: CBAM.price_eur, label: CBAM.price_quarter, published: CBAM.price_published, checked_at: CBAM.as_of, ok: true };
   const age = (Date.now() - new Date(p.published)) / 864e5;
   return { ...p, stale: p.ok === false || age > 100 };
+}
+
+/* 배출계수 개정 감지 결과 (scripts/collect.py → data.json). 값은 자동으로 바꾸지 않는다. */
+function efStatus(){
+  const k = DATA.ef_check, known = CBAM?.ef_basis?.acts || [];
+  const fresh = (k?.new_acts || []).filter(a => !known.includes(a));
+  return {
+    date: k?.checked_at || CBAM?.ef_basis?.checked || "-",
+    warn: fresh.length ? `새 기본값 규정 ${fresh.join(", ")} 확인 필요` : k && k.ok === false ? "개정 확인 실패, 원문 확인 필요" : ""
+  };
 }
 
 /* 산정 기준: 정의 · 계산식 · 현재 값으로 푼 예시 */
@@ -1993,6 +2003,9 @@ function initCbam(){
   const keep = Math.max(0, sel.selectedIndex);
   sel.innerHTML = CBAM.codes.map(c => `<option>${esc(c.cn)} · ${esc(c.material)}</option>`).join("");
   sel.selectedIndex = keep;
+  const ctry = document.getElementById("cbam-country"), keepC = ctry.value || CBAM.exporters[0];
+  ctry.innerHTML = CBAM.exporters.map(ex => `<option value="${esc(ex)}">${esc(DATA.countries[ex].name)}</option>`).join("");
+  ctry.value = keepC;
   const price = document.getElementById("cbam-price"), fxEl = document.getElementById("cbam-fx");
   if(!price.value) price.value = cp.price;
   const r = DATA.fx?.rates;
@@ -2010,7 +2023,7 @@ function initCbam(){
     `<h4>확인 필요</h4><p style="margin:0">${esc(CBAM.unverified)}</p><p>기준일: ${esc(CBAM.as_of)}</p>`;
   drawCbam();
 }
-["cbam-cn", "cbam-ton", "cbam-price", "cbam-fx", "cbam-unit"].forEach(id => {
+["cbam-cn", "cbam-country", "cbam-ton", "cbam-price", "cbam-fx", "cbam-unit"].forEach(id => {
   document.getElementById(id).addEventListener("input", drawCbam);
   document.getElementById(id).addEventListener("change", drawCbam);
 });
@@ -2036,7 +2049,7 @@ function renderFreq(){
   if(DATA.api_checks?.wto) rows.push(["WTO 관세 평균", "자동", run, `조회 ${day(DATA.api_checks.wto.checked_at)}`, failed("WTO")]);
   rows.push(
     ["관세율·FTA", "수동", "변경 확인 시", `기준 ${day(DATA.meta?.base_date)}`],
-    ["CBAM 배출계수·벤치마크", "수동", "법령 개정 시", `기준 ${day(CBAM?.as_of)}`]
+    ["CBAM 배출계수·벤치마크", "값 수동<br>개정 감지 자동", "월·목 확인, 개정 시 반영", CBAM ? `확인 ${day(efStatus().date)}` : "-", CBAM && efStatus().warn]
   );
   document.getElementById("freq-box").innerHTML = `<table class="api-tbl freq-tbl"><colgroup><col class="c-item"><col class="c-how"><col class="c-cycle"><col class="c-date"></colgroup><thead><tr><th>정보</th><th>방식</th><th>주기</th><th>최근 확인</th></tr></thead><tbody>` +
     rows.map(([item, how, cycle, date, warn]) => `<tr><td><b>${item}</b></td><td>${how}</td><td>${cycle}</td><td>${date}${warn ? `<span class="freq-warn">⚠ 확인 필요</span>` : ""}</td></tr>`).join("") +

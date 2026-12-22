@@ -300,6 +300,19 @@ def parse_cbam_price(page):
     return latest
 
 
+CBAM_ACTS_URL = "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en"
+
+
+def parse_default_value_acts(page):
+    """법령 목록에서 '기본값(default values)' 시행규정 번호를 모은다. 값은 고치지 않고 새 규정 감지에만 쓴다."""
+    text = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", page)).replace("\xa0", " ").split())
+    acts = set(re.findall(
+        r"Implementing Regulation \(EU\) (20\d\d/\d+)(?:(?!Regulation \()[^.;]){0,100}?default values", text))
+    if "2025/2621" not in acts:
+        raise RuntimeError("기본값 규정 목록을 찾지 못함(페이지 형식 변경 가능)")
+    return sorted(acts)
+
+
 def main():
     print(f"관세 대시보드 데이터 수집 시작 ({NOW.isoformat(timespec='minutes')})", flush=True)
     prev = {}
@@ -335,6 +348,18 @@ def main():
         errors.append(f"CBAM 인증서 가격: {e}")
         if cbam_price:
             cbam_price = dict(cbam_price, ok=False)
+
+    # CBAM 기본 배출계수 개정 감지 (cbam.json에 반영해 둔 규정과 비교)
+    ef_check = prev.get("ef_check")
+    try:
+        with open("cbam.json", encoding="utf-8") as f:
+            known = set(json.load(f)["ef_basis"]["acts"])
+        acts = parse_default_value_acts(http_get(CBAM_ACTS_URL))
+        ef_check = {"checked_at": TODAY.isoformat(), "new_acts": [a for a in acts if a not in known],
+                    "source": CBAM_ACTS_URL, "ok": True}
+    except Exception as e:
+        errors.append(f"CBAM 배출계수 개정 확인: {e}")
+        ef_check = dict(ef_check or {}, ok=False)
 
     # 2. 미국 USITC HTS 공식 API 대조
     hs_list = [p["hs6"] for p in cfg.get("products", []) if p.get("hs6")]
@@ -397,6 +422,7 @@ def main():
         "manual_brief": cfg.get("manual_brief", []),
         "fx": fx,
         "cbam_price": cbam_price,
+        "ef_check": ef_check,
         "api_checks": {
             "usitc": usitc,
             "unipass_fx": unipass_fx,
