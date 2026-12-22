@@ -410,6 +410,9 @@ body.force-landscape .info-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr
 .news-item a{color:#2563eb;text-decoration:none;font-weight:700;font-size:11px;margin-left:4px}
 .fx-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .fx-pill{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:700}
+.freq-tbl col.c-item{width:31%}.freq-tbl col.c-how{width:13%}.freq-tbl col.c-cycle{width:30%}.freq-tbl col.c-date{width:26%}
+.freq-tbl td{word-break:keep-all}
+.freq-warn{display:block;color:#c2410c;font-weight:800}
 .api-tbl{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;margin-top:6px}
 .api-tbl col.c-hts{width:26%}.api-tbl col.c-gen{width:18%}.api-tbl col.c-spc{width:29%}.api-tbl col.c-desc{width:27%}
 .api-tbl th,.api-tbl td{padding-left:4px!important;padding-right:4px!important}
@@ -786,7 +789,9 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
               <h2>공식 API 자동 연동 현황</h2>
               <span class="chip-note">GitHub Actions 자동 대조</span>
             </div>
-            <div style="font-size:12px;color:var(--ink-2);font-weight:800">1) 실시간 환율 (Frankfurter ECB)</div>
+            <div style="font-size:12px;color:var(--ink-2);font-weight:800">정보별 갱신 주기</div>
+            <div id="freq-box"></div>
+            <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">1) 실시간 환율 (Frankfurter ECB)</div>
             <div class="fx-strip" id="fx-strip"></div>
             <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">2) 미국 USITC HTS REST API 대조 (HS 8708.94)</div>
             <div id="usitc-box" class="table-scroll"></div>
@@ -1998,7 +2003,31 @@ document.getElementById("src-bg").addEventListener("click", e => { if(e.target.i
 document.addEventListener("keydown", e => { if(e.key === "Escape") document.getElementById("src-bg").classList.remove("open"); });
 
 /* ===== 4. 통상·API 정보 ===== */
+/* 정보별 갱신 주기: 날짜는 데이터에서 읽는다. CBAM(cbam.json) 로드 후 한 번 더 그린다. */
+function renderFreq(){
+  const day = s => s ? `<span style="white-space:nowrap">${esc(String(s).slice(0, 10))}</span>` : "-";
+  const failed = k => (DATA.errors || []).some(e => e.startsWith(k));
+  const run = "월·목 07:30";
+  const cp = CBAM ? cbamPrice() : null, u = DATA.api_checks?.usitc?.["8708.94"];
+  const rows = [
+    ["환율 (ECB)", "자동", run, `기준 ${day(DATA.fx?.date)}`, DATA.fx?.stale],
+    ["CBAM 인증서 가격", "자동", "월·목 확인 (EU 발표: '26년 분기, '27년부터 주간)", cp ? `확인 ${day(cp.checked_at)}<br>발표 ${day(cp.published)}` : "-", cp?.stale],
+    ["미국 HTS 세번", "자동", run, `조회 ${day(u?.checked_at)}`, !u || u.error || failed("USITC")],
+    ["통상 뉴스", "자동", run, `수집 ${day(DATA.generated_at)}`, failed("통상 뉴스")],
+  ];
+  if(DATA.api_checks?.unipass_fx) rows.push(["관세청 과세환율", "자동", run, `기준 ${day(DATA.api_checks.unipass_fx.date)}`, failed("UNI-PASS")]);
+  if(DATA.api_checks?.wto) rows.push(["WTO 관세 평균", "자동", run, `조회 ${day(DATA.api_checks.wto.checked_at)}`, failed("WTO")]);
+  rows.push(
+    ["관세율·FTA", "수동", "변경 확인 시", `기준 ${day(DATA.meta?.base_date)}`],
+    ["CBAM 배출계수·벤치마크", "수동", "법령 개정 시", `기준 ${day(CBAM?.as_of)}`]
+  );
+  document.getElementById("freq-box").innerHTML = `<table class="api-tbl freq-tbl"><colgroup><col class="c-item"><col class="c-how"><col class="c-cycle"><col class="c-date"></colgroup><thead><tr><th>정보</th><th>방식</th><th>주기</th><th>최근 확인</th></tr></thead><tbody>` +
+    rows.map(([item, how, cycle, date, warn]) => `<tr><td><b>${item}</b></td><td>${how}</td><td>${cycle}</td><td>${date}${warn ? `<span class="freq-warn">⚠ 확인 필요</span>` : ""}</td></tr>`).join("") +
+    `</tbody></table><div style="font-size:10.5px;color:var(--muted);margin-top:4px">07:30(KST)은 예약 시각이며 실제 실행은 늦어질 수 있습니다.</div>`;
+}
+
 function renderInfo(){
+  renderFreq();
   document.getElementById("info-updated").textContent = `마지막 수집: ${(DATA.generated_at || "").replace("T", " ")} (KST)`;
   document.getElementById("notes-list").innerHTML = (DATA.notes || []).map(n => `<li class="news-item"><span class="news-tag">핵심</span>${esc(n)}</li>`).join("") || `<li class="news-item">요약 없음</li>`;
   const briefs = (DATA.manual_brief && DATA.manual_brief.length ? DATA.manual_brief : DATA.ai_brief) || [];
@@ -2190,7 +2219,7 @@ async function loadData(){
     renderMatrix();
     initSim();
     renderInfo();
-    try{ const r4 = await fetch("cbam.json" + q, { cache: "no-store" }); if(r4.ok){ CBAM = await r4.json(); initCbam(); } }catch(e){ console.error(e); }
+    try{ const r4 = await fetch("cbam.json" + q, { cache: "no-store" }); if(r4.ok){ CBAM = await r4.json(); initCbam(); renderFreq(); } }catch(e){ console.error(e); }
   }catch(err){
     console.error(err);
     document.getElementById("sub-meta").textContent = "⚠ 데이터를 불러오지 못했습니다. 새로고침을 눌러 주세요.";
