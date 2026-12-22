@@ -1930,7 +1930,7 @@ function drawCbam(){
 
   /* 선택한 CN코드의 배출계수와 기준 시점 */
   const eb = CBAM.ef_basis, m27 = 1 + CBAM.markup["2027"], m28 = 1 + CBAM.markup["2028"];
-  document.getElementById("cbam-ef-badge").innerHTML = `한국 <b>${c.dv.KR.toFixed(3)}</b><small>할증 후 '27 ${(c.dv.KR * m27).toFixed(3)} · '28~ ${(c.dv.KR * m28).toFixed(3)}</small>`;
+  document.getElementById("cbam-ef-badge").innerHTML = `<span>배출계수 · 한국</span><b>${c.dv.KR.toFixed(3)}</b><small>할증 후 '27 ${(c.dv.KR * m27).toFixed(3)} · '28~ ${(c.dv.KR * m28).toFixed(3)}</small>`;
   document.getElementById("cbam-ef-line").innerHTML = `<b>배출계수(tCO₂/t)</b> ` +
     CBAM.exporters.map(ex => `<span>${esc(DATA.countries[ex].name)} ${c.dv[ex].toFixed(3)}</span>`).join("") +
     `<span class="ef-src">최신 기준: ${esc(eb.law)} (${esc(eb.dated)}) · 확인 ${esc(eb.checked)}</span>`;
