@@ -272,6 +272,34 @@ def summarize_news_gemini(api_key, news_items):
     return []
 
 
+CBAM_PRICE_URL = "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en"
+
+
+def parse_cbam_price(page):
+    """EU 집행위 분기별 CBAM 인증서 가격표에서 발표된 최신 행을 읽는다."""
+    rows = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        cells = [html_lib.unescape(re.sub(r"<[^>]+>", " ", c)).replace("\xa0", " ").strip()
+                 for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+        if len(cells) < 3:
+            continue
+        q = re.fullmatch(r"Q([1-4])\s+(20\d\d)", cells[0])
+        v = re.fullmatch(r"\d{2,3}\.\d{1,2}", cells[2].replace("€", "").strip())
+        if not (q and v and 20 <= float(v.group()) <= 300):
+            continue
+        published = dt.datetime.strptime(" ".join(cells[1].split()), "%d %B %Y").date()
+        rows.append({
+            "key": (int(q.group(2)), int(q.group(1))),
+            "price": float(v.group()),
+            "label": f"{q.group(2)}년 {q.group(1)}분기",
+            "published": published.isoformat(),
+        })
+    if not rows:
+        raise RuntimeError("가격표를 찾지 못함(페이지 형식 변경 가능)")
+    latest = max(rows, key=lambda r: r.pop("key"))
+    return latest
+
+
 def main():
     print(f"관세 대시보드 데이터 수집 시작 ({NOW.isoformat(timespec='minutes')})", flush=True)
     prev = {}
@@ -297,6 +325,16 @@ def main():
     except Exception as e:
         errors.append(f"환율 API: {e}")
         fx = dict(fx, stale=True)
+
+    # CBAM 인증서 가격 (EU 집행위), 실패 시 이전값 유지
+    cbam_price = prev.get("cbam_price")
+    try:
+        cbam_price = dict(parse_cbam_price(http_get(CBAM_PRICE_URL)),
+                          checked_at=TODAY.isoformat(), source=CBAM_PRICE_URL, ok=True)
+    except Exception as e:
+        errors.append(f"CBAM 인증서 가격: {e}")
+        if cbam_price:
+            cbam_price = dict(cbam_price, ok=False)
 
     # 2. 미국 USITC HTS 공식 API 대조
     hs_list = [p["hs6"] for p in cfg.get("products", []) if p.get("hs6")]
@@ -358,6 +396,7 @@ def main():
         "notes": cfg.get("notes", []),
         "manual_brief": cfg.get("manual_brief", []),
         "fx": fx,
+        "cbam_price": cbam_price,
         "api_checks": {
             "usitc": usitc,
             "unipass_fx": unipass_fx,

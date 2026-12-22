@@ -508,6 +508,7 @@ body.force-landscape .modal-backdrop{
 }
 html[data-theme="dark"] .cp-mark{color:#94a3b8}
 .modal-head-left>div{min-width:0}.modal-meta{overflow:hidden;text-overflow:ellipsis}
+.auto-tag{font-size:8.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .trade-flag{display:block;width:max-content;margin:3px auto 0;font-size:9px;font-weight:800;padding:0 6px;border-radius:8px;background:var(--l-bg);color:var(--l-tx);border:1px solid var(--l-bd)}
 .cbam-warn{padding:8px 10px;border-radius:8px;background:var(--c-bg);border:1.5px solid var(--c-bd);color:var(--c-tx);font-size:12px;font-weight:800;line-height:1.45;margin-bottom:8px;word-break:keep-all}
 .cbam-warn-sub{font-size:10.8px;font-weight:600;margin-top:4px}
@@ -729,10 +730,11 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
           <div class="cbam-ctrls">
             <div class="field wide"><label for="cbam-cn">CN코드 (재질)</label><select id="cbam-cn"></select></div>
             <div class="field"><label for="cbam-ton">중량(톤)</label><input id="cbam-ton" type="text" inputmode="decimal" autocomplete="off" value="1"></div>
-            <div class="field"><label for="cbam-price">인증서 가격(€/tCO₂)</label><input id="cbam-price" type="number" min="0" step="0.01"></div>
-            <div class="field"><label for="cbam-fx">환율(원/€)</label><input id="cbam-fx" type="number" min="0" step="0.1"></div>
+            <div class="field"><label for="cbam-price">인증서 가격(€/tCO₂) <small class="auto-tag">(자동갱신)</small></label><input id="cbam-price" type="number" min="0" step="0.01"></div>
+            <div class="field"><label for="cbam-fx">환율(원/€) <small class="auto-tag">(자동갱신)</small></label><input id="cbam-fx" type="number" min="0" step="0.1"></div>
             <div class="field"><label for="cbam-unit">표시 단위</label><select id="cbam-unit"><option value="krw">백만원</option><option value="eur">€</option></select></div>
           </div>
+          <div class="chip-note" id="cbam-auto" style="margin-bottom:8px"></div>
           <div id="cbam-material"></div>
           <div class="table-scroll" id="cbam-table"></div>
           <div class="chip-note" id="cbam-foot" style="margin-top:6px"></div>
@@ -1863,9 +1865,9 @@ function openCbamPop(){
      <div><h4 style="margin-top:0">톤당 비용 요약 (백만원)</h4>
      <div style="margin-bottom:6px">${matTag(c)} <b>CN ${esc(c.cn)}</b> · ${esc(c.material)}</div>
      <table class="cbam-tbl"><thead><tr><th>수출국</th>${years.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
-    CBAM.exporters.map(ex => `<tr><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b></td>${years.map(y => `<td>${fmtMil(cbamEurPerTon(c, ex, y, CBAM.price_eur) * fx)}</td>`).join("")}</tr>`).join("") +
+    CBAM.exporters.map(ex => `<tr><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b></td>${years.map(y => `<td>${fmtMil(cbamEurPerTon(c, ex, y, cbamPrice().price) * fx)}</td>`).join("")}</tr>`).join("") +
     `</tbody></table>
-     <p style="margin:6px 0 0;font-size:10.8px">소재 1톤 기준 추정 · 인증서 ${esc(CBAM.price_eur)}€ · ${numFmt(fx, 1)}원/€ · 기준일 ${esc(CBAM.as_of)}</p></div>`;
+     <p style="margin:6px 0 0;font-size:10.8px">소재 1톤 기준 추정 · 인증서 ${esc(cbamPrice().price)}€(자동갱신) · ${numFmt(fx, 1)}원/€ · 기준일 ${esc(CBAM.as_of)}</p></div>`;
   document.getElementById("cbam-pop").classList.add("open");
   }
 const closeCbamPop = () => document.getElementById("cbam-pop").classList.remove("open");
@@ -1913,15 +1915,28 @@ function drawCbam(){
   document.querySelectorAll("#cbam-codes tbody tr").forEach((tr, i) => tr.classList.toggle("on", CBAM.codes[i] === c));
 }
 
+/* 인증서 가격: 자동 수집값 우선, 없으면 cbam.json 기본값 */
+function cbamPrice(){
+  const a = DATA.cbam_price;
+  const p = a && a.price && a.published >= CBAM.price_published ? a
+    : { price: CBAM.price_eur, label: CBAM.price_quarter, published: CBAM.price_published, checked_at: CBAM.as_of, ok: true };
+  const age = (Date.now() - new Date(p.published)) / 864e5;
+  return { ...p, stale: p.ok === false || age > 100 };
+}
+
 function initCbam(){
   if(!CBAM) return;
+  const cp = cbamPrice(), f = DATA.fx || {};
+  document.getElementById("cbam-auto").innerHTML =
+    `가격: ${esc(cp.label)} (발표 ${esc(cp.published)} · 확인 ${esc(cp.checked_at)}) · 환율: ECB ${esc(f.date || "-")}` +
+    (cp.stale || f.stale ? ` · <b style="color:#c2410c">⚠ 갱신 확인 필요</b>` : "");
   document.getElementById("cbam-premise").innerHTML = `⚠ ${esc(CBAM.premise)}<div class="cbam-warn-sub">${esc(CBAM.downstream_note)}</div>`;
   const sel = document.getElementById("cbam-cn");
   const keep = Math.max(0, sel.selectedIndex);
   sel.innerHTML = CBAM.codes.map(c => `<option>${esc(c.cn)} · ${esc(c.material)}</option>`).join("");
   sel.selectedIndex = keep;
   const price = document.getElementById("cbam-price"), fxEl = document.getElementById("cbam-fx");
-  if(!price.value) price.value = CBAM.price_eur;
+  if(!price.value) price.value = cp.price;
   const r = DATA.fx?.rates;
   if(!fxEl.value) fxEl.value = r?.KRW && r?.EUR ? (r.KRW / r.EUR).toFixed(1) : 1435;
 
@@ -1931,7 +1946,7 @@ function initCbam(){
 
   const groups = [...new Set(CBAM.sources.map(s => s.group))];
   document.getElementById("src-body").innerHTML =
-    `<h4>산식·가정 (${esc(CBAM.price_label)} ${esc(CBAM.price_eur)}€)</h4><ul>${CBAM.assumptions.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` +
+    `<h4>산식·가정 (${esc(cp.label)} 인증서 가격 ${esc(cp.price)}€, 발표 ${esc(cp.published)})</h4><ul>${CBAM.assumptions.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` +
     groups.map(g => `<h4>${esc(g)} 출처</h4><ul>${CBAM.sources.filter(s => s.group === g).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join("")}</ul>`).join("") +
     `<h4>확인 필요</h4><p style="margin:0">${esc(CBAM.unverified)}</p><p>기준일: ${esc(CBAM.as_of)}</p>`;
   drawCbam();
