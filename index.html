@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <title>NAMYANG NEXMO · Global Tariff Intelligence</title>
 <meta property="og:title" content="NAMYANG NEXMO 글로벌 법인 관세 대시보드">
 <meta property="og:description" content="역내산율 충족 전제 · 6개 거점 적용관세 · FTA/원산지 인정기준 · 시뮬레이션">
@@ -62,10 +62,11 @@ html[data-theme="dark"]{
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
-  margin:0;padding:0;height:100%;overflow-x:hidden;
+  margin:0;padding:0;min-height:100%;
   background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Inter","Noto Sans KR","Malgun Gothic",sans-serif;
   font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
 }
 
 /* Executive 헤더 */
@@ -171,15 +172,16 @@ body.force-landscape .tab-btn{padding:3.5px 8px;font-size:11px}
 body.force-landscape .tab-btn svg{display:none}
 body.force-landscape .portrait-banner{display:none !important}
 body.force-landscape main{
-  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
-  padding:3px 6px 8px;
+  flex:1;min-height:0;overflow-y:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  padding:4px 8px 18px;
 }
 body.force-landscape .view-panel.active#view-map{height:100%;display:flex;flex-direction:column}
 body.force-landscape .map-shell{flex:1;height:100%;min-height:0;max-height:none;border-radius:7px}
 body.force-landscape .map-subbar{padding:2px 8px}
 body.force-landscape .sub-hint{display:none}
+body.force-landscape .panel-wrap{min-width:100%}
 
-main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 10px max(8px,env(safe-area-inset-left,0px))}
+main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 16px max(8px,env(safe-area-inset-left,0px))}
 .view-panel{display:none}
 .view-panel.active{display:block}
 
@@ -217,6 +219,14 @@ main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 10px max(8px
   overflow:hidden;
   touch-action:none;
 }
+/* 일반 뷰(매트릭스·시뮬레이터·통상API)는 브라우저 네이티브 핑거 확대·축소·스크롤 100% 허용 */
+.card{
+  background:var(--surface);border:1px solid var(--card-border);
+  border-radius:10px;padding:12px 14px;margin-bottom:10px;
+  box-shadow:0 2px 10px rgba(15,23,42,.05);
+  overflow:visible;
+}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%}
 .map-zoom-ctrls{
   position:absolute;bottom:8px;right:8px;z-index:12;
   display:flex;align-items:center;gap:3px;
@@ -274,11 +284,6 @@ html[data-theme="dark"] .country-poly{stroke:#090f1a}
 
 /* ===== 2. 매트릭스 · 3. 시뮬레이터 · 4. 통상·API ===== */
 .panel-wrap{max-width:1300px;margin:0 auto}
-.card{
-  background:var(--surface);border:1px solid var(--card-border);
-  border-radius:10px;padding:12px 14px;margin-bottom:10px;
-  box-shadow:0 2px 10px rgba(15,23,42,.05);
-}
 .card-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .card-hd h2{margin:0;font-size:14.5px;color:var(--ink);font-weight:800;letter-spacing:-.2px}
 .chip-note{font-size:11.5px;color:var(--muted)}
@@ -358,15 +363,19 @@ html[data-theme="dark"] .sim-kpi.highlight .k-lb{color:#ffffff}
 .sim-kpi .k-sub{font-size:10.8px;color:var(--ink-2);margin-top:3px;line-height:1.35}
 .sim-detail-list{margin:0;padding-left:16px;font-size:12px;line-height:1.55;color:var(--ink-2)}
 
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:740px){.info-grid{grid-template-columns:1fr}}
+.info-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.info-grid > *{min-width:0}
+@media (max-width:740px){
+  body:not(.force-landscape) .info-grid{grid-template-columns:1fr}
+}
+body.force-landscape .info-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-.news-item{padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line-soft);font-size:12.5px;line-height:1.45}
+.news-item{padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line-soft);font-size:12.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .news-tag{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;background:var(--l-bg);color:var(--l-tx);margin-right:5px}
 .news-item a{color:#2563eb;text-decoration:none;font-weight:700;font-size:11px;margin-left:4px}
 .fx-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .fx-pill{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:700}
-.api-tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.api-tbl{width:100%;min-width:460px;border-collapse:collapse;font-size:11.5px;margin-top:6px}
 .api-tbl th,.api-tbl td{border:1px solid var(--line-soft);padding:5px 6px;text-align:left}
 .api-tbl th{background:var(--surface-2);color:var(--ink)}
 
@@ -630,7 +639,7 @@ body.force-landscape .modal-backdrop{
             <div style="font-size:12px;color:var(--ink-2);font-weight:800">1) 실시간 환율 (Frankfurter ECB)</div>
             <div class="fx-strip" id="fx-strip"></div>
             <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">2) 미국 USITC HTS REST API 대조 (HS 8708.94)</div>
-            <div id="usitc-box" style="overflow-x:auto"></div>
+            <div id="usitc-box" class="table-scroll"></div>
             <div id="extra-api-box" style="margin-top:10px"></div>
           </div>
         </div>
@@ -1693,12 +1702,53 @@ document.getElementById("theme-btn").addEventListener("click", () => {
   if(DATA) renderMap();
 });
 
+/* ===== 강제 가로(rotate 90deg) 전용 회전 터치 스크롤 보정 =====
+   모바일 브라우저는 CSS rotate(90deg) 컨테이너 내 스와이프 축을 회전 전 기준으로 해석하므로,
+   강제 가로 모드의 비지도 탭(매트릭스·시뮬레이터·통상API)에서 손가락 상하/좌우 이동을 정확히 매핑 */
+(function bindRotatedScroll(){
+  const mainEl = document.querySelector("main");
+  let active = false, sx = 0, sy = 0, stTop = 0, stLeft = 0, hBox = null;
+
+  mainEl.addEventListener("touchstart", e => {
+    if(!document.body.classList.contains("force-landscape")) return;
+    if(e.target.closest("#svg-wrap") || e.target.closest("select,input,button,a")) return;
+    if(e.touches.length !== 1) { active = false; return; }
+    active = true;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    stTop = mainEl.scrollTop;
+    hBox = e.target.closest(".matrix-scroll, .table-scroll");
+    stLeft = hBox ? hBox.scrollLeft : mainEl.scrollLeft;
+  }, { passive: true });
+
+  mainEl.addEventListener("touchmove", e => {
+    if(!active || !document.body.classList.contains("force-landscape") || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - sx; // 물리 화면 X = 회전된 화면의 세로(Y)
+    const dy = e.touches[0].clientY - sy; // 물리 화면 Y = 회전된 화면의 가로(X)
+    if(Math.hypot(dx, dy) < 4) return;
+    e.preventDefault();
+    // 회전 90deg(시계방향): 회전된 화면 기준 위로 밀기 = 물리 화면 오른쪽(+dx)으로 밀기 -> scrollTop 증가
+    mainEl.scrollTop = stTop + dx;
+    if(hBox) hBox.scrollLeft = stLeft - dy;
+    else mainEl.scrollLeft = stLeft - dy;
+  }, { passive: false });
+
+  mainEl.addEventListener("touchend", () => { active = false; }, { passive: true });
+})();
+
 document.getElementById("enter-rotate-btn").addEventListener("click", async () => {
+  let nativeLocked = false;
   try{
     if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
-    if(screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape");
+    if(screen.orientation && screen.orientation.lock){
+      await screen.orientation.lock("landscape");
+      // 실제 뷰포트가 네이티브 가로로 바뀌었으면 CSS 90도 회전 불필요!
+      if(window.innerWidth > window.innerHeight) nativeLocked = true;
+    }
   }catch(_){}
-  document.body.classList.add("force-landscape");
+  if(!nativeLocked){
+    document.body.classList.add("force-landscape");
+  }
   resetMapZoom();
 });
 document.getElementById("exit-rotate-btn").addEventListener("click", async () => {
@@ -1708,6 +1758,13 @@ document.getElementById("exit-rotate-btn").addEventListener("click", async () =>
     if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
     if(document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
   }catch(_){}
+});
+// 사용자가 폰을 실제로 가로로 돌리면 CSS 강제 회전을 자동 해제(이중 회전 방지)
+window.addEventListener("resize", () => {
+  if(window.innerWidth > window.innerHeight && document.body.classList.contains("force-landscape")){
+    document.body.classList.remove("force-landscape");
+    resetMapZoom();
+  }
 });
 
 document.getElementById("modal-close").addEventListener("click", closeModal);
