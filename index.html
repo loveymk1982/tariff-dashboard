@@ -144,39 +144,54 @@ main{
 /* ===== 1. 관세 지도 뷰 (고정비율 1280×655 SVG) ===== */
 .map-shell{
   width:100%;max-width:1460px;margin:0 auto;
+  height:calc(100dvh - var(--hdr-h) - 14px);
+  min-height:300px;max-height:820px;
   background:var(--surface);border:1px solid var(--line);
   border-radius:12px;box-shadow:0 6px 24px rgba(15,37,84,.09);
   overflow:hidden;display:flex;flex-direction:column;
 }
 .map-subbar{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
-  padding:5px 12px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;
+  padding:4px 10px;
   background:linear-gradient(90deg,#f8fafc,#f1f5f9);
   border-bottom:1px solid var(--line-soft);
-  font-size:11px;color:var(--muted);
+  font-size:10.8px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;flex-shrink:0;
 }
+.sub-left{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
 .premise-pill{
-  display:inline-flex;align-items:center;gap:5px;
+  display:inline-flex;align-items:center;gap:4px;
   background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;
-  padding:2px 8px;border-radius:999px;font-weight:800;font-size:10.8px;
+  padding:1.5px 7px;border-radius:999px;font-weight:800;font-size:10.2px;flex-shrink:0;
 }
-.legend-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.leg{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#334155}
-.leg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.sub-hint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend-row{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.leg{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#334155}
+.leg i{width:8px;height:8px;border-radius:2.5px;display:inline-block}
 
 .svg-wrap{
   width:100%;
-  height:calc(100dvh - var(--hdr-h) - 52px);
-  min-height:250px;max-height:780px;
+  flex:1;min-height:0;
   display:flex;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at 50% 42%,var(--map-ocean-1) 0%,var(--map-ocean-2) 100%);
   padding:2px 4px;
 }
-body.force-landscape .svg-wrap{
-  height:calc(100vw - var(--hdr-h) - 34px);max-height:none;
+body.force-landscape .map-shell{
+  height:calc(100vw - var(--hdr-h) - 10px);max-height:none;
+}
+@media (max-height: 520px) and (orientation: landscape){
+  :root{--hdr-h:36px}
+  main{padding:3px max(6px,env(safe-area-inset-right,0px)) 4px max(6px,env(safe-area-inset-left,0px))}
+  .map-shell{height:calc(100dvh - var(--hdr-h) - 7px);min-height:0;border-radius:8px}
+  .map-subbar{padding:2.5px 8px}
+  .sub-hint{display:none}
+  .brand-title{font-size:12.5px}
+  .tab-btn{padding:3.5px 8px;font-size:11px}
 }
 @media (orientation: portrait) and (max-width: 840px){
-  .svg-wrap{height:auto;aspect-ratio:1280 / 655;min-height:0}
+  .map-shell{height:auto;max-height:none}
+  .map-subbar{flex-wrap:wrap;white-space:normal}
+  .svg-wrap{flex:none;height:auto;aspect-ratio:1280 / 655}
 }
 #tariff-map{width:100%;height:100%;max-width:100%;max-height:100%;display:block;user-select:none}
 
@@ -439,10 +454,9 @@ body.force-landscape .modal-backdrop{
     <section id="view-map" class="view-panel active">
       <div class="map-shell">
         <div class="map-subbar">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-            <span class="premise-pill" id="sub-premise">✓ 역내산율(원산지 결정기준) 충족 전제 기준</span>
-            <span id="sub-title" style="font-weight:700;color:#1e293b">HS 8708.94 (스티어링 컬럼)</span>
-            <span id="sub-meta">· 거점/관세율 탭 시 FTA·역내산율·과세표준 상세 팝업</span>
+          <div class="sub-left">
+            <span class="premise-pill" id="sub-premise">✓ 역내산율 충족 전제</span>
+            <span class="sub-hint" id="sub-meta">HS 8708.94 ('26.07 기준) · 거점·관세율 클릭 시 FTA·역내산율·세부 HS코드 팝업</span>
           </div>
           <div class="legend-row">
             <span class="leg"><i style="background:var(--zero)"></i>0% 특혜</span>
@@ -817,29 +831,36 @@ function renderMap(){
     </g>
   `);
 
-  // 좌측 미국 관세 구성 요약표 (프리미엄 카드화)
+  // 좌측 미국 관세 구성 요약표 (프리미엄 카드화 · 말줄임 없음)
+  const usShortDesc = {
+    KR: "MFN 포함 총액상한 (한미 합의)",
+    MX: "충족 0% / 미충족 2.5+232(25%)",
+    PL: "총 15% 정액 (미-EU 합의)",
+    IN: "2.5% + Sec.232 25%",
+    CN: "2.5% + 232(25%) + 301(25%)"
+  };
   const usTableRows = usExps.map((ex, i) => {
     const r = imp.US.routes[ex];
     const y = 242 + i * 28;
     const col = statusColor(r.status);
     return `
       <g class="us-row" data-imp="US" data-exp="${ex}">
-        <rect x="14" y="${y}" width="218" height="27" fill="${i % 2 ? "#f8fafc" : "#ffffff"}" stroke="#e2e8f0" stroke-width="0.9"/>
-        <text x="35" y="${y + 17.5}" font-size="10.8" font-weight="800" fill="#0f172a" text-anchor="middle">${DATA.countries[ex].name}</text>
-        <rect x="57" y="${y + 4.5}" width="48" height="18" rx="9" fill="${col}"/>
-        <text x="81" y="${y + 16.5}" font-size="9.6" font-weight="900" fill="#ffffff" text-anchor="middle">${esc(r.short_rate || r.display_rate)}</text>
-        <text x="111" y="${y + 17}" font-size="9.3" font-weight="700" fill="#334155">${esc(r.composition.length > 20 ? r.composition.slice(0,20)+"…" : r.composition)}</text>
+        <rect x="10" y="${y}" width="224" height="27" fill="${i % 2 ? "#f8fafc" : "#ffffff"}" stroke="#e2e8f0" stroke-width="0.9"/>
+        <text x="29" y="${y + 17.5}" font-size="10.4" font-weight="800" fill="#0f172a" text-anchor="middle">${DATA.countries[ex].name}</text>
+        <rect x="49" y="${y + 4.5}" width="46" height="18" rx="9" fill="${col}"/>
+        <text x="72" y="${y + 16.5}" font-size="9.4" font-weight="900" fill="#ffffff" text-anchor="middle">${esc(r.short_rate || r.display_rate)}</text>
+        <text x="101" y="${y + 17}" font-size="9.0" font-weight="700" fill="#334155">${esc(usShortDesc[ex] || r.composition)}</text>
       </g>
     `;
   }).join("");
   groups.push(`
     <g filter="url(#card-shadow)">
-      <rect x="14" y="214" width="218" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-      <rect x="14" y="214" width="218" height="28" rx="10" fill="url(#hdr-amber)"/>
-      <rect x="14" y="228" width="218" height="14" fill="url(#hdr-amber)"/>
-      <text x="35" y="232" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">수출국</text>
-      <text x="81" y="232" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">관세율</text>
-      <text x="168" y="232" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">미국 관세 구성 (클릭)</text>
+      <rect x="10" y="214" width="224" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <rect x="10" y="214" width="224" height="28" rx="10" fill="url(#hdr-amber)"/>
+      <rect x="10" y="228" width="224" height="14" fill="url(#hdr-amber)"/>
+      <text x="29" y="232" font-size="9.8" font-weight="800" fill="#fff" text-anchor="middle">수출국</text>
+      <text x="72" y="232" font-size="9.8" font-weight="800" fill="#fff" text-anchor="middle">관세율</text>
+      <text x="165" y="232" font-size="9.8" font-weight="800" fill="#fff" text-anchor="middle">미국 관세 구성 (클릭)</text>
       ${usTableRows}
     </g>
   `);
@@ -1429,8 +1450,10 @@ async function loadData(){
     document.getElementById("hdr-company").textContent = DATA.meta?.company || "NAMYANG NEXMO";
     document.getElementById("hdr-title").textContent = DATA.meta?.title || "글로벌 법인 관세 대시보드";
     document.getElementById("hdr-hs").textContent = "HS " + (DATA.meta?.default_hs || "8708.94");
-    document.getElementById("sub-title").textContent = DATA.meta?.subtitle || "HS 8708.94";
-    if(DATA.meta?.premise) document.getElementById("sub-premise").textContent = "✓ " + DATA.meta.premise;
+    const subPremise = document.getElementById("sub-premise");
+    if(subPremise && DATA.meta?.premise) subPremise.textContent = "✓ 역내산율(원산지 기준) 충족 전제";
+    const subMeta = document.getElementById("sub-meta");
+    if(subMeta && DATA.meta?.subtitle) subMeta.textContent = DATA.meta.subtitle + " · 거점/관세율 클릭 시 상세 팝업";
 
     renderMap();
     renderMatrix();
