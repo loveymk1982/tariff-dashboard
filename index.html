@@ -507,6 +507,7 @@ body.force-landscape .modal-backdrop{
   padding:4px 2px 2px;letter-spacing:.2px;text-align:left;
 }
 html[data-theme="dark"] .cp-mark{color:#94a3b8}
+.modal-head-left>div{min-width:0}.modal-meta{overflow:hidden;text-overflow:ellipsis}
 .trade-flag{display:block;width:max-content;margin:3px auto 0;font-size:9px;font-weight:800;padding:0 6px;border-radius:8px;background:var(--l-bg);color:var(--l-tx);border:1px solid var(--l-bd)}
 .cbam-warn{padding:8px 10px;border-radius:8px;background:var(--c-bg);border:1.5px solid var(--c-bd);color:var(--c-tx);font-size:12px;font-weight:800;line-height:1.45;margin-bottom:8px;word-break:keep-all}
 .cbam-warn-sub{font-size:10.8px;font-weight:600;margin-top:4px}
@@ -1606,7 +1607,7 @@ function resolveSimRates(exp, imp, hs6){
         ? "FTA/PROSEC 미적용 시 일반 MFN(예상 15%)"
         : "2026 LIGIE 비FTA(한·중·인) 인상세율 15~35% (IMMEX·PROSEC 미적용 내수전환 시)";
     } else if(imp === "IN"){
-      ftaTag = (exp === "KR" || exp === "CN") ? "CEPA·APTA 제외 (실효)" : "FTA 미체결 (실효)";
+      ftaTag = (exp === "KR" || exp === "CN") ? "CEPA·APTA 제외 (실효)" : (baseRoute.trade_flag ? "협정 미발효 (실효)" : "FTA 미체결 (실효)");
       nonFtaPct = 16.5; nonFtaNote = "BCD 15% + SWS 1.5% = 16.5% (환급대상 IGST 포함 총 37.47%)";
     } else if(imp === "KR"){
       if(exp === "US"){ ftaTag = "한-미 FTA 반영"; nonFtaPct = 8.0; nonFtaNote = "FTA 미반영 시 한국 MFN 8.0%"; }
