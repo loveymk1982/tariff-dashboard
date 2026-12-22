@@ -1,192 +1,197 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3, viewport-fit=cover">
-<title>NAMYANG NEXMO 글로벌 법인 관세 대시보드</title>
-<meta property="og:title" content="글로벌 법인 관세 대시보드 (HS 8708.94)">
-<meta property="og:description" content="역내산율 충족 전제 · 법인간 적용관세 · FTA/원산지 인정기준 · 관세 시뮬레이션">
+<title>NAMYANG NEXMO · Global Tariff Intelligence</title>
+<meta property="og:title" content="NAMYANG NEXMO 글로벌 법인 관세 대시보드">
+<meta property="og:description" content="역내산율 충족 전제 · 6개 거점 적용관세 · FTA/원산지 인정기준 · 시뮬레이션">
 <style>
 :root{
-  --bg:#e9eef5;
+  --bg:#eef2f7;
   --surface:#ffffff;
-  --surface-2:#f6f9fc;
+  --surface-2:#f8fafc;
+  --card-bg:rgba(255,255,255,0.96);
+  --card-border:#d8e1ec;
   --ink:#0f172a;
-  --muted:#5b6b82;
+  --ink-2:#334155;
+  --muted:#64748b;
   --line:#cbd5e1;
   --line-soft:#e2e8f0;
-  --navy:#0f2554;
-  --navy-mid:#1d4085;
-  --accent:#2563eb;
-  --teal:#0d9488;
-  --gold:#d97706;
-  --map-ocean-1:#f4f8fc;
-  --map-ocean-2:#e5edf7;
-  --map-land:#cfd9e6;
-  --map-stroke:#b8c5d6;
-  --zero:#059669;
-  --low:#2563eb;
-  --mid:#4f46e5;
-  --cond:#7c3aed;
-  --warn:#ea580c;
-  --high:#dc2626;
-  --critical:#991b1b;
+  --brand:#0f2554;
+  --brand-2:#1e40af;
+  --ocean-1:#f7f9fc;
+  --ocean-2:#eaeff6;
+  --grid:#cbd5e1;
+  --land:#dde4ee;
+  --land-stroke:#ffffff;
+  --connector:#475569;
+  /* 절제된 Executive 시맨틱 팔레트 */
+  --z-bg:#ecfdf5; --z-tx:#047857; --z-bd:#a7f3d0;
+  --l-bg:#eff6ff; --l-tx:#1d4ed8; --l-bd:#bfdbfe;
+  --c-bg:#fffbeb; --c-tx:#b45309; --c-bd:#f59e0b;
+  --w-bg:#fff7ed; --w-tx:#c2410c; --w-bd:#fdba74;
+  --h-bg:#fef2f2; --h-tx:#b91c1c; --h-bd:#fca5a5;
+  --cr-bg:#991b1b; --cr-tx:#ffffff; --cr-bd:#7f1d1d;
   --hdr-h:44px;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{
-  margin:0;padding:0;
-  background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
-  height:100%;
-  overflow-x:hidden;
+html[data-theme="dark"]{
+  --bg:#090f1a;
+  --surface:#101929;
+  --surface-2:#162236;
+  --card-bg:rgba(16,25,41,0.94);
+  --card-border:#24344d;
+  --ink:#f1f5f9;
+  --ink-2:#cbd5e1;
+  --muted:#94a3b8;
+  --line:#293a54;
+  --line-soft:#1e2d45;
+  --ocean-1:#0d1524;
+  --ocean-2:#090f1a;
+  --grid:#1e2d45;
+  --land:#1e2b40;
+  --land-stroke:#0b1220;
+  --connector:#60a5fa;
+  --z-bg:rgba(5,150,105,.22); --z-tx:#6ee7b7; --z-bd:#059669;
+  --l-bg:rgba(37,99,235,.22); --l-tx:#93c5fd; --l-bd:#2563eb;
+  --c-bg:rgba(217,119,6,.22); --c-tx:#fcd34d; --c-bd:#f59e0b;
+  --w-bg:rgba(234,88,12,.22); --w-tx:#fdba74; --w-bd:#ea580c;
+  --h-bg:rgba(220,38,38,.24); --h-tx:#fca5a5; --h-bd:#dc2626;
+  --cr-bg:#dc2626; --cr-tx:#ffffff; --cr-bd:#f87171;
 }
 
-/* 프리미엄 딥네이비 초슬림 헤더 (가로 모바일 공간 극대화) */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;padding:0;height:100%;overflow-x:hidden;
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Inter","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Executive 헤더 */
 header{
-  position:sticky;top:0;z-index:30;
-  height:var(--hdr-h);
-  background:linear-gradient(95deg,#091428 0%,#122854 55%,#1b3a78 100%);
-  color:#fff;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:0 max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));
-  box-shadow:0 2px 10px rgba(9,20,40,.28);
-  border-bottom:1px solid rgba(255,255,255,.08);
+  position:sticky;top:0;z-index:30;height:var(--hdr-h);
+  background:linear-gradient(95deg,#081122 0%,#0f234a 60%,#163266 100%);
+  color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid rgba(255,255,255,.1);
+  box-shadow:0 2px 12px rgba(8,17,34,.25);
 }
-.brand{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
-.brand-logo{
-  font-weight:900;letter-spacing:.5px;font-size:11px;
-  background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(245,158,11,.12));
-  border:1px solid rgba(251,191,36,.45);
-  padding:2px 7px;border-radius:6px;color:#fde68a;flex-shrink:0;
+.brand{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+.brand-mark{
+  display:inline-flex;align-items:center;gap:5px;
+  font-weight:900;letter-spacing:.6px;font-size:10.5px;
+  padding:2.5px 7px;border-radius:5px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#e2e8f0;
+  flex-shrink:0;
 }
-.brand-title{font-size:13.5px;font-weight:800;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis}
+.brand-mark b{color:#fbbf24}
+.brand-title{font-size:13.5px;font-weight:800;letter-spacing:-.25px;overflow:hidden;text-overflow:ellipsis}
 .brand-hs{
-  font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;
-  background:rgba(56,189,248,.16);color:#bae6fd;border:1px solid rgba(56,189,248,.35);
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;
+  background:rgba(59,130,246,.22);color:#bfdbfe;border:1px solid rgba(96,165,250,.35);
   flex-shrink:0;
 }
-.brand-premise{
-  font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;
-  background:rgba(16,185,129,.18);color:#a7f3d0;border:1px solid rgba(16,185,129,.4);
-  flex-shrink:0;
-}
-@media (max-width:960px){.brand-premise{display:none}}
 
 .nav-tabs{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .tab-btn{
-  appearance:none;border:1px solid rgba(255,255,255,.18);
-  background:rgba(255,255,255,.07);color:#dbeafe;
+  appearance:none;border:1px solid transparent;
+  background:transparent;color:#cbd5e1;
   font:inherit;font-size:11.5px;font-weight:700;
-  padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;
-  transition:all .15s ease;
+  padding:5px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;transition:all .15s;
 }
-.tab-btn:hover{background:rgba(255,255,255,.18);color:#fff}
-.tab-btn.active{
-  background:#ffffff;color:var(--navy);border-color:#ffffff;
-  box-shadow:0 2px 6px rgba(0,0,0,.22);
-}
+.tab-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.tab-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.tab-btn.active{background:#ffffff;color:#0f234a;box-shadow:0 1px 6px rgba(0,0,0,.22)}
 .icon-btn{
-  appearance:none;border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.08);color:#fff;
-  font:inherit;font-size:12px;font-weight:800;
-  padding:5px 9px;border-radius:8px;cursor:pointer;white-space:nowrap;
+  appearance:none;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);color:#e2e8f0;
+  width:29px;height:28px;border-radius:7px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
 }
-.icon-btn:hover{background:rgba(255,255,255,.2)}
-.icon-btn:disabled{opacity:.5;cursor:wait}
+.icon-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn:hover{background:rgba(255,255,255,.18);color:#fff}
+.icon-btn:disabled{opacity:.45;cursor:wait}
 
-/* 세로 모드 감지 배너 */
+/* 세로 모드 회전 안내 배너 */
 .portrait-banner{
   display:none;
-  background:linear-gradient(90deg,#fef3c7,#fde68a);color:#78350f;
-  border-bottom:1px solid #f59e0b;
-  padding:6px 12px;font-size:12px;font-weight:800;
+  background:#0f234a;color:#e2e8f0;border-bottom:1px solid #1e3a8a;
+  padding:6px 12px;font-size:11.5px;font-weight:700;
   align-items:center;justify-content:space-between;gap:8px;
 }
 .portrait-banner button{
-  appearance:none;border:0;background:var(--navy);color:#fff;
-  font:inherit;font-size:11.5px;font-weight:800;
-  padding:5px 11px;border-radius:7px;cursor:pointer;white-space:nowrap;
-  box-shadow:0 1px 4px rgba(15,23,42,.25);
+  appearance:none;border:0;background:#fbbf24;color:#0f172a;
+  font:inherit;font-size:11px;font-weight:800;
+  padding:4.5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;
 }
 @media (orientation: portrait) and (max-width: 840px){
   .portrait-banner{display:flex}
-  .brand-logo,.brand-hs{display:none}
+  .brand-mark,.brand-hs{display:none}
   .tab-btn{padding:4px 7px;font-size:11px}
+  .tab-btn svg{display:none}
 }
 
-/* 세로 잠금 폰에서도 원터치 강제 가로 전체화면 */
+/* 강제 가로 전체화면 */
 body.force-landscape{overflow:hidden}
 body.force-landscape #landscape-stage{
-  position:fixed;top:50%;left:50%;
-  width:100vh;height:100vw;
+  position:fixed;top:50%;left:50%;width:100vh;height:100vw;
   transform:translate(-50%,-50%) rotate(90deg);
-  z-index:90;background:var(--bg);
-  display:flex;flex-direction:column;overflow:hidden;
+  z-index:90;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;
 }
 body.force-landscape .portrait-banner{display:none !important}
 #exit-rotate-btn{
-  display:none;
-  position:fixed;top:8px;right:10px;z-index:120;
-  background:#dc2626;color:#fff;border:0;border-radius:8px;
-  padding:5px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
-  box-shadow:0 2px 8px rgba(0,0,0,.3);
+  display:none;position:fixed;top:8px;right:10px;z-index:120;
+  background:#b91c1c;color:#fff;border:0;border-radius:7px;
+  padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;
 }
 body.force-landscape #exit-rotate-btn{display:block}
 
-main{
-  width:100%;
-  padding:6px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px));
-}
+main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
 .view-panel{display:none}
 .view-panel.active{display:block}
 
-/* ===== 1. 관세 지도 뷰 (고정비율 1280×655 SVG) ===== */
+/* ===== 1. Executive 관세 지도 캔버스 ===== */
 .map-shell{
-  width:100%;max-width:1460px;margin:0 auto;
-  height:calc(100dvh - var(--hdr-h) - 14px);
-  min-height:300px;max-height:820px;
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;box-shadow:0 6px 24px rgba(15,37,84,.09);
+  width:100%;max-width:1480px;margin:0 auto;
+  height:calc(100dvh - var(--hdr-h) - 12px);
+  min-height:290px;max-height:830px;
+  background:var(--surface);border:1px solid var(--card-border);
+  border-radius:10px;box-shadow:0 4px 20px rgba(15,23,42,.07);
   overflow:hidden;display:flex;flex-direction:column;
 }
 .map-subbar{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;
-  padding:4px 10px;
-  background:linear-gradient(90deg,#f8fafc,#f1f5f9);
-  border-bottom:1px solid var(--line-soft);
-  font-size:10.8px;color:var(--muted);
-  white-space:nowrap;overflow:hidden;flex-shrink:0;
+  padding:4.5px 12px;background:var(--surface-2);border-bottom:1px solid var(--line-soft);
+  font-size:10.8px;color:var(--muted);white-space:nowrap;overflow:hidden;flex-shrink:0;
 }
-.sub-left{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.sub-left{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}
 .premise-pill{
   display:inline-flex;align-items:center;gap:4px;
-  background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;
-  padding:1.5px 7px;border-radius:999px;font-weight:800;font-size:10.2px;flex-shrink:0;
+  background:var(--z-bg);color:var(--z-tx);border:1px solid var(--z-bd);
+  padding:1.5px 8px;border-radius:4px;font-weight:800;font-size:10.2px;flex-shrink:0;
 }
 .sub-hint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.legend-row{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.leg{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#334155}
-.leg i{width:8px;height:8px;border-radius:2.5px;display:inline-block}
+.legend-row{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.leg{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--ink-2)}
+.leg i{width:8px;height:8px;border-radius:2px;display:inline-block}
 
 .svg-wrap{
-  width:100%;
-  flex:1;min-height:0;
+  width:100%;flex:1;min-height:0;
   display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 50% 42%,var(--map-ocean-1) 0%,var(--map-ocean-2) 100%);
+  background:radial-gradient(ellipse at 50% 44%,var(--ocean-1) 0%,var(--ocean-2) 100%);
   padding:2px 4px;
 }
-body.force-landscape .map-shell{
-  height:calc(100vw - var(--hdr-h) - 10px);max-height:none;
-}
+body.force-landscape .map-shell{height:calc(100vw - var(--hdr-h) - 10px);max-height:none}
 @media (max-height: 520px) and (orientation: landscape){
-  :root{--hdr-h:36px}
-  main{padding:3px max(6px,env(safe-area-inset-right,0px)) 4px max(6px,env(safe-area-inset-left,0px))}
-  .map-shell{height:calc(100dvh - var(--hdr-h) - 7px);min-height:0;border-radius:8px}
+  :root{--hdr-h:35px}
+  main{padding:3px max(6px,env(safe-area-inset-right,0px)) 3px max(6px,env(safe-area-inset-left,0px))}
+  .map-shell{height:calc(100dvh - var(--hdr-h) - 6px);min-height:0;border-radius:8px}
   .map-subbar{padding:2.5px 8px}
   .sub-hint{display:none}
-  .brand-title{font-size:12.5px}
-  .tab-btn{padding:3.5px 8px;font-size:11px}
+  .brand-title{font-size:12px}
+  .tab-btn{padding:3.5px 7.5px;font-size:10.8px}
 }
 @media (orientation: portrait) and (max-width: 840px){
   .map-shell{height:auto;max-height:none}
@@ -195,231 +200,171 @@ body.force-landscape .map-shell{
 }
 #tariff-map{width:100%;height:100%;max-width:100%;max-height:100%;display:block;user-select:none}
 
-/* SVG 인터랙션 */
+/* SVG 인터랙션 & Executive 애니메이션 */
 .country-poly{
-  fill:url(#active-gold);stroke:#b45309;stroke-width:1.1;
-  cursor:pointer;transition:filter .15s;
+  fill:url(#active-sapphire);stroke:#ffffff;stroke-width:0.9;
+  cursor:pointer;transition:filter .18s ease;
 }
-.country-poly:hover{filter:brightness(1.08) drop-shadow(0 0 7px rgba(245,158,11,.65))}
+html[data-theme="dark"] .country-poly{stroke:#090f1a}
+.country-poly:hover{filter:brightness(1.16) drop-shadow(0 0 8px rgba(37,99,235,.5))}
 .hub-click{cursor:pointer}
-.hub-click:hover .hub-label{fill:#2563eb}
 .rate-node{cursor:pointer}
-.rate-node:hover .rate-pill{filter:brightness(1.12);stroke:#0f172a;stroke-width:1.5}
+.rate-node:hover .rate-box{filter:brightness(.95);stroke-width:1.7}
 .rate-node:hover .flag-ring{stroke:#2563eb;stroke-width:1.8}
 .us-row{cursor:pointer}
-.us-row:hover rect{fill:#eff6ff}
+.us-row:hover rect.row-bg{fill:rgba(37,99,235,.07)}
 .cbam-btn{cursor:pointer}
 .cbam-btn:hover rect{filter:brightness(1.12)}
 .sim-badge{cursor:pointer}
-.sim-badge:hover rect{fill:#0f2554}
-.sim-badge:hover text{fill:#fff}
+.sim-badge:hover rect{stroke:#2563eb;stroke-width:2}
+.anchor-pulse{animation:pulseRing 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulseRing{
+  0%{transform:scale(1);opacity:.65}
+  70%{transform:scale(2.2);opacity:0}
+  100%{transform:scale(2.2);opacity:0}
+}
 
-/* ===== 2. 매트릭스 뷰 ===== */
+/* ===== 2. 매트릭스 · 3. 시뮬레이터 · 4. 통상·API ===== */
 .panel-wrap{max-width:1300px;margin:0 auto}
 .card{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:12px 14px;margin-bottom:10px;
-  box-shadow:0 2px 10px rgba(15,37,84,.06);
+  background:var(--surface);border:1px solid var(--card-border);
+  border-radius:10px;padding:12px 14px;margin-bottom:10px;
+  box-shadow:0 2px 10px rgba(15,23,42,.05);
 }
 .card-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.card-hd h2{margin:0;font-size:14.5px;color:var(--navy);font-weight:800}
+.card-hd h2{margin:0;font-size:14.5px;color:var(--ink);font-weight:800;letter-spacing:-.2px}
 .chip-note{font-size:11.5px;color:var(--muted)}
 .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.mx{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px}
 table.mx th,table.mx td{border:1px solid var(--line-soft);padding:8px 7px;text-align:center}
-table.mx thead th{background:#f1f5f9;color:var(--navy);font-weight:800}
-table.mx tbody th{background:#f8fafc;text-align:left;padding-left:10px;white-space:nowrap}
+table.mx thead th{background:var(--surface-2);color:var(--ink);font-weight:800}
+table.mx tbody th{background:var(--surface-2);text-align:left;padding-left:10px;white-space:nowrap}
 .mx-cell{cursor:pointer;transition:background .12s}
-.mx-cell:hover{background:#eff6ff}
-.mx-self{background:#f1f5f9;color:#94a3b8;font-size:11px}
+.mx-cell:hover{background:rgba(37,99,235,.06)}
+.mx-self{background:var(--surface-2);color:var(--muted);font-size:11px}
 .rate-tag{
-  display:inline-block;padding:3px 9px;border-radius:999px;
-  font-weight:800;font-size:12px;color:#fff;min-width:54px;
+  display:inline-block;padding:2.5px 9px;border-radius:5px;
+  font-weight:800;font-size:12px;min-width:54px;border:1px solid transparent;
 }
-.bg-zero{background:var(--zero)}
-.bg-low{background:var(--low)}
-.bg-mid{background:var(--mid)}
-.bg-cond{background:var(--cond)}
-.bg-warn{background:var(--warn)}
-.bg-high{background:var(--high)}
-.bg-critical{background:var(--critical)}
-.mx-sub{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:136px;margin-inline:auto}
+.bg-zero{background:var(--z-bg);color:var(--z-tx);border-color:var(--z-bd)}
+.bg-low,.bg-mid{background:var(--l-bg);color:var(--l-tx);border-color:var(--l-bd)}
+.bg-cond{background:var(--c-bg);color:var(--c-tx);border-color:var(--c-bd);border-style:dashed}
+.bg-warn{background:var(--w-bg);color:var(--w-tx);border-color:var(--w-bd)}
+.bg-high{background:var(--h-bg);color:var(--h-tx);border-color:var(--h-bd)}
+.bg-critical{background:var(--cr-bg);color:var(--cr-tx);border-color:var(--cr-bd)}
+.mx-sub{display:block;font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:136px;margin-inline:auto}
 
-/* ===== 3. 시뮬레이터 뷰 ===== */
 .sim-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}
 @media (max-width:680px){.sim-grid{grid-template-columns:1fr}}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:11.5px;font-weight:700;color:#334155}
+.field label{font-size:11.5px;font-weight:700;color:var(--ink-2)}
 .field select,.field input{
   font:inherit;font-size:13px;padding:7px 9px;
-  border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+  border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);
 }
 .sim-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.sim-kpi{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:9px 11px}
-.sim-kpi.highlight{background:#eff6ff;border-color:#93c5fd}
+.sim-kpi{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:9px;padding:9px 11px}
+.sim-kpi.highlight{background:var(--l-bg);border-color:var(--l-bd)}
 .sim-kpi .k-lb{font-size:11px;color:var(--muted);font-weight:700}
-.sim-kpi .k-vl{font-size:18px;font-weight:900;color:var(--navy);margin-top:2px}
-.sim-kpi .k-sub{font-size:11px;color:#475569;margin-top:2px}
-.sim-detail-list{margin:0;padding-left:16px;font-size:12px;line-height:1.55;color:#334155}
+.sim-kpi .k-vl{font-size:18px;font-weight:900;color:var(--ink);margin-top:2px}
+.sim-kpi .k-sub{font-size:11px;color:var(--ink-2);margin-top:2px}
+.sim-detail-list{margin:0;padding-left:16px;font-size:12px;line-height:1.55;color:var(--ink-2)}
 
-/* ===== 4. 통상·API 뷰 ===== */
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:740px){.info-grid{grid-template-columns:1fr}}
 .news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-.news-item{
-  padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line-soft);
-  font-size:12.5px;line-height:1.45;
-}
-.news-tag{
-  display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;
-  background:#dbeafe;color:#1e40af;margin-right:5px;
-}
-.news-item a{color:#1d4ed8;text-decoration:none;font-weight:700;font-size:11px;margin-left:4px}
+.news-item{padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line-soft);font-size:12.5px;line-height:1.45}
+.news-tag{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;background:var(--l-bg);color:var(--l-tx);margin-right:5px}
+.news-item a{color:#2563eb;text-decoration:none;font-weight:700;font-size:11px;margin-left:4px}
 .fx-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.fx-pill{
-  background:var(--surface-2);border:1px solid var(--line-soft);border-radius:8px;
-  padding:5px 9px;font-size:11.5px;font-weight:700;
-}
+.fx-pill{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:700}
 .api-tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
 .api-tbl th,.api-tbl td{border:1px solid var(--line-soft);padding:5px 6px;text-align:left}
-.api-tbl th{background:#f1f5f9;color:var(--navy)}
+.api-tbl th{background:var(--surface-2);color:var(--ink)}
 
-/* ===== 상세 팝업 모달 (가로 모바일 최적화 2단 구성) ===== */
+/* ===== 상세 팝업 모달 (Executive 2단 구성) ===== */
 .modal-backdrop{
   position:fixed;inset:0;z-index:200;
-  background:rgba(9,20,40,.62);backdrop-filter:blur(3px);
+  background:rgba(8,17,34,.62);backdrop-filter:blur(3px);
   display:none;align-items:center;justify-content:center;
   padding:max(8px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
 }
 .modal-backdrop.open{display:flex}
 body.force-landscape .modal-backdrop{
-  top:50%;left:50%;right:auto;bottom:auto;
-  width:100vh;height:100vw;
+  top:50%;left:50%;right:auto;bottom:auto;width:100vh;height:100vw;
   transform:translate(-50%,-50%) rotate(90deg);
 }
 .modal{
   width:min(980px,100%);max-height:94%;
-  background:var(--surface);border-radius:14px;
-  box-shadow:0 24px 60px rgba(9,20,40,.4);
-  display:flex;flex-direction:column;overflow:hidden;
-  border:1px solid var(--line);
+  background:var(--surface);border-radius:12px;
+  box-shadow:0 24px 60px rgba(8,17,34,.42);
+  display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--card-border);
 }
 .modal-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 14px;
-  background:linear-gradient(95deg,#091428 0%,#163266 100%);color:#fff;
-  flex-shrink:0;
+  padding:9px 14px;background:linear-gradient(95deg,#081122 0%,#163266 100%);color:#fff;flex-shrink:0;
 }
 .modal-head-left{display:flex;align-items:center;gap:8px;min-width:0}
 .modal-title{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .modal-meta{font-size:11px;color:#bfdbfe;white-space:nowrap}
 .modal-close{
-  appearance:none;border:1px solid rgba(255,255,255,.32);
-  background:rgba(255,255,255,.12);color:#fff;
-  width:28px;height:28px;border-radius:8px;font-size:15px;font-weight:800;
-  cursor:pointer;flex-shrink:0;
+  appearance:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;
+  width:28px;height:28px;border-radius:7px;font-size:14px;font-weight:800;cursor:pointer;flex-shrink:0;
 }
-.modal-close:hover{background:rgba(255,255,255,.25)}
-
+.modal-close:hover{background:rgba(255,255,255,.22)}
 .exporter-bar{
   display:flex;align-items:center;gap:5px;overflow-x:auto;
-  padding:7px 14px;background:#f8fafc;border-bottom:1px solid var(--line-soft);
-  flex-shrink:0;
+  padding:7px 14px;background:var(--surface-2);border-bottom:1px solid var(--line-soft);flex-shrink:0;
 }
 .exp-tab{
-  appearance:none;border:1px solid var(--line);background:#fff;color:#334155;
-  font:inherit;font-size:11.5px;font-weight:700;
-  padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  font:inherit;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;white-space:nowrap;
   display:inline-flex;align-items:center;gap:5px;
 }
-.exp-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.exp-tab .mini-r{font-weight:900;opacity:.95}
-
-.modal-body{
-  overflow-y:auto;padding:12px 14px;
-  display:grid;grid-template-columns:1fr 1.28fr;gap:12px;
-}
-@media (max-width:640px) and (orientation:portrait){
-  .modal-body{grid-template-columns:1fr}
-}
-.m-sec{
-  background:var(--surface-2);border:1px solid var(--line-soft);
-  border-radius:10px;padding:10px 12px;
-}
-.m-sec h3{margin:0 0 7px;font-size:12.5px;color:var(--navy);display:flex;align-items:center;justify-content:space-between}
+.exp-tab.active{background:#0f234a;color:#fff;border-color:#0f234a}
+.modal-body{overflow-y:auto;padding:12px 14px;display:grid;grid-template-columns:1fr 1.28fr;gap:12px}
+@media (max-width:640px) and (orientation:portrait){.modal-body{grid-template-columns:1fr}}
+.m-sec{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:9px;padding:10px 12px}
+.m-sec h3{margin:0 0 7px;font-size:12.5px;color:var(--ink);display:flex;align-items:center;justify-content:space-between}
 .eff-box{
   display:flex;align-items:baseline;justify-content:space-between;gap:8px;
-  padding:9px 11px;border-radius:9px;background:#fff;border:1.5px solid var(--line);
-  margin-bottom:8px;
+  padding:9px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;
 }
 .eff-rate{font-size:24px;font-weight:900;line-height:1.1}
-.eff-comp{font-size:11.5px;color:#334155;font-weight:700;margin-top:3px}
+.eff-comp{font-size:11.5px;color:var(--ink-2);font-weight:700;margin-top:3px}
 .rvc-banner{
-  padding:7px 9px;border-radius:8px;margin-bottom:8px;
-  background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;
-  font-size:11.5px;font-weight:700;line-height:1.4;
+  padding:7px 9px;border-radius:7px;margin-bottom:8px;
+  background:var(--z-bg);border:1px solid var(--z-bd);color:var(--z-tx);
+  font-size:11.3px;font-weight:700;line-height:1.4;
 }
 .kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.kv{background:#fff;border:1px solid var(--line-soft);border-radius:8px;padding:6px 8px}
+.kv{background:var(--surface);border:1px solid var(--line-soft);border-radius:7px;padding:6px 8px}
 .kv span{display:block;font-size:10px;color:var(--muted);font-weight:700}
 .kv b{font-size:12px;color:var(--ink)}
-
 .bd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.bd-list li{
-  display:flex;justify-content:space-between;gap:8px;
-  font-size:11.5px;padding:4px 7px;border-radius:6px;background:#fff;border:1px solid var(--line-soft);
-}
-.bd-list li b{color:var(--navy);text-align:right}
-
+.bd-list li{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:4.5px 7px;border-radius:6px;background:var(--surface);border:1px solid var(--line-soft)}
+.bd-list li b{color:var(--ink);text-align:right}
 .subtabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
-.subtab{
-  appearance:none;border:1px solid var(--line);background:#fff;color:#475569;
-  font:inherit;font-size:11px;font-weight:700;padding:4px 9px;border-radius:7px;cursor:pointer;
-}
-.subtab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
-
-.fta-card{
-  background:#fff;border:1px solid var(--line-soft);border-radius:9px;
-  padding:8px 10px;margin-bottom:7px;
-}
+.subtab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer}
+.subtab.active{background:#0f234a;color:#fff;border-color:#0f234a}
+.fta-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px;margin-bottom:7px}
 .fta-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap}
-.fta-name{font-size:12.5px;font-weight:800;color:var(--navy)}
-.fta-rate-chip{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#1e3a8a}
-.fta-meta-row{font-size:11.2px;color:#334155;line-height:1.48;margin-top:3px}
-.fta-meta-row b{color:#0f172a}
-
-.fta-tbl{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff}
-.fta-tbl th,.fta-tbl td{border:1px solid var(--line-soft);padding:6px 6px;text-align:left;vertical-align:top}
-.fta-tbl th{background:#f1f5f9;color:var(--navy);font-weight:800;white-space:nowrap}
-.badge-yes{display:inline-block;background:#dcfce7;color:#166534;font-weight:800;padding:1px 6px;border-radius:999px;font-size:10.5px}
-.badge-no{display:inline-block;background:#f1f5f9;color:#64748b;font-weight:700;padding:1px 6px;border-radius:999px;font-size:10.5px}
-
-.gloss-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px;
-}
-.gloss-item{
-  background:#fff;border:1px solid var(--line-soft);border-radius:7px;
-  padding:5px 7px;font-size:10.5px;line-height:1.35;color:#475569;
-}
-.gloss-item b{color:var(--navy)}
-
-.note-box{
-  margin-top:8px;padding:7px 9px;border-radius:8px;
-  background:#fffbeb;border:1px solid #fde68a;font-size:11.2px;color:#78350f;line-height:1.45;
-}
-.cbam-box{
-  margin-top:8px;padding:7px 9px;border-radius:8px;
-  background:#eff6ff;border:1px solid #bfdbfe;font-size:11.2px;color:#1e3a8a;line-height:1.45;
-}
-.quick-sim-btn{
-  margin-top:8px;width:100%;appearance:none;border:0;
-  background:linear-gradient(95deg,#0f2554,#1d4ed8);color:#fff;
-  font:inherit;font-size:12px;font-weight:800;
-  padding:8px 10px;border-radius:8px;cursor:pointer;
-}
+.fta-name{font-size:12.5px;font-weight:800;color:var(--ink)}
+.fta-rate-chip{font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;background:var(--l-bg);color:var(--l-tx)}
+.fta-meta-row{font-size:11.2px;color:var(--ink-2);line-height:1.48;margin-top:3px}
+.fta-tbl{width:100%;border-collapse:collapse;font-size:11.5px;background:var(--surface)}
+.fta-tbl th,.fta-tbl td{border:1px solid var(--line-soft);padding:6px;text-align:left;vertical-align:top}
+.fta-tbl th{background:var(--surface-2);color:var(--ink);font-weight:800;white-space:nowrap}
+.badge-yes{display:inline-block;background:var(--z-bg);color:var(--z-tx);font-weight:800;padding:1px 6px;border-radius:4px;font-size:10.5px}
+.badge-no{display:inline-block;background:var(--surface-2);color:var(--muted);font-weight:700;padding:1px 6px;border-radius:4px;font-size:10.5px}
+.gloss-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.gloss-item{background:var(--surface);border:1px solid var(--line-soft);border-radius:6px;padding:5px 7px;font-size:10.5px;line-height:1.35;color:var(--muted)}
+.gloss-item b{color:var(--ink)}
+.note-box{margin-top:8px;padding:7px 9px;border-radius:7px;background:var(--c-bg);border:1px solid var(--c-bd);font-size:11.2px;color:var(--ink-2);line-height:1.45}
+.cbam-box{margin-top:8px;padding:7px 9px;border-radius:7px;background:var(--l-bg);border:1px solid var(--l-bd);font-size:11.2px;color:var(--ink-2);line-height:1.45}
+.quick-sim-btn{margin-top:8px;width:100%;appearance:none;border:0;background:linear-gradient(95deg,#0f234a,#1e40af);color:#fff;font:inherit;font-size:12px;font-weight:800;padding:8px 10px;border-radius:7px;cursor:pointer}
 .quick-sim-btn:hover{filter:brightness(1.08)}
-
 .svg-flag{width:18px;height:12px;border-radius:2px;vertical-align:-1.5px;box-shadow:0 0 0 .5px rgba(0,0,0,.22);flex-shrink:0}
 </style>
 </head>
@@ -430,23 +375,39 @@ body.force-landscape .modal-backdrop{
 <div id="landscape-stage">
   <header>
     <div class="brand">
-      <span class="brand-logo" id="hdr-company">NAMYANG NEXMO</span>
+      <span class="brand-mark"><b>NAMYANG</b> NEXMO</span>
       <span class="brand-title" id="hdr-title">글로벌 법인 관세 대시보드</span>
       <span class="brand-hs" id="hdr-hs">HS 8708.94</span>
-      <span class="brand-premise">✓ 역내산율 충족 전제</span>
     </div>
     <nav class="nav-tabs" aria-label="화면 전환">
-      <button class="tab-btn active" data-tab="map" type="button">🗺️ 관세 지도</button>
-      <button class="tab-btn" data-tab="matrix" type="button">📊 매트릭스</button>
-      <button class="tab-btn" data-tab="sim" type="button">🧮 시뮬레이터</button>
-      <button class="tab-btn" data-tab="info" type="button">📰 통상·API</button>
-      <button class="icon-btn" id="rf-btn" type="button" title="데이터 새로고침">↻</button>
+      <button class="tab-btn active" data-tab="map" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        관세 지도
+      </button>
+      <button class="tab-btn" data-tab="matrix" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+        매트릭스
+      </button>
+      <button class="tab-btn" data-tab="sim" type="button">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+        시뮬레이터
+      </button>
+      <button class="tab-btn" data-tab="info" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
+        통상·API
+      </button>
+      <button class="icon-btn" id="theme-btn" type="button" title="라이트/다크 테마 전환">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="icon-btn" id="rf-btn" type="button" title="데이터 새로고침">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
     </nav>
   </header>
 
   <div class="portrait-banner">
-    <span>📱 가로 화면에 최적화된 대시보드입니다</span>
-    <button id="enter-rotate-btn" type="button">↻ 가로 전체화면 보기</button>
+    <span>가로 화면에 최적화된 임원 보고용 대시보드입니다</span>
+    <button id="enter-rotate-btn" type="button">↻ 가로 전체화면</button>
   </div>
 
   <main>
@@ -455,15 +416,15 @@ body.force-landscape .modal-backdrop{
       <div class="map-shell">
         <div class="map-subbar">
           <div class="sub-left">
-            <span class="premise-pill" id="sub-premise">✓ 역내산율 충족 전제</span>
-            <span class="sub-hint" id="sub-meta">HS 8708.94 ('26.07 기준) · 거점·관세율 클릭 시 FTA·역내산율·세부 HS코드 팝업</span>
+            <span class="premise-pill" id="sub-premise">✓ 역내산율(원산지 기준) 충족 전제</span>
+            <span class="sub-hint" id="sub-meta">HS 8708.94 ('26.07 기준) · 거점 또는 관세율 클릭 시 FTA·역내산율·세부 HS코드 팝업</span>
           </div>
           <div class="legend-row">
-            <span class="leg"><i style="background:var(--zero)"></i>0% 특혜</span>
-            <span class="leg"><i style="background:var(--low)"></i>4.5~8%</span>
-            <span class="leg"><i style="background:var(--cond)"></i>역내산 조건부</span>
-            <span class="leg"><i style="background:var(--warn)"></i>15~16.5%</span>
-            <span class="leg"><i style="background:var(--high)"></i>27.5%+</span>
+            <span class="leg"><i style="background:#059669"></i>0% 특혜</span>
+            <span class="leg"><i style="background:#1d4ed8"></i>4.5~8%</span>
+            <span class="leg"><i style="background:#d97706"></i>조건부</span>
+            <span class="leg"><i style="background:#ea580c"></i>15~16.5%</span>
+            <span class="leg"><i style="background:#b91c1c"></i>27.5%+</span>
           </div>
         </div>
         <div class="svg-wrap">
@@ -485,7 +446,7 @@ body.force-landscape .modal-backdrop{
         <div class="card">
           <div class="card-hd">
             <h2>세부 HS코드별 수입국 세번·기본세율 비교</h2>
-            <span class="chip-note">대표 품목(8708.94) 및 확장 품목(8302.30 등)</span>
+            <span class="chip-note">대표 품목(8708.94) 및 추가 품목(8302.30 등)</span>
           </div>
           <div class="matrix-scroll" id="products-container"></div>
         </div>
@@ -497,7 +458,7 @@ body.force-landscape .modal-backdrop{
       <div class="panel-wrap">
         <div class="card">
           <div class="card-hd">
-            <h2>관세 시뮬레이션 (역내산율 충족/미충족 비교 · 실시간 ECB 환율 연동)</h2>
+            <h2>관세 시뮬레이션 (역내산율 충족/미충족 · 다중 HS코드 · 실시간 ECB 환율)</h2>
             <span class="chip-note" id="sim-fx-meta">환율 불러오는 중…</span>
           </div>
           <div class="sim-grid">
@@ -562,7 +523,7 @@ body.force-landscape .modal-backdrop{
               <span class="chip-note" id="info-updated"></span>
             </div>
             <ul class="news-list" id="notes-list"></ul>
-            <h3 style="font-size:13px;color:var(--navy);margin:12px 0 6px">최신 자동차·관세·CBAM·FTA 뉴스 (자동 수집)</h3>
+            <h3 style="font-size:13px;color:var(--ink);margin:12px 0 6px">최신 자동차·관세·CBAM·FTA 뉴스 (자동 수집)</h3>
             <ul class="news-list" id="news-list"></ul>
           </div>
           <div class="card">
@@ -570,12 +531,10 @@ body.force-landscape .modal-backdrop{
               <h2>공식 API 자동 연동 현황</h2>
               <span class="chip-note">GitHub Actions 자동 대조</span>
             </div>
-            <div style="font-size:12px;color:#334155;font-weight:800">1) 실시간 환율 (Frankfurter ECB)</div>
+            <div style="font-size:12px;color:var(--ink-2);font-weight:800">1) 실시간 환율 (Frankfurter ECB)</div>
             <div class="fx-strip" id="fx-strip"></div>
-
-            <div style="font-size:12px;color:#334155;font-weight:800;margin-top:12px">2) 미국 USITC HTS REST API 대조 (HS 8708.94)</div>
+            <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">2) 미국 USITC HTS REST API 대조 (HS 8708.94)</div>
             <div id="usitc-box" style="overflow-x:auto"></div>
-
             <div id="extra-api-box" style="margin-top:10px"></div>
           </div>
         </div>
@@ -611,55 +570,37 @@ let MODAL_STATE = { imp: "US", exp: "KR", subtab: "fta" };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const numFmt = (v, d = 0) => Number(v || 0).toLocaleString("ko-KR", { maximumFractionDigits: d, minimumFractionDigits: d });
 
+function isDark(){ return document.documentElement.getAttribute("data-theme") === "dark"; }
+
+/* 절제된 McKinsey × Executive 시맨틱 배지 스타일 */
+function rateStyle(st){
+  const dk = isDark();
+  const map = {
+    zero:     dk ? { bg:"#064e3b", tx:"#6ee7b7", bd:"#10b981" } : { bg:"#ecfdf5", tx:"#047857", bd:"#6ee7b7" },
+    low:      dk ? { bg:"#1e3a5f", tx:"#93c5fd", bd:"#3b82f6" } : { bg:"#eff6ff", tx:"#1d4ed8", bd:"#93c5fd" },
+    mid:      dk ? { bg:"#1e3a5f", tx:"#93c5fd", bd:"#3b82f6" } : { bg:"#eff6ff", tx:"#1e40af", bd:"#93c5fd" },
+    cond:     dk ? { bg:"#451a03", tx:"#fcd34d", bd:"#f59e0b", dash:1 } : { bg:"#fffbeb", tx:"#b45309", bd:"#f59e0b", dash:1 },
+    warn:     dk ? { bg:"#431407", tx:"#fdba74", bd:"#f97316" } : { bg:"#fff7ed", tx:"#c2410c", bd:"#fdba74" },
+    high:     dk ? { bg:"#450a0a", tx:"#fca5a5", bd:"#ef4444" } : { bg:"#fef2f2", tx:"#b91c1c", bd:"#fca5a5" },
+    critical: dk ? { bg:"#dc2626", tx:"#ffffff", bd:"#f87171" } : { bg:"#991b1b", tx:"#ffffff", bd:"#7f1d1d" }
+  };
+  return map[st] || map.low;
+}
 function statusColor(st){
-  return {
-    zero: "#059669",
-    low: "#2563eb",
-    mid: "#4f46e5",
-    cond: "#7c3aed",
-    warn: "#ea580c",
-    high: "#dc2626",
-    critical: "#991b1b"
-  }[st] || "#334155";
+  return { zero:"#047857", low:"#1d4ed8", mid:"#1e40af", cond:"#b45309", warn:"#c2410c", high:"#b91c1c", critical:"#991b1b" }[st] || "#334155";
 }
 
-/* ===== 프리미엄 SVG 그라데이션 · 그림자 · 벡터 국기 심볼 ===== */
-const SVG_DEFS = `
+function getSvgDefs(){
+  const dk = isDark();
+  return `
 <defs>
   <clipPath id="fc"><rect width="36" height="24" rx="3"/></clipPath>
-
   <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="122%">
-    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f2554" flood-opacity="0.14"/>
+    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="${dk ? "#000000" : "#0f172a"}" flood-opacity="${dk ? "0.45" : "0.10"}"/>
   </filter>
-  <filter id="land-shadow" x="-3%" y="-3%" width="106%" height="108%">
-    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#334155" flood-opacity="0.12"/>
-  </filter>
-
-  <linearGradient id="active-gold" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#fde047"/>
-    <stop offset="55%" stop-color="#f59e0b"/>
-    <stop offset="100%" stop-color="#d97706"/>
-  </linearGradient>
-
-  <linearGradient id="flow-down" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#1e40af" stop-opacity="0.28"/>
-    <stop offset="100%" stop-color="#1e40af" stop-opacity="0.06"/>
-  </linearGradient>
-  <linearGradient id="flow-up" x1="0" y1="1" x2="0" y2="0">
-    <stop offset="0%" stop-color="#0d9488" stop-opacity="0.28"/>
-    <stop offset="100%" stop-color="#0d9488" stop-opacity="0.06"/>
-  </linearGradient>
-  <linearGradient id="flow-warm" x1="0" y1="1" x2="0" y2="0">
-    <stop offset="0%" stop-color="#ea580c" stop-opacity="0.28"/>
-    <stop offset="100%" stop-color="#ea580c" stop-opacity="0.06"/>
-  </linearGradient>
-  <linearGradient id="hdr-navy" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#0f2554"/>
-    <stop offset="100%" stop-color="#1d4085"/>
-  </linearGradient>
-  <linearGradient id="hdr-amber" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#b45309"/>
-    <stop offset="100%" stop-color="#d97706"/>
+  <linearGradient id="active-sapphire" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="${dk ? "#3b82f6" : "#2563eb"}"/>
+    <stop offset="100%" stop-color="${dk ? "#1d4ed8" : "#1e3a8a"}"/>
   </linearGradient>
 
   <!-- KR 한국 -->
@@ -668,26 +609,23 @@ const SVG_DEFS = `
       <rect width="36" height="24" fill="#ffffff"/>
       <circle cx="18" cy="12" r="5.6" fill="#cd2e3a"/>
       <path d="M12.4,12 A5.6,5.6 0 0,0 23.6,12 A2.8,2.8 0 0,0 18,12 A2.8,2.8 0 0,1 12.4,12 Z" fill="#0047a0"/>
-      <g stroke="#111827" stroke-width="1.25">
+      <g stroke="#111827" stroke-width="1.2">
         <line x1="6.5" y1="6.2" x2="10.2" y2="3.5"/><line x1="7.7" y1="7.8" x2="11.4" y2="5.1"/><line x1="8.9" y1="9.4" x2="12.6" y2="6.7"/>
         <line x1="25.8" y1="3.5" x2="29.5" y2="6.2"/><line x1="24.6" y1="5.1" x2="28.3" y2="7.8"/><line x1="23.4" y1="6.7" x2="27.1" y2="9.4"/>
         <line x1="6.5" y1="17.8" x2="10.2" y2="20.5"/><line x1="7.7" y1="16.2" x2="11.4" y2="18.9"/><line x1="8.9" y1="14.6" x2="12.6" y2="17.3"/>
         <line x1="25.8" y1="20.5" x2="29.5" y2="17.8"/><line x1="24.6" y1="18.9" x2="28.3" y2="16.2"/><line x1="23.4" y1="17.3" x2="27.1" y2="14.6"/>
       </g>
     </g>
-    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.9"/>
+    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
   </symbol>
 
   <!-- US 미국 -->
   <symbol id="flag-US" viewBox="0 0 36 24">
     <g clip-path="url(#fc)">
       <rect width="36" height="24" fill="#ffffff"/>
-      <rect y="0" width="36" height="2.4" fill="#b91c1c"/>
-      <rect y="4.8" width="36" height="2.4" fill="#b91c1c"/>
-      <rect y="9.6" width="36" height="2.4" fill="#b91c1c"/>
-      <rect y="14.4" width="36" height="2.4" fill="#b91c1c"/>
-      <rect y="19.2" width="36" height="2.4" fill="#b91c1c"/>
-      <rect y="22.4" width="36" height="1.6" fill="#b91c1c"/>
+      <rect y="0" width="36" height="2.4" fill="#b91c1c"/><rect y="4.8" width="36" height="2.4" fill="#b91c1c"/>
+      <rect y="9.6" width="36" height="2.4" fill="#b91c1c"/><rect y="14.4" width="36" height="2.4" fill="#b91c1c"/>
+      <rect y="19.2" width="36" height="2.4" fill="#b91c1c"/><rect y="22.4" width="36" height="1.6" fill="#b91c1c"/>
       <rect width="16" height="13" fill="#1e3a8a"/>
       <g fill="#ffffff">
         <circle cx="3" cy="3" r=".9"/><circle cx="7" cy="3" r=".9"/><circle cx="11" cy="3" r=".9"/><circle cx="14" cy="3" r=".9"/>
@@ -695,40 +633,31 @@ const SVG_DEFS = `
         <circle cx="3" cy="10" r=".9"/><circle cx="7" cy="10" r=".9"/><circle cx="11" cy="10" r=".9"/><circle cx="14" cy="10" r=".9"/>
       </g>
     </g>
-    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.9"/>
+    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
   </symbol>
 
   <!-- MX 멕시코 -->
   <symbol id="flag-MX" viewBox="0 0 36 24">
     <g clip-path="url(#fc)">
-      <rect x="0" width="12" height="24" fill="#006847"/>
-      <rect x="12" width="12" height="24" fill="#ffffff"/>
-      <rect x="24" width="12" height="24" fill="#ce1126"/>
-      <circle cx="18" cy="12" r="3" fill="#8c5a2b"/>
-      <circle cx="18" cy="12" r="1.4" fill="#15803d"/>
+      <rect x="0" width="12" height="24" fill="#006847"/><rect x="12" width="12" height="24" fill="#ffffff"/><rect x="24" width="12" height="24" fill="#ce1126"/>
+      <circle cx="18" cy="12" r="2.9" fill="#8c5a2b"/><circle cx="18" cy="12" r="1.3" fill="#15803d"/>
     </g>
-    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.9"/>
+    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
   </symbol>
 
   <!-- PL 폴란드 -->
   <symbol id="flag-PL" viewBox="0 0 36 24">
-    <g clip-path="url(#fc)">
-      <rect y="0" width="36" height="12" fill="#ffffff"/>
-      <rect y="12" width="36" height="12" fill="#dc143c"/>
-    </g>
-    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.9"/>
+    <g clip-path="url(#fc)"><rect y="0" width="36" height="12" fill="#ffffff"/><rect y="12" width="36" height="12" fill="#dc143c"/></g>
+    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
   </symbol>
 
   <!-- IN 인도 -->
   <symbol id="flag-IN" viewBox="0 0 36 24">
     <g clip-path="url(#fc)">
-      <rect y="0" width="36" height="8" fill="#ff9933"/>
-      <rect y="8" width="36" height="8" fill="#ffffff"/>
-      <rect y="16" width="36" height="8" fill="#138808"/>
-      <circle cx="18" cy="12" r="2.8" fill="none" stroke="#1e3a8a" stroke-width="1"/>
-      <circle cx="18" cy="12" r="0.8" fill="#1e3a8a"/>
+      <rect y="0" width="36" height="8" fill="#ff9933"/><rect y="8" width="36" height="8" fill="#ffffff"/><rect y="16" width="36" height="8" fill="#138808"/>
+      <circle cx="18" cy="12" r="2.8" fill="none" stroke="#1e3a8a" stroke-width="1"/><circle cx="18" cy="12" r="0.8" fill="#1e3a8a"/>
     </g>
-    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.9"/>
+    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
   </symbol>
 
   <!-- CN 중국 -->
@@ -736,300 +665,226 @@ const SVG_DEFS = `
     <g clip-path="url(#fc)">
       <rect width="36" height="24" fill="#de2910"/>
       <polygon points="8,4 9.1,7.3 12.6,7.3 9.8,9.4 10.8,12.7 8,10.7 5.2,12.7 6.2,9.4 3.4,7.3 6.9,7.3" fill="#ffde00"/>
-      <circle cx="14.5" cy="4.2" r="1" fill="#ffde00"/>
-      <circle cx="16.2" cy="6.8" r="1" fill="#ffde00"/>
-      <circle cx="16.2" cy="10.2" r="1" fill="#ffde00"/>
-      <circle cx="14.5" cy="12.8" r="1" fill="#ffde00"/>
+      <circle cx="14.5" cy="4.2" r="1" fill="#ffde00"/><circle cx="16.2" cy="6.8" r="1" fill="#ffde00"/>
+      <circle cx="16.2" cy="10.2" r="1" fill="#ffde00"/><circle cx="14.5" cy="12.8" r="1" fill="#ffde00"/>
     </g>
-    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.9"/>
+    <rect width="36" height="24" rx="3" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
   </symbol>
-
-  <!-- 공장 아이콘 -->
-  <symbol id="ico-plant" viewBox="0 0 28 24">
-    <path d="M2,22 L2,10 L9,14 L9,10 L16,14 L16,8 L21,8 L21,2 L25,2 L25,22 Z" fill="#0f2554"/>
-    <rect x="5" y="16" width="3" height="3" fill="#fde047"/>
-    <rect x="11" y="16" width="3" height="3" fill="#fde047"/>
-    <rect x="17" y="16" width="3" height="3" fill="#fde047"/>
-  </symbol>
-
-  <!-- 오피스 아이콘 -->
-  <symbol id="ico-office" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="12" height="19" rx="1.5" fill="#0f2554"/>
-    <rect x="15" y="9" width="6" height="13" rx="1.2" fill="#1d4085"/>
-    <g fill="#fde047">
-      <rect x="5.5" y="6" width="2.5" height="2.5"/><rect x="10" y="6" width="2.5" height="2.5"/>
-      <rect x="5.5" y="10.5" width="2.5" height="2.5"/><rect x="10" y="10.5" width="2.5" height="2.5"/>
-      <rect x="5.5" y="15" width="2.5" height="2.5"/><rect x="10" y="15" width="2.5" height="2.5"/>
-      <rect x="17" y="12" width="2" height="2"/><rect x="17" y="16" width="2" height="2"/>
-    </g>
-  </symbol>
-</defs>
-`;
+</defs>`;
+}
 
 function inlineFlagHtml(code){
   return `<svg class="svg-flag" viewBox="0 0 36 24"><use href="#flag-${code}"/></svg>`;
 }
 
-const WORLD_BG_PATHS = `
-  <path d="M470,115 L522,102 L555,120 L535,152 L495,155 L468,136 Z"/>
-  <path d="M138,150 L178,132 L238,138 L315,126 L385,135 L438,162 L442,195 L408,215 L370,224 L250,224 L218,200 L185,174 L145,172 Z"/>
-  <path d="M342,355 L368,368 L392,385 L435,388 L480,415 L498,448 L474,495 L442,542 L416,588 L394,585 L386,535 L382,475 L362,438 L368,402 L346,374 Z"/>
-  <path d="M602,162 L620,145 L645,142 L675,148 L705,165 L725,188 L715,232 L686,255 L655,256 L628,248 L608,242 L596,225 L612,202 L598,185 Z"/>
-  <path d="M585,190 L598,184 L604,206 L588,210 Z"/>
-  <path d="M600,266 L645,258 L692,268 L732,272 L752,302 L772,338 L762,382 L738,442 L712,482 L684,485 L666,435 L652,385 L612,368 L588,334 L585,296 Z"/>
-  <path d="M758,425 L768,422 L766,456 L755,454 Z"/>
-  <path d="M708,145 L790,126 L915,126 L1045,134 L1128,150 L1115,186 L1085,204 L1068,240 L1035,248 L980,220 L925,215 L858,238 L822,265 L792,298 L758,318 L735,288 L724,256 L710,230 Z"/>
-  <path d="M936,338 L958,335 L976,362 L966,388 L952,382 L944,358 Z"/>
-  <path d="M946,408 L988,415 L1022,422 L1018,430 L972,424 L942,416 Z"/>
-  <path d="M1016,356 L1028,365 L1024,394 L1012,385 Z"/>
-  <path d="M1066,246 L1080,240 L1084,264 L1072,286 L1058,292 L1064,270 Z"/>
-  <path d="M982,456 L1036,442 L1086,462 L1098,505 L1076,536 L1032,532 L988,512 L974,484 Z"/>
-  <path d="M1125,536 L1138,526 L1144,544 L1128,556 Z"/>
-`;
+/* McKinsey × Bloomberg 스타일 정밀 베지어 커넥터 + 펄스 앵커 핀 */
+function renderConnector(ax, ay, cx, cy, bendX, bendY, color, label, labelDx, labelDy, impCode){
+  const dk = isDark();
+  const pillBg = dk ? "#0f172a" : "#0f234a";
+  const pathD = `M${ax},${ay} C${bendX},${bendY} ${cx},${bendY} ${cx},${cy}`;
+  return `
+    <g>
+      <path d="${pathD}" fill="none" stroke="${color}" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.85"/>
+      <circle cx="${cx}" cy="${cy}" r="3.2" fill="${color}"/>
+      <g class="hub-click" data-imp="${impCode}">
+        <circle class="anchor-pulse" cx="${ax}" cy="${ay}" r="6" fill="none" stroke="${color}" stroke-width="1.6"/>
+        <circle cx="${ax}" cy="${ay}" r="5.2" fill="#ffffff" stroke="${color}" stroke-width="2.2"/>
+        <circle cx="${ax}" cy="${ay}" r="2.2" fill="${color}"/>
+        <rect x="${ax + labelDx}" y="${ay + labelDy}" width="${label.length * 7.8 + 16}" height="20" rx="4" fill="${pillBg}" fill-opacity="0.92" stroke="${color}" stroke-width="0.9"/>
+        <text x="${ax + labelDx + (label.length * 7.8 + 16)/2}" y="${ay + labelDy + 13.5}" font-size="10.2" font-weight="800" letter-spacing="0.4" fill="#ffffff" text-anchor="middle">${label}</text>
+      </g>
+    </g>
+  `;
+}
 
-const HIGHLIGHT_COUNTRIES = `
-  <path class="country-poly" data-imp="US" d="M242,222 L372,222 L408,214 L424,226 L414,258 L392,286 L376,306 L364,296 L342,298 L322,312 L302,294 L274,290 L248,274 L236,246 Z"/>
-  <path class="country-poly" data-imp="MX" d="M266,288 L302,294 L322,312 L334,334 L356,342 L352,356 L332,354 L305,342 L286,326 L268,308 Z"/>
-  <path class="country-poly" data-imp="PL" d="M680,192 L712,188 L722,212 L706,225 L682,220 Z"/>
-  <path class="country-poly" data-imp="IN" d="M846,282 L872,272 L896,294 L922,302 L914,326 L888,358 L874,394 L860,378 L848,334 L838,304 Z"/>
-  <path class="country-poly" data-imp="CN" d="M862,238 L912,216 L965,222 L1018,202 L1054,226 L1042,262 L1026,296 L1002,330 L962,340 L928,322 L894,294 L864,274 Z"/>
-  <path class="country-poly" data-imp="KR" d="M1032,260 L1044,258 L1048,280 L1037,285 L1032,272 Z"/>
-`;
+/* 통일된 Executive 화이트/다크 카드 프레임 */
+function cardFrame(x, y, w, h, title, rightMeta, accentColor){
+  const dk = isDark();
+  const bg = dk ? "rgba(16,25,41,0.95)" : "rgba(255,255,255,0.97)";
+  const bd = dk ? "#24344d" : "#d5dfec";
+  const titleTx = dk ? "#f1f5f9" : "#0f172a";
+  const metaTx = dk ? "#94a3b8" : "#64748b";
+  const sep = dk ? "#1e2d45" : "#e8eef5";
+  return `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${bg}" stroke="${bd}" stroke-width="1.2"/>
+    <path d="M${x+10},${y} H${x+w-10} Q${x+w},${y} ${x+w},${y+4} H${x} Q${x},${y} ${x+10},${y} Z" fill="${accentColor}"/>
+    <text x="${x + 12}" y="${y + 22}" font-size="11.8" font-weight="800" fill="${titleTx}">${title}</text>
+    <text x="${x + w - 12}" y="${y + 21.5}" font-size="9.6" font-weight="700" fill="${metaTx}" text-anchor="end">${rightMeta}</text>
+    <line x1="${x + 10}" y1="${y + 30}" x2="${x + w - 10}" y2="${y + 30}" stroke="${sep}" stroke-width="1"/>
+  `;
+}
 
-/* ===== 프리미엄 리뉴얼 실제 세계지도(Natural Earth) SVG 렌더링 ===== */
+/* ===== Executive 실제 세계지도 렌더링 ===== */
 function renderMap(){
   const svg = document.getElementById("tariff-map");
   const imp = DATA.importers;
+  const dk = isDark();
 
-  // 실제 Natural Earth 110m 세계지도 + 6개 거점 실제 국경선
-  const bgLand = WORLD_MAP?.bg
-    ? `<path d="${WORLD_MAP.bg}"/>`
-    : WORLD_BG_PATHS;
+  const bgLand = WORLD_MAP?.bg ? `<path d="${WORLD_MAP.bg}"/>` : "";
   const hlLand = WORLD_MAP?.highlights
     ? Object.entries(WORLD_MAP.highlights).map(([code, d]) => `<path class="country-poly" data-imp="${code}" d="${d}"/>`).join("")
-    : HIGHLIGHT_COUNTRIES;
-  const krInsetPath = WORLD_MAP?.kr_inset
-    ? `<path class="country-poly" data-imp="KR" d="${WORLD_MAP.kr_inset}"/>`
-    : `<path class="country-poly" data-imp="KR" d="M1146,396 L1174,388 L1202,400 L1218,440 L1228,488 L1216,540 L1188,568 L1154,578 L1132,566 L1130,524 L1122,474 L1128,430 Z"/>`;
+    : "";
+  const krInsetPath = WORLD_MAP?.kr_inset ? `<path class="country-poly" data-imp="KR" d="${WORLD_MAP.kr_inset}"/>` : "";
 
-  // 은은한 위경도 그리드
   const gridLines = [];
   for(let y = 110; y <= 600; y += 98){
-    gridLines.push(`<line x1="12" y1="${y}" x2="1268" y2="${y}" stroke="#cbd5e1" stroke-width="0.55" stroke-dasharray="3 5" opacity="0.5"/>`);
+    gridLines.push(`<line x1="10" y1="${y}" x2="1270" y2="${y}" stroke="var(--grid)" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.55"/>`);
   }
   for(let x = 160; x <= 1160; x += 200){
-    gridLines.push(`<line x1="${x}" y1="12" x2="${x}" y2="642" stroke="#cbd5e1" stroke-width="0.55" stroke-dasharray="3 5" opacity="0.5"/>`);
+    gridLines.push(`<line x1="${x}" y1="10" x2="${x}" y2="645" stroke="var(--grid)" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.55"/>`);
   }
 
-  const groups = [];
+  const connectors = [];
+  const cards = [];
 
-  // 1) 미국 (US, 실제 중심 286.6, 230.1) — 모바일 가독성 확대 카드
+  // 1) 미국 (US: 286, 230)
   const usExps = ["KR", "MX", "PL", "IN", "CN"];
-  groups.push(`
-    <polygon points="228,130 508,130 296,226" fill="url(#flow-down)"/>
+  connectors.push(renderConnector(286, 230, 355, 130, 286, 175, "#2563eb", "U.S", 12, -10, "US"));
+  cards.push(`
     <g filter="url(#card-shadow)">
-      <rect x="208" y="12" width="322" height="118" rx="12" fill="rgba(255,255,255,0.95)" stroke="#60a5fa" stroke-width="1.6"/>
-      <rect x="208" y="12" width="322" height="26" rx="12" fill="url(#hdr-navy)"/>
-      <rect x="208" y="25" width="322" height="13" fill="url(#hdr-navy)"/>
-      <text x="220" y="29.5" font-size="12" font-weight="900" fill="#ffffff">미국 수입 (U.S · FOB)</text>
-      <text x="520" y="29.5" font-size="10" font-weight="700" fill="#fde68a" text-anchor="end">Sec.232 · 301 · USMCA</text>
-      ${renderCardRateRow("US", usExps, 222, 48, 60, true)}
-    </g>
-    <g class="hub-click" data-imp="US">
-      <circle cx="286" cy="230" r="16" fill="#ffffff" fill-opacity="0.92" stroke="#0f2554" stroke-width="1.6"/>
-      <use href="#ico-office" x="275" y="219" width="22" height="22"/>
-      <rect x="305" y="219" width="44" height="22" rx="6" fill="#0f2554" fill-opacity="0.93"/>
-      <text class="hub-label" x="327" y="234" font-size="12.5" font-weight="900" fill="#fde047" text-anchor="middle">U.S</text>
+      ${cardFrame(206, 12, 326, 118, "미국 수입  ·  U.S", "FOB 과세 · Sec.232/301", "#1e40af")}
+      ${renderExecRateRow("US", usExps, 220, 48, 61)}
     </g>
   `);
 
-  // 좌측 미국 관세 구성 요약표 (가독성 강화 · 말줄임 0건)
+  // 좌측 미국 관세 구성 미니멀 테이블 (Executive 통일 룩)
   const usShortDesc = {
-    KR: "MFN 포함 총액상한(한미)",
+    KR: "MFN 포함 총액상한 (한미)",
     MX: "충족 0% / 미충족 2.5+232",
     PL: "총 15% 정액 (미-EU)",
     IN: "2.5% + Sec.232 25%",
     CN: "2.5% + 232(25) + 301(25)"
   };
-  const usTableRows = usExps.map((ex, i) => {
+  const usRows = usExps.map((ex, i) => {
     const r = imp.US.routes[ex];
-    const y = 250 + i * 30;
-    const col = statusColor(r.status);
+    const y = 258 + i * 28.5;
+    const st = rateStyle(r.status);
     return `
       <g class="us-row" data-imp="US" data-exp="${ex}">
-        <rect x="8" y="${y}" width="232" height="29" fill="${i % 2 ? "#f8fafc" : "#ffffff"}" stroke="#e2e8f0" stroke-width="0.9"/>
-        <text x="29" y="${y + 18.5}" font-size="11.2" font-weight="800" fill="#0f172a" text-anchor="middle">${DATA.countries[ex].name}</text>
-        <rect x="50" y="${y + 4.5}" width="50" height="20" rx="10" fill="${col}"/>
-        <text x="75" y="${y + 18}" font-size="10.2" font-weight="900" fill="#ffffff" text-anchor="middle">${esc(r.short_rate || r.display_rate)}</text>
-        <text x="106" y="${y + 18}" font-size="9.7" font-weight="700" fill="#334155">${esc(usShortDesc[ex] || r.composition)}</text>
+        <rect class="row-bg" x="10" y="${y}" width="234" height="27.5" fill="transparent"/>
+        <line x1="18" y1="${y + 27.5}" x2="236" y2="${y + 27.5}" stroke="${dk ? "#1e2d45" : "#eef2f7"}" stroke-width="1"/>
+        <text x="29" y="${y + 18}" font-size="10.8" font-weight="800" fill="${dk ? "#e2e8f0" : "#0f172a"}" text-anchor="middle">${DATA.countries[ex].name}</text>
+        <rect x="49" y="${y + 4.5}" width="50" height="19" rx="4.5" fill="${st.bg}" stroke="${st.bd}" stroke-width="1" ${st.dash ? 'stroke-dasharray="3 2"' : ''}/>
+        <text x="74" y="${y + 17.5}" font-size="9.8" font-weight="900" fill="${st.tx}" text-anchor="middle">${esc(r.short_rate || r.display_rate)}</text>
+        <text x="106" y="${y + 17.5}" font-size="9.6" font-weight="600" fill="${dk ? "#cbd5e1" : "#334155"}">${esc(usShortDesc[ex])}</text>
       </g>
     `;
   }).join("");
-  groups.push(`
+  cards.push(`
     <g filter="url(#card-shadow)">
-      <rect x="8" y="220" width="232" height="182" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-      <rect x="8" y="220" width="232" height="30" rx="10" fill="url(#hdr-amber)"/>
-      <rect x="8" y="235" width="232" height="15" fill="url(#hdr-amber)"/>
-      <text x="29" y="239.5" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">수출국</text>
-      <text x="75" y="239.5" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">관세율</text>
-      <text x="170" y="239.5" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">미국 관세 구성 (클릭)</text>
-      ${usTableRows}
+      ${cardFrame(10, 224, 234, 180, "미국 관세 세부 구성", "행 클릭 상세", "#475569")}
+      ${usRows}
     </g>
   `);
 
-  // 2) 폴란드 (PL / EU, 실제 중심 692.3, 179.4) — 블루 글래스 카드 + CBAM 배지
+  // 2) 폴란드 · EU (PL: 692, 179)
   const plExps = ["KR", "US", "MX", "IN", "CN"];
-  groups.push(`
-    <polygon points="576,132 856,132 692,179" fill="url(#flow-down)"/>
+  connectors.push(renderConnector(692, 179, 712, 132, 692, 152, "#1d4ed8", "POLAND · EU", 12, -10, "PL"));
+  cards.push(`
     <g filter="url(#card-shadow)">
-      <rect x="546" y="12" width="354" height="120" rx="12" fill="rgba(255,255,255,0.96)" stroke="#2563eb" stroke-width="1.7"/>
-      <rect x="546" y="12" width="354" height="26" rx="12" fill="url(#hdr-navy)"/>
-      <rect x="546" y="25" width="354" height="13" fill="url(#hdr-navy)"/>
-      <text x="558" y="29.5" font-size="12" font-weight="900" fill="#ffffff">폴란드 · EU 수입 (NNP · CIF)</text>
-      <text x="890" y="29.5" font-size="10" font-weight="700" fill="#93c5fd" text-anchor="end">인도-EU FTA 시 0%</text>
-      ${renderCardRateRow("PL", plExps, 558, 49, 57, true)}
+      ${cardFrame(546, 12, 356, 120, "폴란드 · EU 수입  ·  NNP", "CIF · 인도-EU FTA 시 0%", "#1d4ed8")}
+      ${renderExecRateRow("PL", plExps, 558, 50, 56)}
       <g class="cbam-btn" data-imp="PL" data-subtab="cbam">
-        <rect x="842" y="45" width="50" height="79" rx="9" fill="#0f2554" stroke="#38bdf8" stroke-width="1.4"/>
-        <text x="867" y="63" font-size="10" font-weight="900" fill="#38bdf8" text-anchor="middle">CBAM</text>
-        <circle cx="867" cy="86" r="12" fill="#ffffff"/>
-        <text x="867" y="89.5" font-size="9.5" font-weight="900" fill="#0f2554" text-anchor="middle">CO₂</text>
-        <text x="867" y="114" font-size="8.4" font-weight="700" fill="#bae6fd" text-anchor="middle">상세 ›</text>
+        <rect x="840" y="48" width="52" height="74" rx="7" fill="${dk ? "#172554" : "#0f234a"}" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="866" y="65" font-size="9.5" font-weight="900" letter-spacing="0.4" fill="#7dd3fc" text-anchor="middle">CBAM</text>
+        <circle cx="866" cy="87" r="11.5" fill="#ffffff"/>
+        <text x="866" y="90.5" font-size="9" font-weight="900" fill="#0f234a" text-anchor="middle">CO₂</text>
+        <text x="866" y="113" font-size="8.2" font-weight="700" fill="#bae6fd" text-anchor="middle">상세 ›</text>
       </g>
-    </g>
-    <g class="hub-click" data-imp="PL">
-      <circle cx="692" cy="179" r="14" fill="#ffffff" fill-opacity="0.93" stroke="#0f2554" stroke-width="1.5"/>
-      <use href="#ico-plant" x="681" y="169" width="22" height="19"/>
-      <rect x="709" y="169" width="68" height="21" rx="6" fill="#0f2554" fill-opacity="0.93"/>
-      <text class="hub-label" x="743" y="183.5" font-size="11.5" font-weight="900" fill="#fde047" text-anchor="middle">POLAND</text>
     </g>
   `);
 
-  // 3) 중국 (CN, 실제 중심 985.8, 246.3) — 우측 상단 글래스 카드
+  // 3) 중국 (CN: 986, 246)
   const cnExps = ["KR", "US", "MX", "PL", "IN"];
-  groups.push(`
-    <polygon points="940,130 1244,130 986,242" fill="url(#flow-down)"/>
+  connectors.push(renderConnector(986, 246, 1086, 130, 986, 182, "#2563eb", "CHINA", -68, -10, "CN"));
+  cards.push(`
     <g filter="url(#card-shadow)">
-      <rect x="916" y="12" width="352" height="118" rx="12" fill="rgba(255,255,255,0.96)" stroke="#60a5fa" stroke-width="1.6"/>
-      <rect x="916" y="12" width="352" height="26" rx="12" fill="url(#hdr-navy)"/>
-      <rect x="916" y="25" width="352" height="13" fill="url(#hdr-navy)"/>
-      <text x="928" y="29.5" font-size="12" font-weight="900" fill="#ffffff">중국 수입 (NNC · CIF)</text>
-      <text x="1258" y="29.5" font-size="10" font-weight="700" fill="#bae6fd" text-anchor="end">MFN 6% (FTA 제외)</text>
-      ${renderCardRateRow("CN", cnExps, 932, 48, 65, true)}
-    </g>
-    <g class="hub-click" data-imp="CN">
-      <circle cx="986" cy="246" r="15" fill="#ffffff" fill-opacity="0.93" stroke="#0f2554" stroke-width="1.5"/>
-      <use href="#ico-plant" x="975" y="236" width="22" height="19"/>
-      <rect x="910" y="236" width="58" height="21" rx="6" fill="#0f2554" fill-opacity="0.93"/>
-      <text class="hub-label" x="939" y="250.5" font-size="11.5" font-weight="900" fill="#fde047" text-anchor="middle">CHINA</text>
+      ${cardFrame(916, 12, 352, 118, "중국 수입  ·  NNC", "CIF · MFN 6% (FTA 제외)", "#334155")}
+      ${renderExecRateRow("CN", cnExps, 932, 48, 65)}
     </g>
   `);
 
-  // 4) 멕시코 (MX, 실제 중심 274.6, 294.6) — 좌측 하단 에메랄드 글래스 카드
+  // 4) 멕시코 (MX: 275, 295)
   const mxExps = ["KR", "US", "PL", "IN", "CN"];
-  groups.push(`
-    <polygon points="278,314 206,478 490,478" fill="url(#flow-up)"/>
-    <g class="hub-click" data-imp="MX">
-      <circle cx="275" cy="295" r="14" fill="#ffffff" fill-opacity="0.93" stroke="#0f2554" stroke-width="1.5"/>
-      <use href="#ico-plant" x="264" y="285" width="22" height="19"/>
-      <rect x="292" y="285" width="68" height="21" rx="6" fill="#0f2554" fill-opacity="0.93"/>
-      <text class="hub-label" x="326" y="299.5" font-size="11.5" font-weight="900" fill="#fde047" text-anchor="middle">MEXICO</text>
-    </g>
+  connectors.push(renderConnector(275, 295, 344, 482, 275, 412, "#059669", "MEXICO", 12, -10, "MX"));
+  cards.push(`
     <g filter="url(#card-shadow)">
-      <rect x="184" y="478" width="324" height="122" rx="12" fill="rgba(255,255,255,0.96)" stroke="#10b981" stroke-width="1.7"/>
-      <rect x="184" y="478" width="324" height="26" rx="12" fill="#065f46"/>
-      <rect x="184" y="491" width="324" height="13" fill="#065f46"/>
-      <text x="196" y="495.5" font-size="12" font-weight="900" fill="#ffffff">멕시코 수입 (NNM · CIF)</text>
-      <text x="498" y="495.5" font-size="9.8" font-weight="700" fill="#a7f3d0" text-anchor="end">PROSEC / IMMEX · USMCA 0%</text>
-      ${renderCardRateRow("MX", mxExps, 198, 515, 60, true)}
+      ${cardFrame(186, 482, 322, 120, "멕시코 수입  ·  NNM", "CIF · PROSEC / IMMEX 0%", "#059669")}
+      ${renderExecRateRow("MX", mxExps, 200, 520, 60)}
     </g>
   `);
 
-  // 5) 인도 (IN, 실제 중심 898.5, 302.7) — 중앙 하단 앰버 글래스 카드
+  // 5) 인도 (IN: 898, 303)
   const inExps = ["KR", "US", "MX", "PL", "CN"];
-  groups.push(`
-    <polygon points="894,324 550,446 870,446" fill="url(#flow-warm)"/>
-    <g class="hub-click" data-imp="IN">
-      <circle cx="898" cy="303" r="14" fill="#ffffff" fill-opacity="0.93" stroke="#0f2554" stroke-width="1.5"/>
-      <use href="#ico-plant" x="887" y="293" width="22" height="19"/>
-      <rect x="826" y="293" width="54" height="21" rx="6" fill="#0f2554" fill-opacity="0.93"/>
-      <text class="hub-label" x="853" y="307.5" font-size="11.5" font-weight="900" fill="#fde047" text-anchor="middle">INDIA</text>
-    </g>
+  connectors.push(renderConnector(898, 303, 718, 464, 898, 412, "#d97706", "INDIA", -64, -10, "IN"));
+  cards.push(`
     <g filter="url(#card-shadow)">
-      <rect x="520" y="446" width="376" height="196" rx="12" fill="rgba(255,255,255,0.96)" stroke="#f97316" stroke-width="1.7"/>
-      <rect x="520" y="446" width="376" height="26" rx="12" fill="#9a3412"/>
-      <rect x="520" y="459" width="376" height="13" fill="#9a3412"/>
-      <text x="532" y="463.5" font-size="12" font-weight="900" fill="#ffffff">인도 수입 (NNI · CIF)</text>
-      <text x="886" y="463.5" font-size="10" font-weight="700" fill="#fed7aa" text-anchor="end">IGST(부가세) 환급 제외 실효 16.5%</text>
-      ${renderCardRateRow("IN", inExps, 540, 482, 69, true)}
+      ${cardFrame(522, 464, 372, 176, "인도 수입  ·  NNI", "CIF · IGST 환급 제외 실효 16.5%", "#c2410c")}
+      ${renderExecRateRow("IN", inExps, 542, 502, 68)}
       <g class="hub-click" data-imp="IN">
-        <rect x="532" y="570" width="352" height="62" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.1"/>
-        <text x="542" y="588" font-size="10.8" font-weight="800" fill="#0f172a">① BCD(기본) 15% + ② SWS(사회보장) 1.5% = 실효 16.5%</text>
-        <text x="542" y="605" font-size="10.4" font-weight="700" fill="#7c2d12">③ IGST 20.97% ((116.5%)×18%) · 총 37.5% 중 환급대상 제외</text>
-        <text x="542" y="622" font-size="9.8" font-weight="700" fill="#64748b">※ 한-인도 CEPA·APTA 양허 제외 품목 (탭하여 상세 보기)</text>
+        <rect x="534" y="586" width="348" height="44" rx="6" fill="${dk ? "rgba(234,88,12,.14)" : "#f8fafc"}" stroke="${dk ? "#7c2d12" : "#e2e8f0"}" stroke-width="1"/>
+        <text x="544" y="604" font-size="10.2" font-weight="800" fill="${dk ? "#f1f5f9" : "#0f172a"}">BCD(기본) 15% + SWS(사회보장) 1.5% = 실효 16.5%</text>
+        <text x="544" y="620" font-size="9.6" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">IGST(부가세) 20.97% 별도(총 37.5%, 환급대상) · CEPA/APTA 제외</text>
       </g>
     </g>
   `);
 
-  // 6) 한국 (KR, 실제 중심 1067.2, 242.6) — 우측 하단 실제 50m 대한민국 확대 카드
+  // 6) 한국 (KR: 1067, 243) — 우측 하단 정밀 확대 카드
   const krExps = ["US", "MX", "PL", "IN", "CN"];
+  connectors.push(renderConnector(1067, 243, 1170, 340, 1067, 295, "#1e40af", "KR", 10, -10, "KR"));
   const krRows = krExps.map((ex, i) => {
     const r = imp.KR.routes[ex];
-    const y = 384 + i * 48;
-    const col = statusColor(r.status);
+    const y = 384 + i * 47.5;
+    const st = rateStyle(r.status);
     return `
       <g class="rate-node" data-imp="KR" data-exp="${ex}">
-        <rect x="916" y="${y - 4}" width="144" height="36" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
-        <use href="#flag-${ex}" x="922" y="${y + 1}" width="36" height="24"/>
-        <rect class="flag-ring" x="922" y="${y + 1}" width="36" height="24" rx="3" fill="none" stroke="transparent"/>
-        <text x="964" y="${y + 17.5}" font-size="11.2" font-weight="800" fill="#1e293b">${DATA.countries[ex].name}</text>
-        <rect class="rate-pill" x="1002" y="${y + 2}" width="52" height="23" rx="11.5" fill="${col}"/>
-        <text x="1028" y="${y + 17.5}" font-size="11.8" font-weight="900" fill="#fff" text-anchor="middle">${esc(r.display_rate)}</text>
-        <line x1="1061" y1="${y + 14}" x2="1080" y2="${y + 14}" stroke="#1d4ed8" stroke-width="2"/>
-        <polygon points="1084,${y + 14} 1076,${y + 9.5} 1076,${y + 18.5}" fill="#1d4ed8"/>
+        <rect x="920" y="${y - 3}" width="144" height="36" rx="7" fill="${dk ? "#162236" : "#f8fafc"}" stroke="${dk ? "#24344d" : "#e2e8f0"}" stroke-width="1"/>
+        <use href="#flag-${ex}" x="926" y="${y + 2}" width="34" height="23"/>
+        <rect class="flag-ring" x="926" y="${y + 2}" width="34" height="23" rx="3" fill="none" stroke="transparent"/>
+        <text x="966" y="${y + 18}" font-size="11" font-weight="800" fill="${dk ? "#e2e8f0" : "#1e293b"}">${DATA.countries[ex].name}</text>
+        <rect class="rate-box" x="1005" y="${y + 3}" width="52" height="23" rx="5" fill="${st.bg}" stroke="${st.bd}" stroke-width="1.1"/>
+        <text x="1031" y="${y + 18.5}" font-size="11.5" font-weight="900" fill="${st.tx}" text-anchor="middle">${esc(r.display_rate)}</text>
+        <line x1="1066" y1="${y + 15}" x2="1084" y2="${y + 15}" stroke="${dk ? "#60a5fa" : "#94a3b8"}" stroke-width="1.4" stroke-dasharray="2 2"/>
+        <circle cx="1085" cy="${y + 15}" r="2.6" fill="#2563eb"/>
       </g>
     `;
   }).join("");
-  groups.push(`
-    <polygon points="1067,252 1086,336 1268,336" fill="url(#flow-down)"/>
+  cards.push(`
     <g filter="url(#card-shadow)">
-      <rect x="908" y="336" width="362" height="306" rx="12" fill="rgba(255,255,255,0.96)" stroke="#1d4ed8" stroke-width="1.7"/>
-      <rect x="908" y="336" width="362" height="28" rx="12" fill="url(#hdr-navy)"/>
-      <rect x="908" y="350" width="362" height="14" fill="url(#hdr-navy)"/>
-      <text x="920" y="354.5" font-size="12" font-weight="900" fill="#ffffff">한국 수입 (NNK · CIF)</text>
-      <text x="1260" y="354.5" font-size="10" font-weight="700" fill="#fde68a" text-anchor="end">기본 8% · FTA 0% · APTA 4%</text>
-
-      <!-- 실제 대한민국 50m 확대 지도 박스 -->
-      <rect x="1086" y="374" width="174" height="258" rx="10" fill="#eef4fb" stroke="#cbd5e1" stroke-width="1.1"/>
+      ${cardFrame(908, 340, 362, 300, "한국 수입  ·  NNK", "CIF · 기본 8% · FTA 0% · 중 APTA 4%", "#0f234a")}
+      <rect x="1088" y="378" width="172" height="252" rx="8" fill="${dk ? "#0d1524" : "#f1f5f9"}" stroke="${dk ? "#24344d" : "#dde5f0"}" stroke-width="1"/>
       ${krInsetPath}
       <g class="hub-click" data-imp="KR">
-        <use href="#ico-plant" x="1142" y="424" width="24" height="21"/>
-        <use href="#ico-plant" x="1186" y="498" width="22" height="19"/>
-        <rect x="1116" y="592" width="114" height="24" rx="7" fill="#0f2554"/>
-        <text class="hub-label" x="1173" y="608" font-size="12" font-weight="900" fill="#fde047" text-anchor="middle">KOREA (NNK)</text>
-        <text x="1173" y="626" font-size="9.2" font-weight="700" fill="#64748b" text-anchor="middle">클릭하여 원산지 상세</text>
+        <circle cx="1152" cy="434" r="5" fill="#fbbf24" stroke="#0f234a" stroke-width="2"/>
+        <circle cx="1196" cy="508" r="5" fill="#fbbf24" stroke="#0f234a" stroke-width="2"/>
+        <rect x="1116" y="590" width="116" height="22" rx="5" fill="#0f234a"/>
+        <text x="1174" y="605" font-size="11" font-weight="800" letter-spacing="0.4" fill="#ffffff" text-anchor="middle">KOREA · NNK</text>
+        <text x="1174" y="624" font-size="9" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}" text-anchor="middle">클릭하여 원산지 상세</text>
       </g>
       ${krRows}
     </g>
   `);
 
-  // 좌측 하단 '관세 시뮬레이션' 세련된 퀵 런처 카드
-  groups.push(`
+  // 좌측 하단 Executive 시뮬레이터 런처
+  cards.push(`
     <g class="sim-badge" id="map-sim-btn" filter="url(#card-shadow)">
-      <rect x="8" y="564" width="166" height="74" rx="12" fill="#ffffff" stroke="#0f2554" stroke-width="1.9"/>
-      <text x="91" y="593" font-size="13.5" font-weight="900" fill="#0f2554" text-anchor="middle">🧮 관세 시뮬레이션</text>
-      <text x="91" y="612" font-size="10.2" font-weight="700" fill="#64748b" text-anchor="middle">역내산 충족/미충족 비교</text>
-      <text x="91" y="627" font-size="9.8" font-weight="800" fill="#2563eb" text-anchor="middle">실시간 환율 계산 ›</text>
+      <rect x="10" y="564" width="166" height="72" rx="10" fill="${dk ? "#101929" : "#ffffff"}" stroke="${dk ? "#3b82f6" : "#0f234a"}" stroke-width="1.5"/>
+      <rect x="10" y="564" width="5" height="72" rx="2.5" fill="#2563eb"/>
+      <text x="26" y="588" font-size="12.5" font-weight="900" fill="${dk ? "#f1f5f9" : "#0f234a"}">관세 시뮬레이션</text>
+      <text x="26" y="606" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">역내산 충족·미충족 비교</text>
+      <text x="26" y="623" font-size="10" font-weight="800" fill="#2563eb">실시간 환율 계산기 열기 ›</text>
     </g>
   `);
 
   svg.innerHTML = `
-    ${SVG_DEFS}
+    ${getSvgDefs()}
     <g>${gridLines.join("")}</g>
-    <g fill="var(--map-land)" stroke="var(--map-stroke)" stroke-width="0.65" filter="url(#land-shadow)">
+    <g fill="var(--land)" stroke="var(--land-stroke)" stroke-width="0.65">
       ${bgLand}
     </g>
     <g>${hlLand}</g>
-    <g>${groups.join("")}</g>
+    <g>${connectors.join("")}</g>
+    <g>${cards.join("")}</g>
   `;
 
   svg.querySelectorAll("[data-imp]").forEach(el => {
@@ -1042,29 +897,29 @@ function renderMap(){
   if(simBtn) simBtn.addEventListener("click", () => switchTab("sim"));
 }
 
-/* 카드 내부 수출국 국기 + 국가명 + 관세율 필 행 (모바일 가독성 확대판) */
-function renderCardRateRow(impCode, expList, startX, startY, stepX, showName){
+/* Executive 국기 + 절제된 시맨틱 관세율 칩 행 */
+function renderExecRateRow(impCode, expList, startX, startY, stepX){
   const imp = DATA.importers[impCode];
+  const dk = isDark();
   return expList.map((ex, i) => {
     const x = startX + i * stepX;
     const r = imp.routes[ex];
-    const col = statusColor(r.status);
+    const st = rateStyle(r.status);
     const label = r.short_rate || r.display_rate;
-    const pillW = label.length >= 6 ? 54 : 48;
-    const isCond = r.status === "cond";
+    const boxW = label.length >= 6 ? 54 : 48;
     return `
       <g class="rate-node" data-imp="${impCode}" data-exp="${ex}">
-        ${showName ? `<text x="${x + 20}" y="${startY + 4}" font-size="10.5" font-weight="800" fill="#334155" text-anchor="middle">${DATA.countries[ex].name}</text>` : ""}
+        <text x="${x + 20}" y="${startY + 4}" font-size="10.2" font-weight="700" fill="${dk ? "#cbd5e1" : "#475569"}" text-anchor="middle">${DATA.countries[ex].name}</text>
         <use href="#flag-${ex}" x="${x}" y="${startY + 10}" width="40" height="27"/>
         <rect class="flag-ring" x="${x}" y="${startY + 10}" width="40" height="27" rx="3" fill="none" stroke="transparent"/>
-        <rect class="rate-pill" x="${x + 20 - pillW/2}" y="${startY + 43}" width="${pillW}" height="24" rx="12" fill="${col}" ${isCond ? 'stroke="#fde047" stroke-width="1.5"' : ''}/>
-        <text x="${x + 20}" y="${startY + 59}" font-size="${label.length >= 6 ? "10" : "12"}" font-weight="900" fill="#fff" text-anchor="middle">${esc(label)}</text>
+        <rect class="rate-box" x="${x + 20 - boxW/2}" y="${startY + 43}" width="${boxW}" height="24" rx="5.5" fill="${st.bg}" stroke="${st.bd}" stroke-width="1.2" ${st.dash ? 'stroke-dasharray="3.5 2"' : ''}/>
+        <text x="${x + 20}" y="${startY + 59}" font-size="${label.length >= 6 ? "10" : "12"}" font-weight="900" fill="${st.tx}" text-anchor="middle">${esc(label)}</text>
       </g>
     `;
   }).join("");
 }
 
-/* ===== 상세 팝업 모달 (역내산율 인정기준 + FTA + 세부 HS코드) ===== */
+/* ===== 상세 팝업 모달 ===== */
 function openModal(impCode, expCode, subtab = "fta"){
   const impObj = DATA.importers[impCode];
   if(!impObj) return;
@@ -1078,25 +933,20 @@ function closeModal(){ document.getElementById("modal-bg").classList.remove("ope
 
 function renderModal(){
   const { imp, exp, subtab } = MODAL_STATE;
-  const cImp = DATA.countries[imp];
-  const cExp = DATA.countries[exp];
-  const impData = DATA.importers[imp];
-  const route = impData.routes[exp];
+  const cImp = DATA.countries[imp], cExp = DATA.countries[exp];
+  const impData = DATA.importers[imp], route = impData.routes[exp];
 
   document.getElementById("modal-flag").innerHTML = inlineFlagHtml(imp);
   document.getElementById("modal-title").textContent = `수입국: ${cImp.name} (${cImp.entity})`;
   document.getElementById("modal-meta").textContent = `세번 ${impData.hs_code} · 기본 ${impData.mfn_label} · 과세표준 ${impData.valuation}`;
 
   const expBar = document.getElementById("modal-exporters");
-  expBar.innerHTML = `<span style="font-size:11px;font-weight:800;color:#64748b;margin-right:2px">수출국:</span>` +
+  expBar.innerHTML = `<span style="font-size:11px;font-weight:800;color:var(--muted);margin-right:2px">수출국:</span>` +
     Object.keys(impData.routes).map(code => {
       const rr = impData.routes[code];
-      const active = code === exp ? "active" : "";
-      return `<button class="exp-tab ${active}" data-mexp="${code}" type="button">${inlineFlagHtml(code)} ${DATA.countries[code].name} <span class="mini-r">${esc(rr.display_rate)}</span></button>`;
+      return `<button class="exp-tab ${code === exp ? "active" : ""}" data-mexp="${code}" type="button">${inlineFlagHtml(code)} ${DATA.countries[code].name} <span style="font-weight:900">${esc(rr.display_rate)}</span></button>`;
     }).join("");
-  expBar.querySelectorAll("[data-mexp]").forEach(btn => {
-    btn.addEventListener("click", () => { MODAL_STATE.exp = btn.getAttribute("data-mexp"); renderModal(); });
-  });
+  expBar.querySelectorAll("[data-mexp]").forEach(btn => btn.addEventListener("click", () => { MODAL_STATE.exp = btn.getAttribute("data-mexp"); renderModal(); }));
 
   const col = statusColor(route.status);
   const leftHtml = `
@@ -1105,14 +955,14 @@ function renderModal(){
         <span>${inlineFlagHtml(exp)} ${cExp.name} → ${inlineFlagHtml(imp)} ${cImp.name} 적용관세</span>
         <span style="font-size:10.5px;color:var(--muted)">HS 8708.94 기준</span>
       </h3>
-      <div class="eff-box" style="border-left:5px solid ${col}">
+      <div class="eff-box" style="border-left:4px solid ${col}">
         <div>
           <div style="font-size:10.5px;font-weight:800;color:var(--muted)">실효 적용관세 (역내산율 충족 전제)</div>
           <div class="eff-rate" style="color:${col}">${esc(route.display_rate)}</div>
           <div class="eff-comp">${esc(route.composition)}</div>
         </div>
         <div style="text-align:right">
-          <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#e0e7ff;color:#1e3a8a;font-size:11px;font-weight:800">${esc(impData.valuation)} 과세</span>
+          <span style="display:inline-block;padding:3px 8px;border-radius:5px;background:var(--l-bg);color:var(--l-tx);font-size:11px;font-weight:800">${esc(impData.valuation)} 과세</span>
         </div>
       </div>
 
@@ -1129,9 +979,9 @@ function renderModal(){
       </ul>
 
       <div class="note-box"><strong>수입국 참고:</strong> ${esc(impData.summary_note)}</div>
-      ${impData.cbam_info ? `<div class="cbam-box"><strong>🇪🇺 EU CBAM:</strong> ${esc(impData.cbam_info)}</div>` : ""}
+      ${impData.cbam_info ? `<div class="cbam-box"><strong>EU CBAM:</strong> ${esc(impData.cbam_info)}</div>` : ""}
 
-      <button class="quick-sim-btn" id="modal-go-sim" type="button">🧮 ${cExp.name} → ${cImp.name} 역내산 충족/미충족 관세 시뮬레이션</button>
+      <button class="quick-sim-btn" id="modal-go-sim" type="button">${cExp.name} → ${cImp.name} 역내산 충족/미충족 시뮬레이션 열기</button>
     </div>
   `;
 
@@ -1146,7 +996,7 @@ function renderModal(){
           </div>
           <span class="fta-rate-chip">${esc(f.rate)}</span>
         </div>
-        <div class="fta-meta-row"><b>원산지 결정기준:</b> <span style="color:#1d4ed8;font-weight:800">${esc(f.origin_rule)}</span></div>
+        <div class="fta-meta-row"><b>원산지 결정기준:</b> <span style="color:#2563eb;font-weight:800">${esc(f.origin_rule)}</span></div>
         ${f.rvc_req ? `<div class="fta-meta-row"><b>역내산율 인정요건:</b> ${esc(f.rvc_req)}</div>` : ""}
         ${f.cert_method ? `<div class="fta-meta-row"><b>원산지증명 방식:</b> ${esc(f.cert_method)}</div>` : ""}
       </div>
@@ -1157,61 +1007,45 @@ function renderModal(){
          <table class="fta-tbl">
            <thead><tr><th>세목/제도</th><th>세율</th><th>적용·인정 기준</th></tr></thead>
            <tbody>${route.other_taxes.map(o => `<tr><td><strong>${esc(o.name)}</strong></td><td><b>${esc(o.rate)}</b></td><td>${esc(o.note)}</td></tr>`).join("")}</tbody>
-         </table>`
-      : "";
+         </table>` : "";
 
     const gloss = (DATA.origin_glossary || []).map(g =>
       `<div class="gloss-item"><b>${esc(g.code)}</b> (${esc(g.name)}): ${esc(g.desc)}</div>`
     ).join("");
 
-    rightContent = `
-      ${ftaCards}
-      ${otherRows}
-      ${gloss ? `<h3 style="margin-top:10px">역내산율 · 원산지 판정기준 용어 해설</h3><div class="gloss-grid">${gloss}</div>` : ""}
-    `;
+    rightContent = `${ftaCards}${otherRows}${gloss ? `<h3 style="margin-top:10px">역내산율 · 원산지 판정기준 용어 해설</h3><div class="gloss-grid">${gloss}</div>` : ""}`;
   } else if(subtab === "hs"){
     rightContent = (DATA.products || []).map(p => {
       const codes = (p.sub_codes && p.sub_codes[imp]) || [];
       return `
         <div style="margin-bottom:9px">
-          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:4px">
+          <div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:4px">
             HS ${esc(p.hs6)} · ${esc(p.name)} <span style="font-weight:600;color:var(--muted)">(${esc(p.name_kr)})</span>
           </div>
           <table class="fta-tbl">
             <thead><tr><th>${cImp.name} 수입 세번</th><th>품명·규격</th><th>기본세율</th><th>과세표준</th></tr></thead>
-            <tbody>
-              ${codes.map(sc => `<tr><td><strong>${esc(sc.code)}</strong></td><td>${esc(sc.desc)}</td><td><b>${esc(sc.mfn)}</b></td><td>${esc(sc.valuation)}</td></tr>`).join("")}
-            </tbody>
+            <tbody>${codes.map(sc => `<tr><td><strong>${esc(sc.code)}</strong></td><td>${esc(sc.desc)}</td><td><b>${esc(sc.mfn)}</b></td><td>${esc(sc.valuation)}</td></tr>`).join("")}</tbody>
           </table>
           ${p.note ? `<div style="font-size:10.5px;color:#b45309;margin-top:3px">※ ${esc(p.note)}</div>` : ""}
-        </div>
-      `;
+        </div>`;
     }).join("");
   } else {
     const usitc8708 = DATA.api_checks?.usitc?.["8708.94"];
     if(imp === "US" && usitc8708 && usitc8708.items && usitc8708.items.length){
       rightContent = `
-        <div style="font-size:11.5px;margin-bottom:6px;color:#334155">
-          <strong>USITC HTS REST API 공식 조회</strong> (기준: ${esc(usitc8708.checked_at)})
-        </div>
+        <div style="font-size:11.5px;margin-bottom:6px;color:var(--ink-2)"><strong>USITC HTS REST API 공식 조회</strong> (기준: ${esc(usitc8708.checked_at)})</div>
         <table class="fta-tbl">
           <thead><tr><th>HTS 세번</th><th>General (MFN)</th><th>Special (FTA)</th><th>품명</th></tr></thead>
-          <tbody>
-            ${usitc8708.items.slice(0, 8).map(it => `<tr><td><b>${esc(it.htsno)}</b></td><td>${esc(it.general)}</td><td>${esc(it.special)}</td><td>${esc(it.description)}</td></tr>`).join("")}
-          </tbody>
-        </table>
-      `;
+          <tbody>${usitc8708.items.slice(0, 8).map(it => `<tr><td><b>${esc(it.htsno)}</b></td><td>${esc(it.general)}</td><td>${esc(it.special)}</td><td>${esc(it.description)}</td></tr>`).join("")}</tbody>
+        </table>`;
     } else {
-      const fxDate = DATA.fx?.date || "-";
-      const cur = cImp.currency;
-      const rate = DATA.fx?.rates?.[cur];
+      const fxDate = DATA.fx?.date || "-", cur = cImp.currency, rate = DATA.fx?.rates?.[cur];
       rightContent = `
-        <div style="font-size:12px;line-height:1.6;color:#334155">
+        <div style="font-size:12px;line-height:1.6;color:var(--ink-2)">
           <p style="margin:0 0 6px"><strong>사내 적용 기준일:</strong> ${esc(DATA.meta?.base_date)} (엑셀 원천 ${esc(DATA.meta?.excel_ref_date)})</p>
           <p style="margin:0 0 6px"><strong>현지 통화 환율 (${esc(fxDate)}):</strong> 1 USD = <b>${rate ? numFmt(rate, 2) : "-"} ${esc(cur)}</b> (${esc(DATA.fx?.source)})</p>
-          <p style="margin:0 0 6px"><strong>공식 API 검증:</strong> 미국(US)은 USITC HTS 공식 REST API와 자동 대조되며, ${cImp.name}(${imp})의 실무 적용세율·역내산율 기준은 <code>config.json</code>에서 관리됩니다.</p>
-        </div>
-      `;
+          <p style="margin:0 0 6px"><strong>공식 API 검증:</strong> 미국(US)은 USITC HTS REST API와 자동 대조되며, ${cImp.name}(${imp})의 실무 적용세율·역내산율 기준은 <code>config.json</code>에서 관리됩니다.</p>
+        </div>`;
     }
   }
 
@@ -1223,22 +1057,13 @@ function renderModal(){
         <button class="subtab ${subtab === "api" ? "active" : ""}" data-st="api" type="button">공식 API · 기준</button>
       </div>
       ${rightContent}
-    </div>
-  `;
+    </div>`;
 
   const body = document.getElementById("modal-body");
   body.innerHTML = leftHtml + rightHtml;
   body.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => { MODAL_STATE.subtab = b.getAttribute("data-st"); renderModal(); }));
   const goSim = document.getElementById("modal-go-sim");
-  if(goSim){
-    goSim.addEventListener("click", () => {
-      closeModal();
-      document.getElementById("sim-exp").value = exp;
-      document.getElementById("sim-imp").value = imp;
-      switchTab("sim");
-      calcSim();
-    });
-  }
+  if(goSim) goSim.addEventListener("click", () => { closeModal(); document.getElementById("sim-exp").value = exp; document.getElementById("sim-imp").value = imp; switchTab("sim"); calcSim(); });
 }
 
 /* ===== 2. 매트릭스 ===== */
@@ -1250,7 +1075,7 @@ function renderMatrix(){
   html += `<th>과세표준 / 세번</th></tr></thead><tbody>`;
   imps.forEach(i => {
     const imp = DATA.importers[i], c = DATA.countries[i];
-    html += `<tr><th>${inlineFlagHtml(i)} ${c.name} <span style="font-size:10px;color:#64748b">(${i})</span></th>`;
+    html += `<tr><th>${inlineFlagHtml(i)} ${c.name} <span style="font-size:10px;color:var(--muted)">(${i})</span></th>`;
     exps.forEach(e => {
       if(e === i) html += `<td class="mx-self">자국</td>`;
       else {
@@ -1261,7 +1086,7 @@ function renderMatrix(){
         </td>`;
       }
     });
-    html += `<td style="font-size:11px;color:#334155"><b>${esc(imp.valuation)}</b><br><span style="color:#64748b">${esc(imp.hs_code)}</span></td></tr>`;
+    html += `<td style="font-size:11px;color:var(--ink-2)"><b>${esc(imp.valuation)}</b><br><span style="color:var(--muted)">${esc(imp.hs_code)}</span></td></tr>`;
   });
   html += `</tbody></table>`;
   const box = document.getElementById("matrix-container");
@@ -1272,10 +1097,10 @@ function renderMatrix(){
   imps.forEach(i => ph += `<th>${inlineFlagHtml(i)} ${DATA.countries[i].name}</th>`);
   ph += `</tr></thead><tbody>`;
   (DATA.products || []).forEach(p => {
-    ph += `<tr><td><b>${esc(p.hs6)}</b></td><td style="text-align:left"><b>${esc(p.name)}</b><br><span style="font-size:10.5px;color:#64748b">${esc(p.name_kr)}</span></td>`;
+    ph += `<tr><td><b>${esc(p.hs6)}</b></td><td style="text-align:left"><b>${esc(p.name)}</b><br><span style="font-size:10.5px;color:var(--muted)">${esc(p.name_kr)}</span></td>`;
     imps.forEach(i => {
       const sc = (p.sub_codes?.[i] || [])[0];
-      ph += `<td class="mx-cell" data-imp="${i}" data-st="hs">${sc ? `<b>${esc(sc.code)}</b><br><span style="font-size:10.5px;color:#1d4ed8">${esc(sc.mfn)} (${esc(sc.valuation)})</span>` : "-"}</td>`;
+      ph += `<td class="mx-cell" data-imp="${i}" data-st="hs">${sc ? `<b>${esc(sc.code)}</b><br><span style="font-size:10.5px;color:#2563eb">${esc(sc.mfn)} (${esc(sc.valuation)})</span>` : "-"}</td>`;
     });
     ph += `</tr>`;
   });
@@ -1285,7 +1110,7 @@ function renderMatrix(){
   pbox.querySelectorAll(".mx-cell").forEach(td => td.addEventListener("click", () => openModal(td.getAttribute("data-imp"), null, "hs")));
 }
 
-/* ===== 3. 관세 시뮬레이터 ===== */
+/* ===== 3. 시뮬레이터 (다중 HS코드 지원) ===== */
 function initSim(){
   const expSel = document.getElementById("sim-exp");
   const impSel = document.getElementById("sim-imp");
@@ -1310,6 +1135,7 @@ function initSim(){
 function calcSim(){
   const exp = document.getElementById("sim-exp").value;
   const imp = document.getElementById("sim-imp").value;
+  const hs6 = document.getElementById("sim-hs").value;
   const amt = Math.max(0, parseFloat(document.getElementById("sim-amt").value) || 0);
   const cur = document.getElementById("sim-cur").value;
   const cond = document.getElementById("sim-cond").value;
@@ -1326,11 +1152,37 @@ function calcSim(){
     return;
   }
 
+  const prod = (DATA.products || []).find(p => p.hs6 === hs6) || DATA.products?.[0];
+  const isPrimary = !prod || prod.is_primary;
   const impObj = DATA.importers[imp];
-  const route = impObj.routes[exp];
+  const baseRoute = impObj.routes[exp];
+  const customRoute = prod?.routes?.[imp]?.[exp];
+  const sc = (prod?.sub_codes?.[imp] || [])[0];
+
+  let route = baseRoute, hsCodeDisp = impObj.hs_code, mfnDisp = impObj.mfn_label, valDisp = impObj.valuation;
+  if(!isPrimary){
+    if(sc){ hsCodeDisp = sc.code; mfnDisp = sc.mfn; valDisp = sc.valuation || impObj.valuation; }
+    if(customRoute){ route = customRoute; }
+    else if(sc && sc.mfn_rate != null){
+      const mfnVal = Number(sc.mfn_rate);
+      const isZeroFta = baseRoute.effective_rate === 0;
+      const eff = isZeroFta ? 0 : (imp === "US" && exp === "CN" ? +(mfnVal + 50).toFixed(2) : (imp === "US" && exp === "IN" ? +(mfnVal + 25).toFixed(2) : (imp === "US" && (exp === "KR" || exp === "PL") ? 15.0 : mfnVal)));
+      route = {
+        ...baseRoute,
+        effective_rate: eff,
+        alt_rate: isZeroFta ? mfnVal : baseRoute.alt_rate,
+        composition: `HS ${hs6} 기준 (${sc.mfn} 기반 · 세부 엑셀 반영 시 확정)`,
+        breakdown: [
+          { label: `품목(${hs6}) 수입국 세번`, value: sc.code },
+          { label: `품목(${hs6}) 기본세율(MFN)`, value: sc.mfn },
+          { label: "시뮬레이션 적용 세율", value: eff + "%" }
+        ]
+      };
+    }
+  }
+
   const useAlt = (cond === "alt" && route.alt_rate != null);
   const appliedPct = useAlt ? route.alt_rate : route.effective_rate;
-
   const usdAmt = amt / (rates[cur] || 1);
   const krwAmt = usdAmt * (rates.KRW || 1350);
   const dutyOrig = amt * (appliedPct / 100);
@@ -1340,7 +1192,7 @@ function calcSim(){
 
   const altDiffHtml = route.alt_rate != null
     ? `<div class="k-sub">대안/미충족(${route.alt_rate}%) 대비 차이: <b>$${numFmt(Math.abs(usdAmt * (route.alt_rate - route.effective_rate) / 100), 0)}</b></div>`
-    : `<div class="k-sub">과세표준: ${esc(impObj.valuation)} · 세번 ${esc(impObj.hs_code)}</div>`;
+    : `<div class="k-sub">과세표준: ${esc(valDisp)} · 세번 ${esc(hsCodeDisp)}</div>`;
 
   kpiEl.innerHTML = `
     <div class="sim-kpi highlight">
@@ -1359,14 +1211,15 @@ function calcSim(){
       <div class="k-sub">원화 환산 약 ${numFmt(krwAmt + dutyKrw, 0)}원</div>
     </div>
     <div class="sim-kpi">
-      <div class="k-lb">수입국 기본세율 (MFN)</div>
-      <div class="k-vl" style="font-size:15px">${esc(impObj.mfn_label)}</div>
+      <div class="k-lb">수입국 기본세율 (HS ${esc(hs6)})</div>
+      <div class="k-vl" style="font-size:15px">${esc(mfnDisp)}</div>
       <div class="k-sub">${esc(route.composition)}</div>
     </div>
   `;
 
-  valNote.innerHTML = `<strong>과세표준 (${esc(impObj.valuation)}):</strong> ${esc(impObj.valuation_desc)}` +
-    (route.rvc_summary ? `<br><strong>역내산율 전제:</strong> ${esc(route.rvc_summary)}` : "");
+  valNote.innerHTML = `<strong>과세표준 (${esc(valDisp)}):</strong> ${esc(impObj.valuation_desc)}` +
+    (route.rvc_summary ? `<br><strong>역내산율 전제:</strong> ${esc(route.rvc_summary)}` : "") +
+    (!isPrimary && prod?.note ? `<br><span style="color:#b45309">※ ${esc(prod.note)}</span>` : "");
 
   detEl.innerHTML = (route.breakdown || []).map(b => `<li><b>${esc(b.label)}:</b> ${esc(b.value)}</li>`).join("") +
     (route.fta || []).map(f => `<li><b>${esc(f.name)}:</b> ${f.signed ? "체결" : "미체결"} / ${esc(f.rate)} / 기준: ${esc(f.origin_rule)}${f.rvc_req ? " (" + esc(f.rvc_req) + ")" : ""}</li>`).join("");
@@ -1376,7 +1229,6 @@ function calcSim(){
 function renderInfo(){
   document.getElementById("info-updated").textContent = `마지막 수집: ${(DATA.generated_at || "").replace("T", " ")} (KST)`;
   document.getElementById("notes-list").innerHTML = (DATA.notes || []).map(n => `<li class="news-item"><span class="news-tag">핵심</span>${esc(n)}</li>`).join("") || `<li class="news-item">요약 없음</li>`;
-
   const briefs = (DATA.manual_brief && DATA.manual_brief.length ? DATA.manual_brief : DATA.ai_brief) || [];
   document.getElementById("news-list").innerHTML = briefs.length
     ? briefs.map(b => `<li class="news-item"><span class="news-tag">${esc(b.tag || "통상")}</span>${esc(b.summary)}<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">[${esc(b.source || "기사")}]</a></li>`).join("")
@@ -1391,7 +1243,7 @@ function renderInfo(){
     ["USD/EUR", r.EUR ? numFmt(r.EUR, 4) : "-"],
     ["EUR/KRW", (r.KRW && r.EUR) ? numFmt(r.KRW / r.EUR, 1) + "원" : "-"],
   ];
-  document.getElementById("fx-strip").innerHTML = pairs.map(([k, v]) => `<div class="fx-pill">${k}: <span style="color:var(--navy)">${v}</span></div>`).join("");
+  document.getElementById("fx-strip").innerHTML = pairs.map(([k, v]) => `<div class="fx-pill">${k}: <span style="color:#2563eb">${v}</span></div>`).join("");
 
   const u = DATA.api_checks?.usitc?.["8708.94"];
   const ubox = document.getElementById("usitc-box");
@@ -1412,12 +1264,18 @@ function renderInfo(){
     : `<div style="font-size:11px;color:var(--muted)">※ WTO_API_KEY / UNIPASS_API_KEY를 GitHub Secrets에 추가하면 해당 공식 API도 자동 활성화됩니다.</div>`;
 }
 
-/* ===== 탭 & 회전 제어 ===== */
+/* ===== 탭 · 테마 · 가로 회전 제어 ===== */
 function switchTab(name){
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === name));
   document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === "view-" + name));
 }
 document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
+
+document.getElementById("theme-btn").addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  if(DATA) renderMap();
+});
 
 document.getElementById("enter-rotate-btn").addEventListener("click", async () => {
   try{
@@ -1461,11 +1319,10 @@ async function loadData(){
       if(Array.isArray(c.notes) && c.notes.length) DATA.notes = c.notes;
       if(Array.isArray(c.manual_brief) && c.manual_brief.length) DATA.manual_brief = c.manual_brief;
     }
-    document.getElementById("hdr-company").textContent = DATA.meta?.company || "NAMYANG NEXMO";
     document.getElementById("hdr-title").textContent = DATA.meta?.title || "글로벌 법인 관세 대시보드";
     document.getElementById("hdr-hs").textContent = "HS " + (DATA.meta?.default_hs || "8708.94");
     const subPremise = document.getElementById("sub-premise");
-    if(subPremise && DATA.meta?.premise) subPremise.textContent = "✓ 역내산율(원산지 기준) 충족 전제";
+    if(subPremise) subPremise.textContent = "✓ 역내산율(원산지 기준) 충족 전제";
     const subMeta = document.getElementById("sub-meta");
     if(subMeta && DATA.meta?.subtitle) subMeta.textContent = DATA.meta.subtitle + " · 거점/관세율 클릭 시 상세 팝업";
 

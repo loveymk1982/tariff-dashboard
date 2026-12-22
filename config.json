@@ -118,25 +118,25 @@
       "name": "Mounting Bracket",
       "name_kr": "자동차용 마운팅 브래킷 (비금속 장착구)",
       "is_primary": false,
-      "note": "엑셀 우측 품목(8302.30) 확장 템플릿입니다. 사내 확정 세번·세율은 config.json에서 바로 업데이트할 수 있습니다.",
+      "note": "엑셀 우측 품목(8302.30) 확장 템플릿입니다. 세부 협정세율 엑셀을 주시면 전 노선 100% 반영됩니다.",
       "sub_codes": {
         "KR": [
-          { "code": "8302.30-0000", "desc": "자동차용 장착구·부속품 및 유사품", "mfn": "8.0%", "valuation": "CIF" }
+          { "code": "8302.30-0000", "desc": "자동차용 장착구·부속품 및 유사품", "mfn": "8.0%", "mfn_rate": 8.0, "valuation": "CIF" }
         ],
         "US": [
-          { "code": "8302.30-3060", "desc": "철강·알루미늄·아연제 자동차 장착구", "mfn": "2.00%", "valuation": "FOB", "usitc_hts": "8302.30.30" }
+          { "code": "8302.30-3060", "desc": "철강·알루미늄·아연제 자동차 장착구 (USITC API 확인)", "mfn": "2.00%", "mfn_rate": 2.0, "valuation": "FOB", "usitc_hts": "8302.30.30" }
         ],
         "PL": [
-          { "code": "8302.30-0000", "desc": "자동차용 장착구·브래킷 (EU CN)", "mfn": "2.7%", "valuation": "CIF" }
+          { "code": "8302.30-0000", "desc": "자동차용 장착구·브래킷 (EU CN)", "mfn": "2.7%", "mfn_rate": 2.7, "valuation": "CIF" }
         ],
         "CN": [
-          { "code": "8302.30-0000", "desc": "자동차용 비금속 장착구", "mfn": "6.0%", "valuation": "CIF" }
+          { "code": "8302.30-0000", "desc": "자동차용 비금속 장착구", "mfn": "6.0%", "mfn_rate": 6.0, "valuation": "CIF" }
         ],
         "IN": [
-          { "code": "8302.30-9000", "desc": "자동차용 장착구 기타 (BCD+SWS)", "mfn": "15.0% (BCD)", "valuation": "CIF" }
+          { "code": "8302.30-9000", "desc": "자동차용 장착구 기타 (BCD 15% + SWS 1.5%)", "mfn": "16.5% (실효)", "mfn_rate": 16.5, "valuation": "CIF" }
         ],
         "MX": [
-          { "code": "8302.30-99", "desc": "자동차용 장착구 (PROSEC/IMMEX 적용 검토)", "mfn": "PROSEC 0%", "valuation": "CIF" }
+          { "code": "8302.30-99", "desc": "자동차용 장착구 (PROSEC/IMMEX 적용 검토)", "mfn": "PROSEC 0%", "mfn_rate": 0.0, "valuation": "CIF" }
         ]
       }
     }
