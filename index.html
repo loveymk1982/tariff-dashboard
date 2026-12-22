@@ -1250,7 +1250,10 @@ function resolveSimRates(exp, imp, hs6){
       nonFtaPct = 6.0; nonFtaNote = "중국 기본세율(MFN) 6.0%";
     } else if(imp === "MX"){
       ftaTag = (exp === "US" || exp === "PL") ? "FTA / PROSEC 반영" : "PROSEC·IMMEX 특혜";
-      nonFtaPct = 15.0; nonFtaNote = "특혜(PROSEC/IMMEX) 미적용 시 일반 MFN(예상 15% · 세번 확인필요)";
+      nonFtaPct = (exp === "US" || exp === "PL") ? 15.0 : 25.0;
+      nonFtaNote = (exp === "US" || exp === "PL")
+        ? "FTA/PROSEC 미적용 시 일반 MFN(예상 15%)"
+        : "2026 LIGIE 비FTA(한·중·인) 인상세율 15~35% (IMMEX·PROSEC 미적용 내수전환 시)";
     } else if(imp === "IN"){
       ftaTag = (exp === "KR" || exp === "CN") ? "CEPA·APTA 제외 (실효)" : "FTA 미체결 (실효)";
       nonFtaPct = 16.5; nonFtaNote = "BCD 15% + SWS 1.5% = 16.5% (환급대상 IGST 포함 총 37.5%)";
