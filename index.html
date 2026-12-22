@@ -514,6 +514,15 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
 .auto-tag{font-size:8.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .trade-flag{display:block;width:max-content;margin:3px auto 0;font-size:9px;font-weight:800;padding:0 6px;border-radius:8px;background:var(--l-bg);color:var(--l-tx);border:1px solid var(--l-bd)}
 .cbam-warn{padding:8px 10px;border-radius:8px;background:var(--c-bg);border:1.5px solid var(--c-bd);color:var(--c-tx);font-size:12px;font-weight:800;line-height:1.45;margin-bottom:8px;word-break:keep-all}
+.cn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.cn-row select{flex:1 1 220px;min-width:0}
+.ef-badge{display:flex;flex-direction:column;justify-content:center;padding:2px 10px;border-radius:7px;border:1.5px solid #2563eb;background:var(--l-bg);color:var(--ink);font-size:11.5px;line-height:1.3;white-space:nowrap}
+.ef-badge b{font-size:13.5px}
+.ef-badge small{font-size:9.5px;color:var(--muted)}
+.ef-line{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:11.2px;color:var(--ink-2);margin-bottom:8px}
+.ef-line b{color:var(--ink)}
+.ef-line span{white-space:nowrap}
+.ef-line .ef-src{color:var(--muted);white-space:normal}
 .cbam-warn-sub{font-size:10.8px;font-weight:600;margin-top:4px}
 .cbam-basis{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 11px;margin-bottom:8px;border-radius:8px;border:2px solid #2563eb;background:var(--surface-2);color:var(--ink);word-break:keep-all}
 .cbam-basis span{font-size:11.5px;font-weight:700;color:var(--muted)}
@@ -745,13 +754,14 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
           <div class="cbam-basis" id="cbam-basis"></div>
           <div class="cbam-warn" id="cbam-premise"></div>
           <div class="cbam-ctrls">
-            <div class="field wide"><label for="cbam-cn">CN코드 (재질)</label><select id="cbam-cn"></select></div>
+            <div class="field wide"><label for="cbam-cn">CN코드 (재질)</label><div class="cn-row"><select id="cbam-cn"></select><span class="ef-badge" id="cbam-ef-badge"></span></div></div>
             <div class="field"><label for="cbam-ton">중량(톤)</label><input id="cbam-ton" type="text" inputmode="decimal" autocomplete="off" value="1"></div>
             <div class="field"><label for="cbam-price">인증서 가격(€/tCO₂) <small class="auto-tag">(자동갱신)</small></label><input id="cbam-price" type="number" min="0" step="0.01"></div>
             <div class="field"><label for="cbam-fx">환율(원/€) <small class="auto-tag">(자동갱신)</small></label><input id="cbam-fx" type="number" min="0" step="0.1"></div>
             <div class="field"><label for="cbam-unit">표시 단위</label><select id="cbam-unit"><option value="krw">백만원</option><option value="eur">€</option></select></div>
           </div>
-          <div class="chip-note" id="cbam-auto" style="margin-bottom:8px"></div>
+          <div class="chip-note" id="cbam-auto" style="margin-bottom:4px"></div>
+          <div class="ef-line" id="cbam-ef-line"></div>
           <div id="cbam-material"></div>
           <div class="table-scroll" id="cbam-table"></div>
           <div class="chip-note" id="cbam-foot" style="margin-top:6px"></div>
@@ -1917,6 +1927,13 @@ function drawCbam(){
   const isKrw = document.getElementById("cbam-unit").value === "krw";
   const years = Object.keys(CBAM.factors);
   const bmTxt = c.bm_by_country ? "1차(K) 1.485 / 2차(L) 0.148" : (typeof c.bm === "number" ? c.bm : `${c.bm["2027"]} ('27) → ${c.bm["2028"]} ('28~)`);
+
+  /* 선택한 CN코드의 배출계수와 기준 시점 */
+  const eb = CBAM.ef_basis, m27 = 1 + CBAM.markup["2027"], m28 = 1 + CBAM.markup["2028"];
+  document.getElementById("cbam-ef-badge").innerHTML = `한국 <b>${c.dv.KR.toFixed(3)}</b><small>할증 후 '27 ${(c.dv.KR * m27).toFixed(3)} · '28~ ${(c.dv.KR * m28).toFixed(3)}</small>`;
+  document.getElementById("cbam-ef-line").innerHTML = `<b>배출계수(tCO₂/t)</b> ` +
+    CBAM.exporters.map(ex => `<span>${esc(DATA.countries[ex].name)} ${c.dv[ex].toFixed(3)}</span>`).join("") +
+    `<span class="ef-src">최신 기준: ${esc(eb.law)} (${esc(eb.dated)}) · 확인 ${esc(eb.checked)}</span>`;
 
   document.getElementById("cbam-material").innerHTML = `
     <div class="mat-card mat-${c.metal}">

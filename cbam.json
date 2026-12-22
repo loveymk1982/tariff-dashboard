@@ -262,6 +262,11 @@
   "unverified": "8708 하류제품의 기본값·할증 적용 방식과 타협안의 정식 채택은 확인 전입니다. 인도 BCD 15%·SWS·한-인도 CEPA 및 APTA 양허제외는 이번에 공식 원문으로 확인하지 못했습니다. 실제 통관서류(Bill of Entry)로 확인이 필요합니다.",
   "price_quarter": "2026년 3분기",
   "price_published": "2026-10-05",
+  "ef_basis": {
+    "law": "(EU) 2026/1740 정정분",
+    "dated": "2026-07",
+    "checked": "2026-12-22"
+  },
   "basis": {
     "headline": "기본값(Default Value) · 직접배출 · Column B 벤치마크",
     "terms": [
