@@ -1745,20 +1745,15 @@ document.getElementById("theme-btn").addEventListener("click", () => {
   mainEl.addEventListener("touchend", () => { active = false; }, { passive: true });
 })();
 
-document.getElementById("enter-rotate-btn").addEventListener("click", async () => {
-  let nativeLocked = false;
+document.getElementById("enter-rotate-btn").addEventListener("click", () => {
+  document.body.classList.add("force-landscape");
+  resetMapZoom();
+  // 지원 기기에서 네이티브 가로 잠금 시도 (실제 가로 전환 시 resize 리스너가 CSS 회전을 자동 해제)
   try{
-    if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
     if(screen.orientation && screen.orientation.lock){
-      await screen.orientation.lock("landscape");
-      // 실제 뷰포트가 네이티브 가로로 바뀌었으면 CSS 90도 회전 불필요!
-      if(window.innerWidth > window.innerHeight) nativeLocked = true;
+      screen.orientation.lock("landscape").catch(() => {});
     }
   }catch(_){}
-  if(!nativeLocked){
-    document.body.classList.add("force-landscape");
-  }
-  resetMapZoom();
 });
 document.getElementById("exit-rotate-btn").addEventListener("click", async () => {
   document.body.classList.remove("force-landscape");
