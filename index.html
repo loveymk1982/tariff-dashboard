@@ -70,14 +70,15 @@ html,body{
 
 /* Executive 헤더 */
 header{
-  position:sticky;top:0;z-index:30;height:var(--hdr-h);
+  position:sticky;top:0;z-index:30;min-height:var(--hdr-h);
   background:linear-gradient(95deg,#081122 0%,#0f234a 60%,#163266 100%);
   color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));
+  padding:4px max(10px,env(safe-area-inset-right,0px)) 4px max(10px,env(safe-area-inset-left,0px));
   border-bottom:1px solid rgba(255,255,255,.1);
   box-shadow:0 2px 12px rgba(8,17,34,.25);
+  flex-shrink:0;
 }
-.brand{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
 .brand-mark{
   display:inline-flex;align-items:center;gap:5px;
   font-weight:900;letter-spacing:.6px;font-size:10.5px;
@@ -93,13 +94,17 @@ header{
   flex-shrink:0;
 }
 
-.nav-tabs{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.nav-tabs{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.nav-tabs::-webkit-scrollbar{display:none}
 .tab-btn{
   appearance:none;border:1px solid transparent;
   background:transparent;color:#cbd5e1;
   font:inherit;font-size:11.5px;font-weight:700;
   padding:5px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:5px;transition:all .15s;
+  display:inline-flex;align-items:center;gap:5px;transition:all .15s;flex-shrink:0;
 }
 .tab-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .tab-btn:hover{background:rgba(255,255,255,.1);color:#fff}
@@ -107,48 +112,74 @@ header{
 .icon-btn{
   appearance:none;border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.07);color:#e2e8f0;
-  width:29px;height:28px;border-radius:7px;cursor:pointer;
+  width:29px;height:28px;border-radius:7px;cursor:pointer;flex-shrink:0;
   display:inline-flex;align-items:center;justify-content:center;
 }
 .icon-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn:hover{background:rgba(255,255,255,.18);color:#fff}
 .icon-btn:disabled{opacity:.45;cursor:wait}
+.exit-hdr-btn{
+  display:none;appearance:none;border:0;background:#dc2626;color:#fff;
+  font:inherit;font-size:11px;font-weight:800;padding:4.5px 9px;border-radius:6px;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+body.force-landscape .exit-hdr-btn{display:inline-flex;align-items:center;gap:3px}
 
 /* 세로 모드 회전 안내 배너 */
 .portrait-banner{
   display:none;
   background:#0f234a;color:#e2e8f0;border-bottom:1px solid #1e3a8a;
-  padding:6px 12px;font-size:11.5px;font-weight:700;
-  align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 10px;font-size:11.5px;font-weight:700;
+  align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;
 }
 .portrait-banner button{
-  appearance:none;border:0;background:#fbbf24;color:#0f172a;
+  appearance:none;border:0;background:#F7B230;color:#0f172a;
   font:inherit;font-size:11px;font-weight:800;
   padding:4.5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;
 }
+/* 모바일 세로: 헤더 2단 분리(제목 잘림 방지 + 탭 가로 스크롤) */
 @media (orientation: portrait) and (max-width: 840px){
   .portrait-banner{display:flex}
-  .brand-mark,.brand-hs{display:none}
-  .tab-btn{padding:4px 7px;font-size:11px}
-  .tab-btn svg{display:none}
+  body:not(.force-landscape) header{
+    flex-direction:column;align-items:stretch;gap:5px;padding:6px 10px;height:auto;
+  }
+  body:not(.force-landscape) .brand{justify-content:flex-start}
+  body:not(.force-landscape) .brand-mark{font-size:10px;padding:2px 6px}
+  body:not(.force-landscape) .brand-title{font-size:13px}
+  body:not(.force-landscape) .brand-hs{font-size:10px}
+  body:not(.force-landscape) .nav-tabs{width:100%;justify-content:flex-start;gap:4px;padding-bottom:1px}
+  body:not(.force-landscape) .tab-btn{padding:4.5px 9px;font-size:11.5px}
+  body:not(.force-landscape) .tab-btn svg{display:none}
 }
 
-/* 강제 가로 전체화면 */
+/* 강제 가로 전체화면: 글자 가림 제거 + 내부 스크롤 완전 지원 */
 body.force-landscape{overflow:hidden}
 body.force-landscape #landscape-stage{
-  position:fixed;top:50%;left:50%;width:100vh;height:100vw;
+  position:fixed;top:50%;left:50%;
+  width:100dvh;height:100dvw;
   transform:translate(-50%,-50%) rotate(90deg);
-  z-index:90;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;
+  z-index:90;background:var(--bg);
+  display:flex;flex-direction:column;overflow:hidden;
 }
+body.force-landscape header{
+  flex-direction:row;align-items:center;height:36px;min-height:36px;padding:2px 8px;
+}
+body.force-landscape .brand-mark{display:none}
+body.force-landscape .brand-title{font-size:12px}
+body.force-landscape .brand-hs{font-size:10px;padding:1.5px 6px}
+body.force-landscape .tab-btn{padding:3.5px 8px;font-size:11px}
+body.force-landscape .tab-btn svg{display:none}
 body.force-landscape .portrait-banner{display:none !important}
-#exit-rotate-btn{
-  display:none;position:fixed;top:8px;right:10px;z-index:120;
-  background:#b91c1c;color:#fff;border:0;border-radius:7px;
-  padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;
+body.force-landscape main{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:3px 6px 8px;
 }
-body.force-landscape #exit-rotate-btn{display:block}
+body.force-landscape .view-panel.active#view-map{height:100%;display:flex;flex-direction:column}
+body.force-landscape .map-shell{flex:1;height:100%;min-height:0;max-height:none;border-radius:7px}
+body.force-landscape .map-subbar{padding:2px 8px}
+body.force-landscape .sub-hint{display:none}
 
-main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
+main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 10px max(8px,env(safe-area-inset-left,0px))}
 .view-panel{display:none}
 .view-panel.active{display:block}
 
@@ -178,12 +209,29 @@ main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,
 .leg i{width:8px;height:8px;border-radius:2px;display:inline-block}
 
 .svg-wrap{
+  position:relative;
   width:100%;flex:1;min-height:0;
   display:flex;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at 50% 44%,var(--ocean-1) 0%,var(--ocean-2) 100%);
   padding:2px 4px;
+  overflow:hidden;
+  touch-action:none;
 }
-body.force-landscape .map-shell{height:calc(100vw - var(--hdr-h) - 10px);max-height:none}
+.map-zoom-ctrls{
+  position:absolute;bottom:8px;right:8px;z-index:12;
+  display:flex;align-items:center;gap:3px;
+  background:rgba(15,35,74,.86);backdrop-filter:blur(4px);
+  padding:3px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 2px 8px rgba(0,0,0,.22);
+}
+.map-zoom-ctrls button{
+  appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;
+  font:inherit;font-size:12px;font-weight:900;min-width:24px;height:23px;
+  border-radius:5px;cursor:pointer;padding:0 6px;
+}
+.map-zoom-ctrls button:hover{background:rgba(255,255,255,.28)}
+.map-zoom-ctrls .zm-lbl{font-size:10px;font-weight:800;color:#fde68a;padding:0 4px;min-width:34px;text-align:center}
+
 @media (max-height: 520px) and (orientation: landscape){
   :root{--hdr-h:35px}
   main{padding:3px max(6px,env(safe-area-inset-right,0px)) 3px max(6px,env(safe-area-inset-left,0px))}
@@ -194,11 +242,11 @@ body.force-landscape .map-shell{height:calc(100vw - var(--hdr-h) - 10px);max-hei
   .tab-btn{padding:3.5px 7.5px;font-size:10.8px}
 }
 @media (orientation: portrait) and (max-width: 840px){
-  .map-shell{height:auto;max-height:none}
-  .map-subbar{flex-wrap:wrap;white-space:normal}
-  .svg-wrap{flex:none;height:auto;aspect-ratio:1280 / 655}
+  body:not(.force-landscape) .map-shell{height:auto;max-height:none}
+  body:not(.force-landscape) .map-subbar{flex-wrap:wrap;white-space:normal}
+  body:not(.force-landscape) .svg-wrap{flex:none;height:auto;aspect-ratio:1280 / 655}
 }
-#tariff-map{width:100%;height:100%;max-width:100%;max-height:100%;display:block;user-select:none}
+#tariff-map{width:100%;height:100%;max-width:100%;max-height:100%;display:block;user-select:none;touch-action:none}
 
 /* SVG 인터랙션 & Executive 애니메이션 */
 .country-poly{
@@ -268,13 +316,23 @@ table.mx tbody th{background:var(--surface-2);text-align:left;padding-left:10px;
 .mx-sub{display:block;font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:136px;margin-inline:auto}
 
 .sim-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}
-@media (max-width:680px){.sim-grid{grid-template-columns:1fr}}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.field{display:flex;flex-direction:column;gap:4px}
+.sim-grid > *{min-width:0}
+@media (max-width:740px){
+  body:not(.force-landscape) .sim-grid{grid-template-columns:1fr}
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+@media (max-width:640px){
+  body:not(.force-landscape) .form-grid{grid-template-columns:1fr}
+}
+body.force-landscape .sim-grid{grid-template-columns:1fr 1fr;gap:10px}
+body.force-landscape .form-grid{grid-template-columns:1fr 1fr;gap:6px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field label{font-size:11.5px;font-weight:700;color:var(--ink-2)}
 .field select,.field input{
-  font:inherit;font-size:13px;padding:7px 9px;
+  font:inherit;font-size:12.5px;padding:7px 8px;
+  width:100%;max-width:100%;min-width:0;
   border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;
 }
 .sim-kpi-top3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
 .sim-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -318,7 +376,7 @@ html[data-theme="dark"] .sim-kpi.highlight .k-lb{color:#ffffff}
 }
 .modal-backdrop.open{display:flex}
 body.force-landscape .modal-backdrop{
-  top:50%;left:50%;right:auto;bottom:auto;width:100vh;height:100vw;
+  top:50%;left:50%;right:auto;bottom:auto;width:100dvh;height:100dvw;
   transform:translate(-50%,-50%) rotate(90deg);
 }
 .modal{
@@ -396,8 +454,6 @@ body.force-landscape .modal-backdrop{
 </head>
 <body>
 
-<button id="exit-rotate-btn" type="button">✕ 세로 복귀</button>
-
 <div id="landscape-stage">
   <header>
     <div class="brand">
@@ -428,6 +484,7 @@ body.force-landscape .modal-backdrop{
       <button class="icon-btn" id="rf-btn" type="button" title="데이터 새로고침">
         <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
       </button>
+      <button class="exit-hdr-btn" id="exit-rotate-btn" type="button">✕ 세로</button>
     </nav>
   </header>
 
@@ -453,8 +510,14 @@ body.force-landscape .modal-backdrop{
             <span class="leg"><i style="background:#b91c1c"></i>27.5%+</span>
           </div>
         </div>
-        <div class="svg-wrap">
+        <div class="svg-wrap" id="svg-wrap">
           <svg id="tariff-map" viewBox="0 0 1280 655" preserveAspectRatio="xMidYMid meet" role="img" aria-label="글로벌 법인 관세 종합 지도"></svg>
+          <div class="map-zoom-ctrls" aria-label="지도 확대 축소">
+            <button id="zm-out" type="button" title="축소">−</button>
+            <span class="zm-lbl" id="zm-lbl">100%</span>
+            <button id="zm-in" type="button" title="확대">+</button>
+            <button id="zm-reset" type="button" title="초기화">↺</button>
+          </div>
         </div>
       </div>
     </section>
@@ -909,24 +972,142 @@ function renderMap(){
 
   svg.innerHTML = `
     ${getSvgDefs()}
-    <g>${gridLines.join("")}</g>
-    <g fill="var(--land)" stroke="var(--land-stroke)" stroke-width="0.65">
-      ${bgLand}
+    <g id="map-viewport">
+      <g>${gridLines.join("")}</g>
+      <g fill="var(--land)" stroke="var(--land-stroke)" stroke-width="0.65">
+        ${bgLand}
+      </g>
+      <g>${hlLand}</g>
+      <g>${connectors.join("")}</g>
+      <g>${cards.join("")}</g>
     </g>
-    <g>${hlLand}</g>
-    <g>${connectors.join("")}</g>
-    <g>${cards.join("")}</g>
   `;
+  applyMapTransform();
 
   svg.querySelectorAll("[data-imp]").forEach(el => {
     el.addEventListener("click", e => {
+      if(MAP_PAN_MOVED){ MAP_PAN_MOVED = false; return; }
       e.stopPropagation();
       openModal(el.getAttribute("data-imp"), el.getAttribute("data-exp"), el.getAttribute("data-subtab") || "fta");
     });
   });
   const simBtn = document.getElementById("map-sim-btn");
-  if(simBtn) simBtn.addEventListener("click", () => switchTab("sim"));
+  if(simBtn) simBtn.addEventListener("click", () => { if(!MAP_PAN_MOVED) switchTab("sim"); });
 }
+
+/* ===== 지도 핑거 핀치 줌(두 손가락 확대/축소) + 드래그 이동 (강제 가로 회전 보정 포함) ===== */
+const MAP_Z = { scale: 1, tx: 0, ty: 0 };
+let MAP_PAN_MOVED = false;
+
+function clampMapTransform(){
+  MAP_Z.scale = Math.max(1, Math.min(3.5, MAP_Z.scale));
+  if(MAP_Z.scale <= 1.01){
+    MAP_Z.scale = 1; MAP_Z.tx = 0; MAP_Z.ty = 0;
+  } else {
+    const maxTx = 1280 * (MAP_Z.scale - 1);
+    const maxTy = 655 * (MAP_Z.scale - 1);
+    MAP_Z.tx = Math.max(-maxTx, Math.min(0, MAP_Z.tx));
+    MAP_Z.ty = Math.max(-maxTy, Math.min(0, MAP_Z.ty));
+  }
+}
+function applyMapTransform(){
+  clampMapTransform();
+  const vp = document.getElementById("map-viewport");
+  if(vp) vp.setAttribute("transform", `translate(${MAP_Z.tx.toFixed(1)},${MAP_Z.ty.toFixed(1)}) scale(${MAP_Z.scale.toFixed(3)})`);
+  const lbl = document.getElementById("zm-lbl");
+  if(lbl) lbl.textContent = Math.round(MAP_Z.scale * 100) + "%";
+}
+function zoomAroundCenter(factor){
+  const prev = MAP_Z.scale;
+  const next = Math.max(1, Math.min(3.5, prev * factor));
+  const ratio = next / prev;
+  MAP_Z.tx = 640 - (640 - MAP_Z.tx) * ratio;
+  MAP_Z.ty = 327.5 - (327.5 - MAP_Z.ty) * ratio;
+  MAP_Z.scale = next;
+  applyMapTransform();
+}
+function resetMapZoom(){ MAP_Z.scale = 1; MAP_Z.tx = 0; MAP_Z.ty = 0; applyMapTransform(); }
+
+(function bindMapGestures(){
+  const wrap = document.getElementById("svg-wrap");
+  const svg = document.getElementById("tariff-map");
+  let mode = null, startDist = 0, startScale = 1, startTx = 0, startTy = 0, sx = 0, sy = 0;
+
+  function toSvgDelta(dx, dy){
+    const rot = document.body.classList.contains("force-landscape");
+    // 강제 가로(rotate 90deg) 시 화면 좌표축 보정
+    const rdx = rot ? dy : dx;
+    const rdy = rot ? -dx : dy;
+    const rect = svg.getBoundingClientRect();
+    const w = rot ? rect.height : rect.width;
+    const h = rot ? rect.width : rect.height;
+    const unit = Math.min(w / 1280, h / 655) || 1;
+    return [rdx / unit, rdy / unit];
+  }
+
+  wrap.addEventListener("touchstart", e => {
+    if(e.target.closest(".map-zoom-ctrls")) return;
+    MAP_PAN_MOVED = false;
+    if(e.touches.length === 2){
+      mode = "pinch";
+      const [a, b] = e.touches;
+      startDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+      startScale = MAP_Z.scale;
+      startTx = MAP_Z.tx; startTy = MAP_Z.ty;
+      sx = (a.clientX + b.clientX) / 2; sy = (a.clientY + b.clientY) / 2;
+    } else if(e.touches.length === 1 && MAP_Z.scale > 1.02){
+      mode = "pan";
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      startTx = MAP_Z.tx; startTy = MAP_Z.ty;
+    } else {
+      mode = null;
+    }
+  }, { passive: true });
+
+  wrap.addEventListener("touchmove", e => {
+    if(!mode) return;
+    if(mode === "pinch" && e.touches.length === 2){
+      e.preventDefault();
+      MAP_PAN_MOVED = true;
+      const [a, b] = e.touches;
+      const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+      const next = Math.max(1, Math.min(3.5, startScale * (dist / startDist)));
+      const ratio = next / startScale;
+      const mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2;
+      const [ddx, ddy] = toSvgDelta(mx - sx, my - sy);
+      MAP_Z.scale = next;
+      MAP_Z.tx = 640 - (640 - startTx) * ratio + ddx;
+      MAP_Z.ty = 327.5 - (327.5 - startTy) * ratio + ddy;
+      applyMapTransform();
+    } else if(mode === "pan" && e.touches.length === 1){
+      const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if(Math.hypot(dx, dy) > 5){
+        e.preventDefault();
+        MAP_PAN_MOVED = true;
+        const [ddx, ddy] = toSvgDelta(dx, dy);
+        MAP_Z.tx = startTx + ddx;
+        MAP_Z.ty = startTy + ddy;
+        applyMapTransform();
+      }
+    }
+  }, { passive: false });
+
+  wrap.addEventListener("touchend", e => {
+    if(e.touches.length < 2 && mode === "pinch") mode = null;
+    if(e.touches.length === 0) mode = null;
+  }, { passive: true });
+
+  // 데스크톱 휠 줌 & 드래그
+  wrap.addEventListener("wheel", e => {
+    if(!e.ctrlKey && MAP_Z.scale <= 1 && e.deltaY > 0) return;
+    e.preventDefault();
+    zoomAroundCenter(e.deltaY < 0 ? 1.18 : 0.85);
+  }, { passive: false });
+
+  document.getElementById("zm-in").addEventListener("click", () => zoomAroundCenter(1.3));
+  document.getElementById("zm-out").addEventListener("click", () => zoomAroundCenter(0.75));
+  document.getElementById("zm-reset").addEventListener("click", resetMapZoom);
+})();
 
 /* Executive 국기 + 절제된 시맨틱 관세율 칩 행 */
 function renderExecRateRow(impCode, expList, startX, startY, stepX){
@@ -1515,9 +1696,11 @@ document.getElementById("enter-rotate-btn").addEventListener("click", async () =
     if(screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape");
   }catch(_){}
   document.body.classList.add("force-landscape");
+  resetMapZoom();
 });
 document.getElementById("exit-rotate-btn").addEventListener("click", async () => {
   document.body.classList.remove("force-landscape");
+  resetMapZoom();
   try{
     if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
     if(document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
