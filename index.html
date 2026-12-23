@@ -637,6 +637,14 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
 .basis-ex tbody th{white-space:nowrap}
 .basis-ex td:last-child{text-align:right;font-weight:800;white-space:nowrap}
 @media (max-width:420px){.basis-ex{font-size:11px}.basis-ex th,.basis-ex td{padding:5px 4px}}
+/* 시뮬레이터 ①·② 선택 카드 */
+.sim-kpi.pick{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sim-kpi.pick:not(.sel){border:1.5px dashed var(--line);box-shadow:none}
+.sim-kpi.pick.sel{border:2.6px solid #0f234a;box-shadow:0 3px 10px rgba(15,35,74,.16)}
+html[data-theme="dark"] .sim-kpi.pick.sel{border-color:#60a5fa}
+.sim-kpi .k-pick{margin-top:7px;font-size:10.5px;font-weight:800;color:var(--muted)}
+.sim-kpi.sel .k-pick{color:#2563eb}
+html[data-theme="dark"] .sim-kpi.sel .k-pick{color:#93c5fd}
 </style>
 </head>
 <body>
@@ -1890,16 +1898,20 @@ function calcSim(){
   const diffPct = +(res.nonFtaPct - res.ftaPct).toFixed(2);
 
   // 상단 3열 핵심 비교 카드: ① FTA·특혜 반영 | ② 특혜 미반영 시 | ③ 예상 관세액 (유지)
+  const pick = (v, cls) => `class="sim-kpi ${cls} pick${(v === "alt") === useNonFta ? " sel" : ""}" data-cond="${v}" role="button" tabindex="0" aria-pressed="${(v === "alt") === useNonFta}"`;
+  const mark = v => `<div class="k-pick">${(v === "alt") === useNonFta ? "✓ 선택됨" : "눌러서 선택"}</div>`;
   topEl.innerHTML = `
-    <div class="sim-kpi highlight">
+    <div ${pick("base", "highlight")}>
       <div class="k-lb">① 특혜 반영 관세율 <span class="k-badge">${esc(res.ftaTag)}</span></div>
       <div class="k-vl" style="color:${statusColor(res.status)}">${res.ftaPct}%</div>
       <div class="k-sub">과세표준: ${esc(res.valDisp)} · 세번 ${esc(res.hsCodeDisp)}</div>
+      ${mark("base")}
     </div>
-    <div class="sim-kpi nonfta">
+    <div ${pick("alt", "nonfta")}>
       <div class="k-lb">② 특혜 미반영 시 관세율 <span class="k-badge">MFN · 비특혜</span></div>
       <div class="k-vl" style="color:#c2410c">${res.nonFtaPct}%</div>
       <div class="k-sub">${diffPct > 0 ? `미반영 시 <b>+${diffPct}%p (+$${numFmt(diffUsd, 0)})</b> 추가부담` : esc(res.nonFtaNote)}</div>
+      ${mark("alt")}
     </div>
     <div class="sim-kpi">
       <div class="k-lb">③ 예상 관세액 (${cur}) <span class="k-badge">${useNonFta ? "② 미반영 기준" : "① 특혜 기준"}</span></div>
@@ -1953,6 +1965,23 @@ function commaInput(el){
   while(pos < el.value.length && n < before){ if(el.value[pos] !== ",") n++; pos++; }
   el.setSelectionRange(pos, pos);
 }
+/* ①·② 카드를 누르면 계산 기준 시나리오를 바꾼다 (위 목록과 연동) */
+function pickScenario(card){
+  document.getElementById("sim-cond").value = card.dataset.cond;
+  calcSim();
+}
+document.getElementById("sim-kpis-top").addEventListener("click", e => {
+  const card = e.target.closest(".pick");
+  if(card) pickScenario(card);
+});
+document.getElementById("sim-kpis-top").addEventListener("keydown", e => {
+  const card = e.target.closest(".pick");
+  if(!card || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault();
+  const v = card.dataset.cond;
+  pickScenario(card);
+  document.querySelector(`#sim-kpis-top [data-cond="${v}"]`)?.focus();
+});
 ["cbam-ton", "sim-amt"].forEach(id => document.getElementById(id).addEventListener("input", e => commaInput(e.target)));
 
 function openCbamPop(){
