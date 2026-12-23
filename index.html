@@ -645,6 +645,9 @@ html[data-theme="dark"] .sim-kpi.pick.sel{border-color:#60a5fa}
 .sim-kpi .k-pick{margin-top:7px;font-size:10.5px;font-weight:800;color:var(--muted)}
 .sim-kpi.sel .k-pick{color:#2563eb}
 html[data-theme="dark"] .sim-kpi.sel .k-pick{color:#93c5fd}
+.src-tag{display:inline-block;margin-top:3px;padding:0 5px;border-radius:4px;font-size:10px;font-weight:800;border:1px solid currentColor;line-height:1.6}
+.src-tag.ok{color:#15803d}.src-tag.un{color:#b45309}.src-tag.diff{color:#dc2626}
+.src-note{font-size:11px;color:var(--ink-2);margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -875,6 +878,8 @@ html[data-theme="dark"] .sim-kpi.sel .k-pick{color:#93c5fd}
             </div>
             <div style="font-size:12px;color:var(--ink-2);font-weight:800">정보별 갱신 주기</div>
             <div id="freq-box"></div>
+            <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">각국 관세 정보 출처 · 검증 현황</div>
+            <div id="src-box" class="table-scroll"></div>
             <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">1) 실시간 환율 (Frankfurter ECB)</div>
             <div class="fx-strip" id="fx-strip"></div>
             <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">2) 미국 USITC HTS REST API 대조 (HS 8708.94)</div>
@@ -1525,7 +1530,7 @@ function renderModal(){
             </div>
             <table class="fta-tbl">
               <thead><tr><th>${cImp.name} 수입 세번</th><th>품명·규격</th><th>기본세율</th><th>과세표준</th></tr></thead>
-              <tbody>${codes.map(sc => `<tr><td><strong>${esc(sc.code)}</strong></td><td>${esc(sc.desc)}</td><td><b>${esc(sc.mfn)}</b></td><td>${esc(sc.valuation)}</td></tr>`).join("")}</tbody>
+              <tbody>${codes.map(sc => `<tr><td><strong>${esc(sc.code)}</strong></td><td>${esc(sc.desc)}</td><td><b>${esc(sc.mfn)}</b><br>${srcCheck(imp, null, p.hs6, sc.mfn_rate, "mfn")}</td><td>${esc(sc.valuation)}</td></tr>`).join("")}</tbody>
             </table>
             ${p.note ? `<div style="font-size:10.5px;color:#b45309;margin-top:3px">※ ${esc(p.note)}</div>` : ""}
           </div>`;
@@ -1567,6 +1572,33 @@ function renderModal(){
   if(mhs) mhs.addEventListener("change", () => { MODAL_STATE.hsFilter = mhs.value; renderModal(); });
   const goSim = document.getElementById("modal-go-sim");
   if(goSim) goSim.addEventListener("click", () => { closeModal(); document.getElementById("sim-exp").value = exp; document.getElementById("sim-imp").value = imp; switchTab("sim"); calcSim(); });
+}
+
+/* ===== 원문 검증 표시 (tariff_sources.json) ===== */
+let SRC = null;
+const srcRow = (imp, hs6) => SRC?.rates?.[imp]?.[hs6];
+function srcTag(cls, text){ return `<span class="src-tag ${cls}">${text}</span>`; }
+/* kind: "mfn" 일반관세 원문 대조 · "pref" 협정 특혜 · "alt" 특혜 미반영 화면값 */
+function srcCheck(imp, exp, hs6, shown, kind){
+  const v = srcRow(imp, hs6), same = x => Math.abs(x - shown) < 0.001;
+  if(kind === "pref"){
+    const p = v?.pref?.[exp];
+    if(p !== undefined) return same(p) ? srcTag("ok", "✔ 원문 확인") : srcTag("diff", `원문 특혜 ${p}% · 화면과 다름`);
+    return srcTag("un", "미검증 추정");
+  }
+  if(!v) return srcTag("un", "미검증 추정");
+  if(v.mfn === null) return srcTag("diff", `원문 세부세번별 ${esc(v.range)} · 확인 필요`);
+  if(same(v.mfn)) return srcTag("ok", "✔ 원문 확인");
+  return srcTag("diff", kind === "alt" ? `원문 MFN ${v.mfn}% · 화면값 미검증` : `원문 ${v.mfn}% · 화면과 다름`);
+}
+function renderSources(){
+  if(!SRC) return;
+  const names = {US:"미국", PL:"EU(폴란드)", MX:"멕시코", CN:"중국", IN:"인도", KR:"한국"};
+  document.getElementById("src-box").innerHTML = `<table class="api-tbl"><thead><tr><th>수입국</th><th>반영한 원문</th><th>8708.94 일반관세</th></tr></thead><tbody>` +
+    Object.keys(names).map(k => {
+      const o = SRC.sources[k], v = srcRow(k, "8708.94");
+      return `<tr><td><b>${names[k]}</b></td><td>${o ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a><br><span style="color:var(--muted)">${esc(o.note)}</span>` : srcTag("un", "미검증 · 원문 대조 전")}</td><td>${v ? `<b>${v.mfn}%</b><br><span style="color:var(--muted)">${esc(v.code)}</span>` : "-"}</td></tr>`;
+    }).join("") + `</tbody></table><div style="font-size:10.5px;color:var(--muted);margin-top:4px">확인일 ${esc(SRC.checked)} · ${esc(SRC.scope)}</div>`;
 }
 
 /* ===== 2. 매트릭스 ===== */
@@ -1612,7 +1644,7 @@ function renderMatrix(){
   });
   html += `</tbody></table></div></div>`;
   const box = document.getElementById("matrix-container");
-  box.innerHTML = html;
+  box.innerHTML = `<div class="src-note">⚠ 적용세율에는 원문 검증 전 값(특혜·추가관세)이 포함됩니다. 검증 현황은 통상·API 탭에서 확인하세요.</div>` + html;
   box.querySelectorAll(".mx-cell").forEach(td => td.addEventListener("click", () => openModal(td.getAttribute("data-imp"), td.getAttribute("data-exp"), "fta")));
   requestAnimationFrame(() => applyMatrixZoom(MX_SCALE));
 
@@ -1647,7 +1679,7 @@ function renderMatrix(){
       ph += `<tr><td><b>${esc(p.hs6)}</b>${p.is_primary ? '<br><span class="badge-yes" style="margin-top:2px">대표</span>' : ""}</td><td style="text-align:left"><b>${esc(p.name)}</b>${hskTag}<br><span style="font-size:10.5px;color:var(--muted)">${esc(p.name_kr)}</span></td>`;
       imps.forEach(i => {
         const sc = (p.sub_codes?.[i] || [])[0];
-        ph += `<td class="mx-cell" data-imp="${i}" data-st="hs"><span class="cc">${inlineFlagHtml(i)} ${DATA.countries[i].name}</span>${sc ? `<b class="p-rate">${esc(sc.mfn)} <span class="p-val">(${esc(sc.valuation)})</span></b><br><span class="p-code">${esc(sc.code)}</span>` : "-"}</td>`;
+        ph += `<td class="mx-cell" data-imp="${i}" data-st="hs"><span class="cc">${inlineFlagHtml(i)} ${DATA.countries[i].name}</span>${sc ? `<b class="p-rate">${esc(sc.mfn)} <span class="p-val">(${esc(sc.valuation)})</span></b>${srcCheck(i, null, p.hs6, sc.mfn_rate, "mfn")}<br><span class="p-code">${esc(sc.code)}</span>` : "-"}</td>`;
       });
       ph += `</tr>`;
     });
@@ -1905,12 +1937,14 @@ function calcSim(){
       <div class="k-lb">① 특혜 반영 관세율 <span class="k-badge">${esc(res.ftaTag)}</span></div>
       <div class="k-vl" style="color:${statusColor(res.status)}">${res.ftaPct}%</div>
       <div class="k-sub">과세표준: ${esc(res.valDisp)} · 세번 ${esc(res.hsCodeDisp)}</div>
+      <div>${srcCheck(imp, exp, hs6, res.ftaPct, "pref")}</div>
       ${mark("base")}
     </div>
     <div ${pick("alt", "nonfta")}>
       <div class="k-lb">② 특혜 미반영 시 관세율 <span class="k-badge">MFN · 비특혜</span></div>
       <div class="k-vl" style="color:#c2410c">${res.nonFtaPct}%</div>
       <div class="k-sub">${diffPct > 0 ? `미반영 시 <b>+${diffPct}%p (+$${numFmt(diffUsd, 0)})</b> 추가부담` : esc(res.nonFtaNote)}</div>
+      <div>${srcCheck(imp, exp, hs6, res.nonFtaPct, "alt")}</div>
       ${mark("alt")}
     </div>
     <div class="sim-kpi">
@@ -2366,6 +2400,7 @@ async function loadData(){
     renderMatrix();
     initSim();
     renderInfo();
+    try{ const r5 = await fetch("tariff_sources.json" + q, { cache: "no-store" }); if(r5.ok){ SRC = await r5.json(); renderMatrix(); calcSim(); renderSources(); } }catch(e){ console.error(e); }
     try{ const r4 = await fetch("cbam.json" + q, { cache: "no-store" }); if(r4.ok){ CBAM = await r4.json(); initCbam(); renderFreq(); } }catch(e){ console.error(e); }
   }catch(err){
     console.error(err);
