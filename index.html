@@ -657,7 +657,7 @@ html[data-theme="dark"] .src-tag.ok{color:#7fbf98;border-color:#2f5540}html[data
 .ef-adj{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px}
 .ef-adj small{white-space:nowrap}
 .ef-adj em{display:none;font-style:normal}
-.ef-adj small+small+small::before{content:"· "}
+.ef-adj small:nth-child(2)::after,.ef-adj small:nth-child(3)::after{content:" ·"}
 #cbam-table .m-br{display:none}
 #cbam-table th small{white-space:nowrap}
 @media (min-width:1000px){body:not(.force-landscape) #cbam-table .cbam-tbl{table-layout:fixed}}
@@ -668,10 +668,21 @@ html[data-theme="dark"] .src-tag.ok{color:#7fbf98;border-color:#2f5540}html[data
   body:not(.force-landscape) .ef-adj small{font-size:9px}
   body:not(.force-landscape) .ef-adj em{display:inline}
   body:not(.force-landscape) .ef-adj .ef-cap i{display:none}
-  body:not(.force-landscape) .ef-adj small+small+small::before{content:none}
+  body:not(.force-landscape) .ef-adj small:nth-child(n)::after{content:none}
   body:not(.force-landscape) #cbam-table .m-br{display:inline}
   body:not(.force-landscape) #cbam-table th.yr{width:64px;min-width:64px}
 }
+/* 더블체크 안내 칩은 확인 칩보다 굵게 */
+.src-tag.un{font-weight:600}
+/* HS코드 비교표: 세율 · 확인 칩 · 세번 3줄 */
+.pool .src-tag{display:block;width:max-content;max-width:100%;margin:3px auto}
+.pool .src-tag+br{display:none}
+.pool .p-code{display:block}
+/* CBAM 입력 제목은 한 줄 (두 줄이 되면 입력칸이 밀림) */
+.cbam-ctrls .field label{white-space:nowrap}
+@media (max-width:640px){.cbam-ctrls .field label{font-size:11px;letter-spacing:-.3px}.cbam-ctrls .field label .auto-tag{font-size:8px}}
+body.force-landscape .cbam-ctrls .field label{font-size:10.5px;letter-spacing:-.3px}
+body.force-landscape .cbam-ctrls .field label .auto-tag{font-size:8px}
 </style>
 </head>
 <body>

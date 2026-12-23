@@ -58,11 +58,41 @@
 - 배포: `main` = 작업 브랜치 `claude/beautiful-darwin-73qn17`. 직전 main 백업: `backup/20261223-5`
 - 출처 데이터: `tariff_sources.json` (화면 표시와 통상·API 탭 표가 이 파일을 읽음)
 
+### 마지막 작업 (2026-12-23, 배포 완료)
+- 화면: `더블체크 필요` 칩은 굵기 600(확인 칩은 400). HS코드 비교표는 세율·확인 칩·세번 3줄. CBAM 입력 제목은 한 줄 유지(모바일·가로 화면에서 입력칸이 밀리지 않게). 값·계산식 변경 없음.
+- **CBAM 원문 재검증 완료, 다른 값 0건:** 기본 배출계수 35건(7코드×5국)과 할증률(10/20/30%) = (EU) 2025/2621·2026/1740, 벤치마크 Column B = 2025/2620 부속서, 산식 = 2025/2620 Equation 6, CBAM 계수 2027~2034 = 지침 2023/959.
+- 원문으로 확인되지 않는 가정: 보정계수(CSCF)=1, 2031년 이후 벤치마크 유지, 8708 완성부품 산정 방식, 당사 CN코드.
+- WTO API: 2026-12-23 08:56 KST 수집분에는 결과가 없음(키 등록 전으로 추정). 다음 자동 수집(12-24 07:30 KST) 뒤 `data.json`의 `api_checks.wto` 확인. 현재 코드는 TP_A_0010(전 품목 단순평균 MFN, 국가별 1개 값)을 조회하며 자동차부품 평균이 아닙니다(`collect.py` 설명 문구가 틀림). 품목(HS6)별 대조에는 HS_A_0010 검토가 필요합니다(미구현).
+
+### 검증에 사용한 원문
+원본 파일은 용량과 공개 저장소 특성 때문에 커밋하지 않았습니다. 사용자 PC 보관분을 아래 값으로 대조하십시오.
+
+| 파일 | SHA-256 앞 16자리 | 받은 곳 |
+|---|---|---|
+| EU-2025-2621_default-values.pdf | `a6f2a1e67af89aae` | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32025R2621 |
+| EU-2026-1740_correction-default-values.pdf | `2417e5d962c261e5` | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32026R1740 |
+| EU-2025-2620_free-allocation-adjustment.pdf | `8bbba79e7f33f0e4` | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32025R2620 |
+| EU-2023-959_ETS-directive.pdf | `8c4b7922229bb8b7` | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32023L0959 |
+| CBIC_Chapter-39_Plastics.pdf | `ac30da5f758b09aa` | https://www.cbic.gov.in/ |
+| CBIC_Chapter-40_Rubber.pdf | `b46c5e1c0ce91d05` | https://www.cbic.gov.in/ |
+| CBIC_Chapter-72_Iron-and-steel.pdf | `551bc92319f4778e` | https://www.cbic.gov.in/ |
+| CBIC_Chapter-73_Articles-of-iron-or-steel.pdf | `1c366cf7bcec4567` | https://www.cbic.gov.in/ |
+| CBIC_Chapter-76_Aluminium.pdf | `5b77c6e53203686a` | https://www.cbic.gov.in/ |
+| CBIC_Chapter-83_Miscellaneous-base-metal.pdf | `c14f1431c1a56101` | https://www.cbic.gov.in/ |
+| CBIC_Chapter-84_Machinery.pdf | `dc3ecb9d1858b2b4` | https://www.cbic.gov.in/ |
+| CBIC_Chapter-85_Electrical-machinery.pdf | `1005e1f4049fab9c` | https://www.cbic.gov.in/ |
+| CBIC_Chapter-87_Vehicles.pdf | `dfedd7e68c6f4bc6` | https://www.cbic.gov.in/ |
+| ROSA_KR-PL_87089435_rules-of-origin_capture.pdf | `93cc86e87d2bf8cc` | https://trade.ec.europa.eu/access-to-markets/ |
+| Access2Markets_KR-PL_87089435_full-results.pdf | `0a40dc4f41b81a88` | https://trade.ec.europa.eu/access-to-markets/ |
+| Access2Markets_MX-PL_87089435_full-results.pdf | `16f0a812c338d8bf` | https://trade.ec.europa.eu/access-to-markets/ |
+| ROSA_MX-PL_87089435_rules-of-origin_capture.pdf | `d90fec7ad386b6bd` | https://trade.ec.europa.eu/access-to-markets/ |
+| 관세청 2026 관세율표(2026-02-11).xlsx | `be4450bab5dad09a` | https://www.data.go.kr/ |
+
 ### 화면 모양 수정 (2026-12-23 배포, 값·계산식 변경 없음)
 - 확인 칩(`.src-tag`): 9px 보통 굵기, 연한 녹색·주황, `✓`. 세율보다 눈에 띄지 않게 유지하십시오.
 - CBAM 입력: CN코드·국가·배출계수 3등분. 계산 적용값은 PC 한 줄(할증률 표기 생략), 모바일 3줄.
 - CBAM 비용 표: PC는 열 너비 동일·`벤치마크 차감 00%` 한 줄, 모바일은 연도 열 너비 동일.
-- 남은 검증(미국 301조, EU 기타 특혜, 멕시코 PROSEC 등)은 사용자 지시로 보류. 예약 작업은 꺼 두었습니다.
+- 남은 관세 검증(미국 301조, EU 기타 특혜, 멕시코 PROSEC 등)은 사용자 지시로 보류. 예약 작업은 꺼 두었습니다.
 
 ### 6. AGY에게 문의 (답변 전에는 값을 수정하지 마십시오)
 1. HS코드 27개 × 6개국의 일반관세·특혜관세·세번은 어느 자료에서 가져왔습니까? 항목별 URL·문서명·기준일을 주십시오.
@@ -71,9 +101,6 @@
 4. 미국 추가관세(232·301조, 한미·미-EU 합의 15%)의 근거 문서는 무엇이며, 2026.07 시행 301조는 검토했습니까?
 5. 위 3번 목록의 값은 어떤 근거로 넣었습니까?
 - 답변 형식: `항목 | 화면 값 | 출처 URL | 기준일 | 확인 방법(원문/2차 자료/일반 지식 추정)`. 출처가 없으면 "없음"이라고 쓰고 지어내지 마십시오.
-
-### 다음 수정 때 반영 (화면 값 영향 없음)
-- 한국→폴란드 8708.94 원산지 기준 확인(2026-12-23, 사용자 제공 ROSA 캡처, HS 2007): 다른 호 재료로 제조(CTH) 또는 재료비가 공장도가격의 50% 이하. 화면 표기 "CTH or MC50"과 일치. `tariff_sources.json` PL 설명에 한·멕 원산지 기준 확인을 덧붙일 것.
 
 ## 🔁 정기 조사·업데이트 (사용자 지시, 2026-12-23)
 
