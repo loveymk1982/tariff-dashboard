@@ -1584,6 +1584,8 @@ function srcCheck(imp, exp, hs6, shown, kind){
   if(kind === "pref"){
     const p = v?.pref?.[exp];
     if(p !== undefined){
+      const ag = v.agreements?.[exp] || {};
+      if(!same(p) && Object.values(ag).some(same)) return srcTag("ok", `✔ 원문 확인 · 더 낮은 ${p}% 있음`);
       if(same(p)) return srcTag("ok", "✔ 원문 확인");
       return imp === "US" && shown > p ? srcTag("un", `원문 FTA ${p}% · 추가관세 미검증`) : srcTag("diff", `원문 특혜 ${p}% · 화면과 다름`);
     }
