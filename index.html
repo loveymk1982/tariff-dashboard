@@ -514,7 +514,9 @@ html[data-theme="dark"] .cp-mark{color:#94a3b8}
 .auto-tag{font-size:8.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .trade-flag{display:block;width:max-content;margin:3px auto 0;font-size:9px;font-weight:800;padding:0 6px;border-radius:8px;background:var(--l-bg);color:var(--l-tx);border:1px solid var(--l-bd)}
 .cbam-warn{padding:8px 10px;border-radius:8px;background:var(--c-bg);border:1.5px solid var(--c-bd);color:var(--c-tx);font-size:12px;font-weight:800;line-height:1.45;margin-bottom:8px;word-break:keep-all}
-.ef-box{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;min-height:34px;padding:3px 10px;border-radius:7px;border:1.5px solid #2563eb;background:var(--l-bg);color:var(--ink)}
+.ef-box i{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.ef-box .ef-cap{font-weight:800;color:var(--ink-2);margin-top:2px}
+.ef-box{display:flex;flex-direction:column;gap:0;min-height:34px;padding:3px 10px;border-radius:7px;border:1.5px solid #2563eb;background:var(--l-bg);color:var(--ink)}
 .ef-box b{font-size:17px}
 .ef-box{min-width:0}.ef-box small{font-size:10px;color:var(--muted);word-break:keep-all}
 .ef-line{font-size:11px;color:var(--muted);margin-bottom:8px}
@@ -533,7 +535,7 @@ html[data-theme="dark"] .cbam-basis button{color:#93c5fd;border-color:#93c5fd}
 .basis-tbl th small{display:inline-block;margin-left:4px;font-size:9px;padding:0 5px;border-radius:7px;background:#2563eb;color:#fff}
 .basis-tbl tr.on th,.basis-tbl tr.on td{background:var(--l-bg)}
 .basis-fx{font-size:12.4px;font-weight:800;color:var(--ink);padding:2px 0;word-break:keep-all}
-.cbam-ef td small{display:block;font-size:10px;color:var(--muted)}
+.cbam-ef td small{display:block;font-size:10px;color:var(--muted);white-space:nowrap}
 .cbam-ctrls{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .cbam-ctrls .field{grid-column:span 3;min-width:0}.cbam-ctrls .field.wide{grid-column:span 6}.cbam-ctrls .field.ctry{grid-column:span 2}.cbam-ctrls .field.efv{grid-column:span 4}
 @media (max-width:640px){body:not(.force-landscape) .cbam-ctrls .field{grid-column:span 6}body:not(.force-landscape) .cbam-ctrls .field.wide{grid-column:1/-1}}
@@ -629,6 +631,12 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
 @media (max-width:360px){
   body:not(.force-landscape) table.pool .p-rate{font-size:13px;letter-spacing:-.3px}
 }
+.basis-ex{width:100%;border-collapse:collapse;font-size:11.8px}
+.basis-ex th,.basis-ex td{border:1px solid var(--line-soft);padding:6px 7px;text-align:left;vertical-align:top;color:var(--ink);word-break:keep-all}
+.basis-ex thead th{background:var(--surface-2);font-size:11px}
+.basis-ex tbody th{white-space:nowrap}
+.basis-ex td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+@media (max-width:420px){.basis-ex{font-size:11px}.basis-ex th,.basis-ex td{padding:5px 4px}}
 </style>
 </head>
 <body>
@@ -768,8 +776,8 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
                   </select>
                 </div>
                 <div class="field">
-                  <label for="sim-amt">신고 금액 (과세표준 기준)</label>
-                  <input id="sim-amt" type="number" min="0" step="1000" value="100000">
+                  <label for="sim-amt" id="sim-amt-lb">신고 금액 (USD · 과세표준 기준)</label>
+                  <input id="sim-amt" type="text" inputmode="decimal" autocomplete="off" value="100,000">
                 </div>
                 <div class="field">
                   <label for="sim-cur">입력 통화</label>
@@ -829,7 +837,7 @@ body.force-landscape #cbam-pop .modal-head{padding-top:5px;padding-bottom:5px}
           <div class="table-scroll" id="cbam-codes"></div>
         </div>
         <div class="card">
-          <div class="card-hd"><h2>코드별 배출계수 비교 (tCO₂/t)</h2><span class="chip-note">굵은 값: EU 기본값 · 아래: 할증 적용 후</span></div>
+          <div class="card-hd"><h2>코드별 배출계수 비교 (tCO₂/t)</h2><span class="chip-note">단위 tCO₂/t · 굵은 값: EU 기본값 · 아래: 계산 적용값(할증 후)</span></div>
           <div class="table-scroll" id="cbam-ef"></div>
           <div class="chip-note" style="margin-top:6px">8708 하류제품의 기본값은 확인되지 않아 표에 없습니다.</div>
         </div>
@@ -1848,8 +1856,9 @@ function calcSim(){
   const exp = document.getElementById("sim-exp").value;
   const imp = document.getElementById("sim-imp").value;
   const hs6 = document.getElementById("sim-hs").value;
-  const amt = Math.max(0, parseFloat(document.getElementById("sim-amt").value) || 0);
+  const amt = Math.max(0, parseFloat(document.getElementById("sim-amt").value.replace(/,/g, "")) || 0);
   const cur = document.getElementById("sim-cur").value;
+  document.getElementById("sim-amt-lb").textContent = `신고 금액 (${cur} · 과세표준 기준)`;
   const cond = document.getElementById("sim-cond").value;
   const rates = DATA.fx?.rates || { USD:1, KRW:1350, EUR:0.93, CNY:6.9, MXN:19.9, INR:90 };
 
@@ -1944,7 +1953,7 @@ function commaInput(el){
   while(pos < el.value.length && n < before){ if(el.value[pos] !== ",") n++; pos++; }
   el.setSelectionRange(pos, pos);
 }
-document.getElementById("cbam-ton").addEventListener("input", e => commaInput(e.target));
+["cbam-ton", "sim-amt"].forEach(id => document.getElementById(id).addEventListener("input", e => commaInput(e.target)));
 
 function openCbamPop(){
   if(!CBAM){ switchTab("cbam"); return; }
@@ -1960,7 +1969,7 @@ function openCbamPop(){
      <table class="cbam-tbl"><thead><tr><th>수출국</th>${years.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
     CBAM.exporters.map(ex => `<tr><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b></td>${years.map(y => `<td>${fmtMil(cbamEurPerTon(c, ex, y, cbamPrice().price) * fx)}</td>`).join("")}</tr>`).join("") +
     `</tbody></table>
-     <p style="margin:6px 0 0;font-size:10.8px">소재 1톤 기준 추정 · 인증서 ${esc(cbamPrice().price)}€(자동갱신) · ${numFmt(fx, 1)}원/€ · 기준일 ${esc(CBAM.as_of)}</p></div>`;
+     <p style="margin:6px 0 0;font-size:10.8px">소재 1톤 기준 추정 · 인증서 ${esc(cbamPrice().price)} €/tCO₂(자동갱신) · ${numFmt(fx, 1)}원/€ · 기준일 ${esc(CBAM.as_of)}</p></div>`;
   document.getElementById("cbam-pop").classList.add("open");
   }
 const closeCbamPop = () => document.getElementById("cbam-pop").classList.remove("open");
@@ -1988,7 +1997,9 @@ function drawCbam(){
 
   /* 선택한 CN코드·국가의 배출계수와 기준 시점 */
   const eb = CBAM.ef_basis, chk = DATA.ef_check, sc = document.getElementById("cbam-country").value || CBAM.exporters[0];
-  document.getElementById("cbam-ef-val").innerHTML = `<b>${c.dv[sc].toFixed(3)}</b><small>할증 후 '27 ${(c.dv[sc] * (1 + CBAM.markup["2027"])).toFixed(3)} · '28~ ${(c.dv[sc] * (1 + CBAM.markup["2028"])).toFixed(3)}</small><small>벤치마크 ${cbamBm(c, sc, "2027").toFixed(3)}${typeof c.bm === "object" ? ` ('28~ ${cbamBm(c, sc, "2028").toFixed(3)})` : ""}</small>`;
+  const mk = y => Math.round(CBAM.markup[y] * 100), adj = (ex, y) => (c.dv[ex] * (1 + CBAM.markup[y])).toFixed(3);
+  document.getElementById("cbam-ef-val").innerHTML = `<b>${c.dv[sc].toFixed(3)} <i>tCO₂/t</i></b><small class="ef-cap">계산 적용값</small><small>'27년 (+${mk("2027")}%): ${adj(sc, "2027")} tCO₂/t</small><small>'28년~ (+${mk("2028")}%): ${adj(sc, "2028")} tCO₂/t</small><small>벤치마크: ${cbamBm(c, sc, "2027").toFixed(3)} tCO₂/t${typeof c.bm === "object" ? ` ('28년~ ${cbamBm(c, sc, "2028").toFixed(3)})` : ""}</small>`;
+  drawBasisExample(c, sc, price, fx);
   const st = efStatus();
   document.getElementById("cbam-ef-line").innerHTML = `배출계수 기준: ${esc(eb.law)} (${esc(eb.dated)}) · 개정 확인 ${esc(st.date)}` +
     (st.warn ? ` · <b>⚠ ${esc(st.warn)}</b>` : "");
@@ -1999,11 +2010,11 @@ function drawCbam(){
       <div><b>재질·형태:</b> ${esc(c.material)}</div>
       <div><b>품명:</b> ${esc(c.name_kr)} (${esc(c.name)})</div>
       <div><b>용도:</b> ${esc(c.use)}</div>
-      <div><b>생산경로:</b> ${esc(c.route)} · <b>벤치마크:</b> ${esc(bmTxt)}</div>
+      <div><b>생산경로:</b> ${esc(c.route)} · <b>벤치마크:</b> ${esc(bmTxt)} tCO₂/t</div>
     </div>`;
 
-  document.getElementById("cbam-table").innerHTML = `<table class="cbam-tbl"><thead><tr><th>수출국<small>기본계수 tCO₂/t</small></th>` +
-    years.map(y => `<th>'${y.slice(2)}<small>계수 ${+(CBAM.factors[y] * 100).toFixed(1)}%</small></th>`).join("") + `</tr></thead><tbody>` +
+  document.getElementById("cbam-table").innerHTML = `<table class="cbam-tbl"><thead><tr><th>수출국<small>기본값 tCO₂/t</small></th>` +
+    years.map(y => `<th>'${y.slice(2)}<small>벤치마크<br>차감 ${+(CBAM.factors[y] * 100).toFixed(1)}%</small></th>`).join("") + `</tr></thead><tbody>` +
     CBAM.exporters.map(ex => `<tr class="${ex === sc ? "sel" : ""}"><td>${inlineFlagHtml(ex)} <b>${esc(DATA.countries[ex].name)}</b> (${c.dv[ex].toFixed(3)})</td>` +
       years.map(y => {
         const eur = cbamEurPerTon(c, ex, y, price) * ton;
@@ -2011,7 +2022,7 @@ function drawCbam(){
       }).join("") + `</tr>`).join("") + `</tbody></table>`;
 
   document.getElementById("cbam-foot").textContent =
-    `${numFmt(ton, ton % 1 ? 2 : 0)}톤 기준 · 단위 ${isKrw ? "백만원" : "€"} · '27년은 현행 대상 소재 품목 기준이며 8708 완성 부품은 '28년부터 적용 예정`;
+    `${numFmt(ton, ton % 1 ? 2 : 0)}톤 기준 · 표의 비용 단위 ${isKrw ? "백만원" : "€"}${ton === 1 ? "/t" : "(총액)"} · '27년은 현행 대상 소재 품목 기준이며 8708 완성 부품은 '28년부터 적용 예정`;
   document.querySelectorAll("#cbam-codes tbody tr").forEach((tr, i) => tr.classList.toggle("on", CBAM.codes[i] === c));
 }
 
@@ -2035,12 +2046,31 @@ function efStatus(){
 }
 
 /* 산정 기준: 정의 · 계산식 · 현재 값으로 푼 예시 */
-function basisHtml(cp){
-  const b = CBAM.basis, c = CBAM.codes[0], dv = c.dv.KR, m = CBAM.markup["2027"], f = CBAM.factors["2027"], bm = cbamBm(c, "KR", "2027");
+function basisHtml(){
+  const b = CBAM.basis;
   return `<div class="basis-head">${esc(b.headline)}</div>
     <table class="basis-tbl"><tbody>${b.terms.map(([k, v, on]) => `<tr class="${on ? "on" : ""}"><th>${esc(k)}${on ? "<small>적용</small>" : ""}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
     <h4>계산식</h4>${b.formulas.map(x => `<div class="basis-fx">${esc(x)}</div>`).join("")}
-    <p style="margin:6px 0">예) 한국산 CN ${esc(c.cn)}, 2027년 1톤: max(0, ${dv} × ${1 + m} − ${f} × ${bm}) = ${(dv * (1 + m) - f * bm).toFixed(3)} tCO₂ × ${esc(cp.price)}€ = <b>€${numFmt(cbamEurPerTon(c, "KR", "2027", cp.price), 1)}</b></p>`;
+    <div id="basis-ex"></div>`;
+}
+
+/* 선택한 CN코드·국가·가격·환율로 2027년 1톤 계산을 단계별로 풀어 보여준다 */
+function drawBasisExample(c, ex, price, fx){
+  const box = document.getElementById("basis-ex");
+  if(!box) return;
+  const dv = c.dv[ex], m = CBAM.markup["2027"], f = CBAM.factors["2027"], bm = cbamBm(c, ex, "2027");
+  const adj = dv * (1 + m), free = f * bm, net = Math.max(0, adj - free), eur = net * price, won = eur * fx;
+  const pct = v => +(v * 100).toFixed(1);
+  const rows = [
+    ["① 할증 적용", `${dv.toFixed(3)} × ${(1 + m).toFixed(1)} (+${pct(m)}%)`, `${adj.toFixed(3)} tCO₂/t`],
+    ["② 무상 인정분", `벤치마크 ${bm.toFixed(3)} × ${pct(f)}%`, `${free.toFixed(3)} tCO₂/t`],
+    ["③ 과금 배출량", "① − ② (0보다 작으면 0)", `${net.toFixed(3)} tCO₂/t`],
+    ["④ 비용(€)", `③ × ${numFmt(price, 2)} €/tCO₂`, `${numFmt(eur, 2)} €/t`],
+    ["⑤ 원화", `④ × ${numFmt(fx, 1)} 원/€`, `약 ${numFmt(won, 0)} 원/t<br><b>= ${fmtMil(won)} 백만원/t</b>`]
+  ];
+  box.innerHTML = `<h4>계산 예시: ${esc(DATA.countries[ex].name)}산 CN ${esc(c.cn)}, 2027년 1톤</h4>
+    <table class="basis-ex"><thead><tr><th>단계</th><th>계산</th><th>결과</th></tr></thead><tbody>${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
+    <p style="margin:6px 0 0">벤치마크 차감 비율이 해마다 줄어 빼주는 양이 작아지므로 비용이 오릅니다. 할증은 2028년부터 +${pct(CBAM.markup["2028"])}%입니다.</p>`;
 }
 
 function initCbam(){
@@ -2052,9 +2082,9 @@ function initCbam(){
   document.getElementById("cbam-basis").innerHTML = `<span>산정 기준</span><b>${esc(CBAM.basis.headline)}</b><button type="button" id="basis-btn">정의·계산식 보기</button>`;
   document.getElementById("basis-btn").addEventListener("click", () => document.getElementById("src-bg").classList.add("open"));
   document.getElementById("cbam-ef").innerHTML = `<table class="cbam-tbl cbam-ef"><thead><tr><th>CN코드</th>` +
-    CBAM.exporters.map(ex => `<th>${inlineFlagHtml(ex)} ${esc(DATA.countries[ex].name)}</th>`).join("") + `<th>Column B<small>벤치마크</small></th></tr></thead><tbody>` +
+    CBAM.exporters.map(ex => `<th>${inlineFlagHtml(ex)} ${esc(DATA.countries[ex].name)}</th>`).join("") + `<th>Column B<small>벤치마크 tCO₂/t</small></th></tr></thead><tbody>` +
     CBAM.codes.map(c => `<tr><td><b>${esc(c.cn)}</b> ${matTag(c)}</td>` +
-      CBAM.exporters.map(ex => `<td><b>${c.dv[ex].toFixed(3)}</b><small>'27 ${(c.dv[ex] * (1 + CBAM.markup["2027"])).toFixed(3)}</small><small>'28~ ${(c.dv[ex] * (1 + CBAM.markup["2028"])).toFixed(3)}</small></td>`).join("") +
+      CBAM.exporters.map(ex => `<td><b>${c.dv[ex].toFixed(3)}</b><small>'27(+${Math.round(CBAM.markup["2027"] * 100)}%) ${(c.dv[ex] * (1 + CBAM.markup["2027"])).toFixed(3)}</small><small>'28~(+${Math.round(CBAM.markup["2028"] * 100)}%) ${(c.dv[ex] * (1 + CBAM.markup["2028"])).toFixed(3)}</small></td>`).join("") +
       `<td>${c.bm_by_country ? `<small>1차 1.485</small><small>2차 0.148</small>` : typeof c.bm === "number" ? c.bm.toFixed(3) : `<small>'27 ${c.bm["2027"]}</small><small>'28~ ${c.bm["2028"]}</small>`}</td></tr>`).join("") + `</tbody></table>`;
   document.getElementById("cbam-premise").innerHTML = `⚠ ${esc(CBAM.premise)}<div class="cbam-warn-sub">${esc(CBAM.downstream_note)}</div>`;
   const sel = document.getElementById("cbam-cn");
@@ -2075,8 +2105,8 @@ function initCbam(){
 
   const groups = [...new Set(CBAM.sources.map(s => s.group))];
   document.getElementById("src-body").innerHTML =
-    basisHtml(cp) +
-    `<h4>산식·가정 (${esc(cp.label)} 인증서 가격 ${esc(cp.price)}€, 발표 ${esc(cp.published)})</h4><ul>${CBAM.assumptions.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` +
+    basisHtml() +
+    `<h4>산식·가정 (${esc(cp.label)} 인증서 가격 ${esc(cp.price)} €/tCO₂, 발표 ${esc(cp.published)})</h4><ul>${CBAM.assumptions.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` +
     groups.map(g => `<h4>${esc(g)} 출처</h4><ul>${CBAM.sources.filter(s => s.group === g).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join("")}</ul>`).join("") +
     `<h4>확인 필요</h4><p style="margin:0">${esc(CBAM.unverified)}</p><p>기준일: ${esc(CBAM.as_of)}</p>`;
   drawCbam();
