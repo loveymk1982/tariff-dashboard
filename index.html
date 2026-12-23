@@ -1629,10 +1629,11 @@ function applyMatrixZoom(s){
 function renderMatrix(){
   const exps = ["KR", "US", "MX", "PL", "IN", "CN"];
   const imps = ["US", "PL", "CN", "MX", "IN", "KR"];
+  const rows = exps; // 매트릭스 행 = 열 순서 → "자국"이 대각선에 놓임
   let html = `<div class="mx-zoom-sizer" style="position:relative;overflow:hidden"><div class="mx-zoom-stage"><table class="mx mx-fixed"><colgroup><col class="c-a">${"<col>".repeat(exps.length)}<col class="c-tax"></colgroup><thead><tr><th class="mx-corner">수입국/수출국</th>`;
   exps.forEach(e => html += `<th>${inlineFlagHtml(e)} ${DATA.countries[e].name}</th>`);
   html += `<th>과세표준 / 세번</th></tr></thead><tbody>`;
-  imps.forEach(i => {
+  rows.forEach(i => {
     const imp = DATA.importers[i], c = DATA.countries[i];
     html += `<tr><th>${inlineFlagHtml(i)} ${c.name} <span style="font-size:10px;color:var(--muted)">(${i})</span></th>`;
     exps.forEach(e => {
