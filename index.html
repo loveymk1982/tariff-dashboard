@@ -683,6 +683,10 @@ html[data-theme="dark"] .src-tag.ok{color:#7fbf98;border-color:#2f5540}html[data
 @media (max-width:640px){.cbam-ctrls .field label{font-size:11px;letter-spacing:-.3px}.cbam-ctrls .field label .auto-tag{font-size:8px}}
 body.force-landscape .cbam-ctrls .field label{font-size:10.5px;letter-spacing:-.3px}
 body.force-landscape .cbam-ctrls .field label .auto-tag{font-size:8px}
+/* 시뮬레이터 입력: 제목 길이가 달라도 입력칸 높이를 맞춘다 */
+body.force-landscape #view-sim .form-grid .field{justify-content:flex-end}
+body.force-landscape #view-sim .amt-basis{display:none}
+body.force-landscape #view-sim .form-grid .field input,body.force-landscape #view-sim .form-grid .field select{min-height:33px}
 </style>
 </head>
 <body>
@@ -1937,7 +1941,7 @@ function calcSim(){
   const hs6 = document.getElementById("sim-hs").value;
   const amt = Math.max(0, parseFloat(document.getElementById("sim-amt").value.replace(/,/g, "")) || 0);
   const cur = document.getElementById("sim-cur").value;
-  document.getElementById("sim-amt-lb").textContent = `신고 금액 (${cur} · 과세표준 기준)`;
+  document.getElementById("sim-amt-lb").innerHTML = `신고 금액 (${esc(cur)}<span class="amt-basis"> · 과세표준 기준</span>)`;
   const cond = document.getElementById("sim-cond").value;
   const rates = DATA.fx?.rates || { USD:1, KRW:1350, EUR:0.93, CNY:6.9, MXN:19.9, INR:90 };
 
@@ -2344,7 +2348,8 @@ document.getElementById("theme-btn").addEventListener("click", () => {
    강제 가로 모드의 비지도 탭(매트릭스·시뮬레이터·통상API)에서 손가락 상하/좌우 이동을 정확히 매핑 */
 (function bindRotatedScroll(){
   const mainEl = document.querySelector("main");
-  let active = false, sx = 0, sy = 0, stTop = 0, stLeft = 0, hBox = null;
+  let active = false, sx = 0, sy = 0, stTop = 0, stLeft = 0, stBox = 0, hBox = null;
+  const offTop = el => { let t = 0; for(; el; el = el.offsetParent) t += el.offsetTop; return t; }; // 회전 영향 없는 좌표
 
   mainEl.addEventListener("touchstart", e => {
     if(!document.body.classList.contains("force-landscape")) return;
@@ -2356,6 +2361,7 @@ document.getElementById("theme-btn").addEventListener("click", () => {
     stTop = mainEl.scrollTop;
     hBox = e.target.closest(".matrix-scroll, .table-scroll");
     stLeft = hBox ? hBox.scrollLeft : mainEl.scrollLeft;
+    stBox = hBox ? hBox.scrollTop : 0;
   }, { passive: true });
 
   mainEl.addEventListener("touchmove", e => {
@@ -2365,7 +2371,16 @@ document.getElementById("theme-btn").addEventListener("click", () => {
     if(Math.hypot(dx, dy) < 4) return;
     e.preventDefault();
     // 회전 90deg(시계방향): 회전된 화면 기준 위로 밀기 = 물리 화면 오른쪽(+dx)으로 밀기 -> scrollTop 증가
-    mainEl.scrollTop = stTop + dx;
+    const boxMax = hBox ? hBox.scrollHeight - hBox.clientHeight : 0;
+    if(boxMax > 0){
+      // 아래로: 표를 화면 위에 맞춘 뒤 표 안쪽 → 화면 순. 위로: 표 안쪽 → 화면 순.
+      const lead = dx > 0 ? Math.min(dx, Math.max(0, offTop(hBox) - offTop(mainEl) - stTop)) : 0;
+      const boxTop = Math.min(boxMax, Math.max(0, stBox + dx - lead));
+      hBox.scrollTop = boxTop;
+      // 표가 움직이는 동작에서는 화면을 고정해 국가 제목줄이 잘리지 않게 한다. 끝에서 다시 밀면 화면이 넘어간다.
+      const atEnd = dx > 0 ? stBox >= boxMax - 1 : stBox <= 0;
+      mainEl.scrollTop = stTop + (atEnd ? dx - (boxTop - stBox) : lead);
+    }else mainEl.scrollTop = stTop + dx;
     if(hBox) hBox.scrollLeft = stLeft - dy;
     else mainEl.scrollLeft = stLeft - dy;
   }, { passive: false });
