@@ -1593,7 +1593,7 @@ function srcCheck(imp, exp, hs6, shown, kind){
   }
   if(!v) return srcTag("un", "미검증 추정");
   if(v.mfn === null) return srcTag("diff", `원문 세부세번별 ${esc(v.range)} · 확인 필요`);
-  if(same(v.mfn)) return srcTag("ok", "✔ 원문 확인");
+  if(same(v.mfn)) return srcTag("ok", v.basis ? "✔ 원문 확인(기준세율)" : "✔ 원문 확인");
   return srcTag("diff", kind === "alt" ? `원문 MFN ${v.mfn}% · 화면값 미검증` : `원문 ${v.mfn}% · 화면과 다름`);
 }
 function renderSources(){
