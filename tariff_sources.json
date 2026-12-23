@@ -1,27 +1,26 @@
 {
  "checked": "2026-12-23",
- "scope": "일반관세(MFN) 원문 대조. 추가관세(232·301조 등)와 협정 특혜세율은 표시가 없으면 미검증.",
+ "scope": "일반관세(MFN) 원문 대조. 표시가 없는 추가관세·협정 특혜세율은 일반조사 값으로 더블체크가 필요합니다.",
  "sources": {
   "US": {
    "name": "USITC HTS (일반·Special 세율)",
    "url": "https://hts.usitc.gov/",
-   "note": "data.json에 수집된 REST 조회 결과. KORUS·USMCA 특혜 포함"
+   "note": "USITC 조회 결과(KORUS·USMCA 포함). 232·301조 추가관세는 더블체크 필요"
   },
   "PL": {
-   "name": "EU 결합품목분류(CN) 2026, 규정 (EU) 2025/1926",
-   "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
-   "note": "한국산 8708.94 특혜 0%는 EU-한국 FTA 자료(eeas.europa.eu)로 확인. 그 밖의 협정 특혜세율 미검증",
-   "pref_url": "https://eeas.europa.eu/archives/delegations/south_korea/documents/eu_south_korea/presenter_1-1_tariff_liberalisation_en.pdf"
+   "name": "EU 결합품목분류(CN) 2026 · EU Access2Markets (8708.94.35 특혜)",
+   "url": "https://trade.ec.europa.eu/access-to-markets/en/results?product=87089435&origin=KR&destination=PL",
+   "note": "한국산(D0265/11)·멕시코산(D0415/00) 8708.94 특혜 0% 확인. 그 밖의 특혜세율은 더블체크 필요"
   },
   "MX": {
    "name": "멕시코 LIGIE (2025-12-29 개정본)",
    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf",
-   "note": "PROSEC·협정 특혜세율 미검증"
+   "note": "PROSEC·협정 특혜세율은 더블체크 필요"
   },
   "CN": {
    "name": "중화인민공화국 수출입세칙 2026 (국무원 관세세칙위원회)",
    "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/P020251231607833453633.pdf",
-   "note": "한-중 FTA·RCEP·APTA 협정세율 대조. 잠정(暫定)세율·보복관세 미검증"
+   "note": "한-중 FTA·RCEP·APTA 협정세율 대조. 잠정(暫定)세율·보복관세는 더블체크 필요"
   },
   "KR": {
    "name": "관세청 품목번호별 관세율표 (2026, 2026-02-11 파일)",
@@ -29,9 +28,9 @@
    "note": "기본·WTO양허·FTA·APTA 세율 대조. 2027년 세율 변경분 미반영"
   },
   "IN": {
-   "name": "인도 상공부: 인도-EU 협정 양허표(기준세율) · 한-인도 CEPA 2009 원문",
-   "url": "https://www.commerce.gov.in/files/2026-09/Appendix%202A-2%20(Tariff%20Schedule%20of%20India)_1.pdf",
-   "note": "일반관세는 협상 기준세율(BCD+SWS)이며 현행 고시 재확인 필요. CEPA 특혜는 2009년 양허표 기준. APTA 미검증"
+   "name": "인도 CBIC 관세율표(Customs Tariff) · 2025-26 예산 관세 공문 · 한-인도 CEPA 2009 원문",
+   "url": "https://www.cbic.gov.in/",
+   "note": "일반관세 = 기본관세(BCD) + SWS 10%. 관세율표는 2022·2023년판이며 개별 감면 고시·IGST는 더블체크 필요. CEPA 특혜는 2009년 양허표 기준"
   }
  },
  "rates": {
@@ -258,7 +257,8 @@
     "code": "8708 94 35",
     "mfn": 4.5,
     "pref": {
-     "KR": 0.0
+     "KR": 0.0,
+     "MX": 0.0
     }
    },
    "3907.10": {
@@ -1619,8 +1619,7 @@
     "pref": {
      "KR": 16.5
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "3907.10": {
     "code": "39071000",
@@ -1628,17 +1627,15 @@
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "3908.10": {
     "code": "39081011",
-    "mfn": 5.5,
+    "mfn": 11.0,
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "3923.50": {
     "code": "39235010",
@@ -1646,8 +1643,7 @@
     "pref": {
      "KR": 6.875
     },
-    "cepa": "CEPA SEN (BCD 12.5%의 50% = 6.25% + SWS)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA SEN (BCD 12.5%의 50% = 6.25% + SWS)"
    },
    "3926.90": {
     "code": "39269099",
@@ -1655,8 +1651,7 @@
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "4016.93": {
     "code": "40169390",
@@ -1664,26 +1659,23 @@
     "pref": {
      "KR": 11.0
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "4016.99": {
     "code": "40169990",
-    "mfn": 22.0,
+    "mfn": 11.0,
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-5 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-5 (철폐 완료)"
    },
    "7215.50": {
     "code": "72155010",
-    "mfn": 8.25,
+    "mfn": 16.5,
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "7318.15": {
     "code": "73181500",
@@ -1691,8 +1683,7 @@
     "pref": {
      "KR": 16.5
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "7318.16": {
     "code": "73181600",
@@ -1700,8 +1691,7 @@
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "7318.21": {
     "code": "73182100",
@@ -1709,8 +1699,7 @@
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "7318.22": {
     "code": "73182200",
@@ -1718,15 +1707,13 @@
     "pref": {
      "KR": 6.875
     },
-    "cepa": "CEPA SEN (BCD 12.5%의 50% = 6.25% + SWS)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA SEN (BCD 12.5%의 50% = 6.25% + SWS)"
    },
    "7318.24": {
     "code": "73182400",
     "mfn": 16.5,
     "pref": {},
-    "cepa": "CEPA RED (BCD 1~5%, 정확한 세율은 고시 확인 필요)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA RED (BCD 1~5%, 정확한 세율은 고시 확인 필요)"
    },
    "7318.29": {
     "code": "73182990",
@@ -1734,35 +1721,31 @@
     "pref": {
      "KR": 16.5
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "7320.10": {
     "code": "73201011",
-    "mfn": 11.0,
+    "mfn": 16.5,
     "pref": {
-     "KR": 11.0
+     "KR": 16.5
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "7320.20": {
     "code": "73202000",
-    "mfn": 11.0,
+    "mfn": 16.5,
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-5 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-5 (철폐 완료)"
    },
    "7326.90": {
     "code": "73269099",
-    "mfn": 11.0,
+    "mfn": 16.5,
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-5 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-5 (철폐 완료)"
    },
    "7616.10": {
     "code": "76161000",
@@ -1770,8 +1753,7 @@
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "8302.30": {
     "code": "83023090",
@@ -1779,8 +1761,7 @@
     "pref": {
      "KR": 16.5
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "8308.20": {
     "code": "83082000",
@@ -1788,8 +1769,7 @@
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "8482.10": {
     "code": "84821011",
@@ -1797,8 +1777,7 @@
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "8482.40": {
     "code": "84824000",
@@ -1806,8 +1785,7 @@
     "pref": {
      "KR": 0.0
     },
-    "cepa": "CEPA E-8 (철폐 완료)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA E-8 (철폐 완료)"
    },
    "8483.10": {
     "code": "84831099",
@@ -1815,8 +1793,7 @@
     "pref": {
      "KR": 6.875
     },
-    "cepa": "CEPA SEN (BCD 12.5%의 50% = 6.25% + SWS)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA SEN (BCD 12.5%의 50% = 6.25% + SWS)"
    },
    "8483.30": {
     "code": "84833000",
@@ -1824,8 +1801,7 @@
     "pref": {
      "KR": 8.25
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "8483.90": {
     "code": "84839000",
@@ -1833,24 +1809,21 @@
     "pref": {
      "KR": 8.25
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "8501.10": {
     "code": "85011019",
-    "mfn": 11.0,
+    "mfn": 16.5,
     "pref": {
-     "KR": 11.0
+     "KR": 16.5
     },
-    "cepa": "CEPA EXC (양허 제외)",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "CEPA EXC (양허 제외)"
    },
    "8544.42": {
     "code": "85444299",
-    "mfn": 11.0,
+    "mfn": 16.5,
     "pref": {},
-    "cepa": "한-인도 CEPA 양허 확인 안 됨",
-    "basis": "인도-EU 협정 기준세율"
+    "cepa": "한-인도 CEPA 양허 확인 안 됨"
    }
   }
  }

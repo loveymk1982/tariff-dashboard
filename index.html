@@ -1578,7 +1578,9 @@ function renderModal(){
 let SRC = null;
 const srcRow = (imp, hs6) => SRC?.rates?.[imp]?.[hs6];
 function srcTag(cls, text){ return `<span class="src-tag ${cls}">${text}</span>`; }
-/* kind: "mfn" 일반관세 원문 대조 · "pref" 협정 특혜 · "alt" 특혜 미반영 화면값 */
+/* 표시는 두 가지: 원문 확인 / 일반조사 값(담당자 확인). kind: "mfn" · "pref" · "alt" */
+const TAG_CHECK = "일반조사 값 · 더블체크 필요";
+const US301_NOTE = "미국 수입: 301조 추가관세(2026.07.24 시행, 10~12.5%)는 화면에 반영되어 있지 않습니다. 232조 대상 여부에 따라 달라지니 더블체크하세요.";
 function srcCheck(imp, exp, hs6, shown, kind){
   const v = srcRow(imp, hs6), same = x => Math.abs(x - shown) < 0.001;
   if(kind === "pref"){
@@ -1587,14 +1589,10 @@ function srcCheck(imp, exp, hs6, shown, kind){
       const ag = v.agreements?.[exp] || {};
       if(!same(p) && Object.values(ag).some(same)) return srcTag("ok", `✔ 원문 확인 · 더 낮은 ${p}% 있음`);
       if(same(p)) return srcTag("ok", "✔ 원문 확인");
-      return imp === "US" && shown > p ? srcTag("un", `원문 FTA ${p}% · 추가관세 미검증`) : srcTag("diff", `원문 특혜 ${p}% · 화면과 다름`);
     }
-    return srcTag("un", "미검증 추정");
+    return srcTag("un", TAG_CHECK);
   }
-  if(!v) return srcTag("un", "미검증 추정");
-  if(v.mfn === null) return srcTag("diff", `원문 세부세번별 ${esc(v.range)} · 확인 필요`);
-  if(same(v.mfn)) return srcTag("ok", v.basis ? "✔ 원문 확인(기준세율)" : "✔ 원문 확인");
-  return srcTag("diff", kind === "alt" ? `원문 MFN ${v.mfn}% · 화면값 미검증` : `원문 ${v.mfn}% · 화면과 다름`);
+  return v && v.mfn !== null && same(v.mfn) ? srcTag("ok", "✔ 원문 확인") : srcTag("un", TAG_CHECK);
 }
 function renderSources(){
   if(!SRC) return;
@@ -1602,7 +1600,7 @@ function renderSources(){
   document.getElementById("src-box").innerHTML = `<table class="api-tbl"><thead><tr><th>수입국</th><th>반영한 원문</th><th>8708.94 일반관세</th></tr></thead><tbody>` +
     Object.keys(names).map(k => {
       const o = SRC.sources[k], v = srcRow(k, "8708.94");
-      return `<tr><td><b>${names[k]}</b></td><td>${o ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a><br><span style="color:var(--muted)">${esc(o.note)}</span>` : srcTag("un", "미검증 · 원문 대조 전")}</td><td>${v ? `<b>${v.mfn}%</b><br><span style="color:var(--muted)">${esc(v.code)}</span>` : "-"}</td></tr>`;
+      return `<tr><td><b>${names[k]}</b></td><td>${o ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a><br><span style="color:var(--muted)">${esc(o.note)}</span>` : srcTag("un", TAG_CHECK)}</td><td>${v ? `<b>${v.mfn}%</b><br><span style="color:var(--muted)">${esc(v.code)}</span>` : "-"}</td></tr>`;
     }).join("") + `</tbody></table><div style="font-size:10.5px;color:var(--muted);margin-top:4px">확인일 ${esc(SRC.checked)} · ${esc(SRC.scope)}</div>`;
 }
 
@@ -1650,7 +1648,7 @@ function renderMatrix(){
   });
   html += `</tbody></table></div></div>`;
   const box = document.getElementById("matrix-container");
-  box.innerHTML = `<div class="src-note">⚠ 적용세율에는 원문 검증 전 값(특혜·추가관세)이 포함됩니다. 검증 현황은 통상·API 탭에서 확인하세요.</div>` + html;
+  box.innerHTML = `<div class="src-note">※ 일부 관세율은 일반조사 값입니다. 신고·견적 전 더블체크하세요. 출처는 통상·API 탭에 있습니다.<br>※ ${US301_NOTE}</div>` + html;
   box.querySelectorAll(".mx-cell").forEach(td => td.addEventListener("click", () => openModal(td.getAttribute("data-imp"), td.getAttribute("data-exp"), "fta")));
   requestAnimationFrame(() => applyMatrixZoom(MX_SCALE));
 
@@ -1943,7 +1941,7 @@ function calcSim(){
       <div class="k-lb">① 특혜 반영 관세율 <span class="k-badge">${esc(res.ftaTag)}</span></div>
       <div class="k-vl" style="color:${statusColor(res.status)}">${res.ftaPct}%</div>
       <div class="k-sub">과세표준: ${esc(res.valDisp)} · 세번 ${esc(res.hsCodeDisp)}</div>
-      <div>${srcCheck(imp, exp, hs6, res.ftaPct, "pref")}</div>
+      <div>${srcCheck(imp, exp, hs6, res.ftaPct, "pref")}${imp === "US" ? " " + srcTag("un", "301조 추가관세 별도 더블체크") : ""}</div>
       ${mark("base")}
     </div>
     <div ${pick("alt", "nonfta")}>
