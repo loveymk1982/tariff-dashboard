@@ -1583,7 +1583,10 @@ function srcCheck(imp, exp, hs6, shown, kind){
   const v = srcRow(imp, hs6), same = x => Math.abs(x - shown) < 0.001;
   if(kind === "pref"){
     const p = v?.pref?.[exp];
-    if(p !== undefined) return same(p) ? srcTag("ok", "✔ 원문 확인") : srcTag("diff", `원문 특혜 ${p}% · 화면과 다름`);
+    if(p !== undefined){
+      if(same(p)) return srcTag("ok", "✔ 원문 확인");
+      return imp === "US" && shown > p ? srcTag("un", `원문 FTA ${p}% · 추가관세 미검증`) : srcTag("diff", `원문 특혜 ${p}% · 화면과 다름`);
+    }
     return srcTag("un", "미검증 추정");
   }
   if(!v) return srcTag("un", "미검증 추정");
