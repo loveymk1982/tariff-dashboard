@@ -17,7 +17,14 @@
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => hit(b.getAttribute("data-tab"))));
   btn.hidden = false;
   const notice = $("privacy-note");
-  if(notice) notice.hidden = false;
+  if(notice){
+    notice.hidden = false;
+    // 안내 글자의 실제 폭에 그림 크기를 맞춰, 찌그러짐 없이 한 줄로 줄어들게 함
+    const fit = () => { const svg = notice.querySelector("svg"), w = Math.ceil(svg.querySelector("text").getComputedTextLength()) + 2;
+      if(w > 2){ svg.setAttribute("viewBox", `0 0 ${w} 14`); svg.style.maxWidth = w + "px"; } };
+    fit();
+    if(document.fonts) document.fonts.ready.then(fit);
+  }
 
   /* ----- 서버 호출 ----- */
   let token = sessionStorage.getItem("adm-token") || "";
