@@ -50,7 +50,7 @@ html[data-theme="dark"] #adm-chart .bar{fill:#3987e5}
 /* 회사 색: 1) #F7B230 주색  2) #787B7D 보조. 노랑 위 글자는 진한색(흰 글자는 읽기 어려움) */
 #view-admin{--co:#F7B230;--co2:#787B7D;--co-tint:#fef6e4;--on-co:#1f2023}
 html[data-theme="dark"] #view-admin{--co-tint:#33290f}
-#admin-btn{background:#F7B230;border-color:#F7B230;color:#1f2023}
+#admin-btn{background:#787B7D;border-color:#787B7D;color:#fff}
 #view-admin .card{border-top:3px solid var(--co2)}
 #view-admin .card-hd h2{border-left:4px solid var(--co);padding-left:8px}
 .adm-title{display:flex;justify-content:space-between;align-items:center;background:var(--co2);color:#fff;border-radius:10px;border-bottom:4px solid var(--co);padding:10px 14px;margin-bottom:10px;font-weight:800;font-size:14px}

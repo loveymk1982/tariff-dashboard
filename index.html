@@ -287,7 +287,7 @@ html[data-theme="dark"] .country-poly{stroke:#090f1a}
 .cbam-btn{cursor:pointer}
 .cbam-btn:hover rect{filter:brightness(1.12)}
 .sim-badge{cursor:pointer}
-.sim-badge:hover rect{stroke:#2563eb;stroke-width:2}
+.sim-badge:hover rect{stroke:#787B7D;stroke-width:2}
 .anchor-pulse{animation:pulseRing 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulseRing{
   0%{transform:scale(1);opacity:.65}
@@ -1133,6 +1133,7 @@ function cardFrame(x, y, w, h, title, rightMeta, accentColor){
 }
 
 /* ===== Executive 실제 세계지도 렌더링 ===== */
+const MAP_ACCENT = "#787B7D";   // 지도 상자 윗선·연결선 공통 색 (회사 회색)
 function renderMap(){
   const svg = document.getElementById("tariff-map");
   const imp = DATA.importers;
@@ -1157,10 +1158,10 @@ function renderMap(){
 
   // 1) 미국 (US: 286, 230)
   const usExps = ["KR", "MX", "PL", "IN", "CN"];
-  connectors.push(renderConnector(286, 230, 355, 130, 286, 175, "#2563eb", "U.S", 12, -10, "US"));
+  connectors.push(renderConnector(286, 230, 355, 130, 286, 175, MAP_ACCENT, "U.S", 12, -10, "US"));
   cards.push(`
     <g filter="url(#card-shadow)">
-      ${cardFrame(206, 12, 326, 118, "미국 수입  ·  U.S", "FOB 과세 · Sec.232/301", "#1e40af")}
+      ${cardFrame(206, 12, 326, 118, "미국 수입  ·  U.S", "FOB 과세 · Sec.232/301", MAP_ACCENT)}
       ${renderExecRateRow("US", usExps, 220, 48, 61)}
     </g>
   `);
@@ -1190,17 +1191,17 @@ function renderMap(){
   }).join("");
   cards.push(`
     <g filter="url(#card-shadow)">
-      ${cardFrame(10, 224, 234, 180, "미국 관세 세부 구성", "행 클릭 상세", "#475569")}
+      ${cardFrame(10, 224, 234, 180, "미국 관세 세부 구성", "행 클릭 상세", MAP_ACCENT)}
       ${usRows}
     </g>
   `);
 
   // 2) 폴란드 · EU (PL: 692, 179)
   const plExps = ["KR", "US", "MX", "IN", "CN"];
-  connectors.push(renderConnector(692, 179, 712, 132, 692, 152, "#1d4ed8", "POLAND · EU", 12, -10, "PL"));
+  connectors.push(renderConnector(692, 179, 712, 132, 692, 152, MAP_ACCENT, "POLAND · EU", 12, -10, "PL"));
   cards.push(`
     <g filter="url(#card-shadow)">
-      ${cardFrame(546, 12, 356, 120, "폴란드 · EU 수입  ·  NNP", "CIF · 인도-EU FTA 시 0%", "#1d4ed8")}
+      ${cardFrame(546, 12, 356, 120, "폴란드 · EU 수입  ·  NNP", "CIF · 인도-EU FTA 시 0%", MAP_ACCENT)}
       ${renderExecRateRow("PL", plExps, 558, 50, 56)}
       <g class="cbam-btn" data-goto="cbam">
         <rect x="840" y="48" width="52" height="74" rx="7" fill="${dk ? "#172554" : "#0f234a"}" stroke="#38bdf8" stroke-width="1.2"/>
@@ -1214,30 +1215,30 @@ function renderMap(){
 
   // 3) 중국 (CN: 986, 246)
   const cnExps = ["KR", "US", "MX", "PL", "IN"];
-  connectors.push(renderConnector(986, 246, 1086, 130, 986, 182, "#2563eb", "CHINA", -68, -10, "CN"));
+  connectors.push(renderConnector(986, 246, 1086, 130, 986, 182, MAP_ACCENT, "CHINA", -68, -10, "CN"));
   cards.push(`
     <g filter="url(#card-shadow)">
-      ${cardFrame(916, 12, 352, 118, "중국 수입  ·  NNC", "CIF · MFN 6% (FTA 제외)", "#334155")}
+      ${cardFrame(916, 12, 352, 118, "중국 수입  ·  NNC", "CIF · MFN 6% (FTA 제외)", MAP_ACCENT)}
       ${renderExecRateRow("CN", cnExps, 932, 48, 65)}
     </g>
   `);
 
   // 4) 멕시코 (MX: 275, 295)
   const mxExps = ["KR", "US", "PL", "IN", "CN"];
-  connectors.push(renderConnector(275, 295, 344, 520, 275, 430, "#059669", "MEXICO", 12, -10, "MX"));
+  connectors.push(renderConnector(275, 295, 344, 520, 275, 430, MAP_ACCENT, "MEXICO", 12, -10, "MX"));
   cards.push(`
     <g filter="url(#card-shadow)" transform="translate(0 38)">
-      ${cardFrame(186, 482, 322, 120, "멕시코 수입  ·  NNM", "CIF · PROSEC / IMMEX 0%", "#059669")}
+      ${cardFrame(186, 482, 322, 120, "멕시코 수입  ·  NNM", "CIF · PROSEC / IMMEX 0%", MAP_ACCENT)}
       ${renderExecRateRow("MX", mxExps, 200, 520, 60)}
     </g>
   `);
 
   // 5) 인도 (IN: 898, 303)
   const inExps = ["KR", "US", "MX", "PL", "CN"];
-  connectors.push(renderConnector(898, 303, 718, 464, 898, 412, "#d97706", "INDIA", -64, -10, "IN"));
+  connectors.push(renderConnector(898, 303, 718, 464, 898, 412, MAP_ACCENT, "INDIA", -64, -10, "IN"));
   cards.push(`
     <g filter="url(#card-shadow)">
-      ${cardFrame(522, 464, 372, 176, "인도 수입  ·  NNI", "CIF · 실효 16.5% · '26.12.22", "#c2410c")}
+      ${cardFrame(522, 464, 372, 176, "인도 수입  ·  NNI", "CIF · 실효 16.5% · '26.12.22", MAP_ACCENT)}
       ${renderExecRateRow("IN", inExps, 542, 502, 68)}
       <g class="hub-click" data-imp="IN">
         <rect x="534" y="586" width="348" height="44" rx="6" fill="${dk ? "rgba(234,88,12,.14)" : "#f8fafc"}" stroke="${dk ? "#7c2d12" : "#e2e8f0"}" stroke-width="1"/>
@@ -1250,7 +1251,7 @@ function renderMap(){
 
   // 6) 한국 (KR: 1067, 243) — 우측 하단 정밀 확대 카드
   const krExps = ["US", "MX", "PL", "IN", "CN"];
-  connectors.push(renderConnector(1067, 243, 1170, 340, 1067, 295, "#1e40af", "KR", 10, -10, "KR"));
+  connectors.push(renderConnector(1067, 243, 1170, 340, 1067, 295, MAP_ACCENT, "KR", 10, -10, "KR"));
   const krRows = krExps.map((ex, i) => {
     const r = imp.KR.routes[ex];
     const y = 384 + i * 47.5;
@@ -1270,7 +1271,7 @@ function renderMap(){
   }).join("");
   cards.push(`
     <g filter="url(#card-shadow)">
-      ${cardFrame(908, 340, 362, 300, "한국 수입  ·  NNK", "CIF · 기본 8% · FTA 0% · 중 APTA 4%", "#0f234a")}
+      ${cardFrame(908, 340, 362, 300, "한국 수입  ·  NNK", "CIF · 기본 8% · FTA 0% · 중 APTA 4%", MAP_ACCENT)}
       <rect x="1088" y="378" width="172" height="252" rx="8" fill="${dk ? "#0d1524" : "#f1f5f9"}" stroke="${dk ? "#24344d" : "#dde5f0"}" stroke-width="1"/>
       ${krInsetPath}
       <g class="hub-click" data-imp="KR">
@@ -1287,11 +1288,9 @@ function renderMap(){
   // 좌측 하단 Executive 시뮬레이터 런처 + 카피라이트
   cards.push(`
     <g class="sim-badge" id="map-sim-btn" filter="url(#card-shadow)">
-      <rect x="10" y="568" width="166" height="72" rx="10" fill="${dk ? "#101929" : "#ffffff"}" stroke="${dk ? "#3b82f6" : "#0f234a"}" stroke-width="1.5"/>
-      <rect x="10" y="568" width="5" height="72" rx="2.5" fill="#2563eb"/>
-      <text x="26" y="592" font-size="12.5" font-weight="900" fill="${dk ? "#f1f5f9" : "#0f234a"}">관세 시뮬레이션</text>
-      <text x="26" y="610" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">역내산 충족·미충족 비교</text>
-      <text x="26" y="627" font-size="10" font-weight="800" fill="#2563eb">실시간 환율 계산기 열기 ›</text>
+      ${cardFrame(10, 568, 166, 72, "관세 시뮬레이션", "", MAP_ACCENT)}
+      <text x="22" y="614" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">역내산 충족·미충족 비교</text>
+      <text x="22" y="631" font-size="10" font-weight="800" fill="${dk ? "#e2e8f0" : "#0f172a"}">실시간 환율 계산기 열기 ›</text>
     </g>
     <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK</text>
   `);
