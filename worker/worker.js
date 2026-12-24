@@ -2,7 +2,7 @@
 // 설정: D1 바인딩 이름 DB, 비밀값 ADMIN_PASSWORD(12자 이상). 비밀번호는 이 파일에 적지 않습니다.
 const ORIGIN = "https://loveymk1982.github.io";
 const KEEP_DAYS = 365;           // IP가 들어 있는 기록의 보관 기간 (월별 요약은 IP 없이 계속 보관)
-const VISIT_GAP = 30 * 60e3;     // 30분 안 재접속은 같은 방문
+const VISIT_GAP = 10 * 60e3;     // 10분 안 재접속은 같은 방문
 const SESSION_MS = 60 * 60e3;    // 로그인 유지 1시간
 const LOCK_MS = 15 * 60e3, LOCK_FAILS = 5;
 const PAGES = ["map", "matrix", "sim", "cbam", "info"];

@@ -72,7 +72,7 @@
         <div class="card"><div class="card-hd"><h2>메뉴별 이용 (이번 달)</h2></div><div id="adm-menu"></div></div>
         <div class="card"><div class="card-hd"><h2>관리자 로그인 기록</h2></div><div class="table-scroll" id="adm-logins"></div></div>
       </div>
-      <div class="card adm-set"><b>기준</b><span id="adm-keep"></span><span>30분 안 재접속 = 1회</span><span>한국시간 · 주는 월~일</span><button type="button" id="adm-out">로그아웃</button></div>
+      <div class="card adm-set"><b>기준</b><span id="adm-keep"></span><span>10분 안 재접속 = 1회</span><span>한국시간 · 주는 월~일</span><button type="button" id="adm-out">로그아웃</button></div>
     </div>`;
 
   let S = null, unit = "d";
