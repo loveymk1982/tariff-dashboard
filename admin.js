@@ -46,7 +46,7 @@
       <input id="adm-pw" type="password" placeholder="비밀번호" autocomplete="current-password" aria-label="비밀번호">
       <button type="submit">로그인</button>
       <div id="adm-msg" role="alert"></div>
-      <small>5회 틀리면 15분 잠금 · 1시간 뒤 자동 로그아웃</small>
+      <small>5회 틀리면 15분 잠금 · 12시간 뒤 자동 로그아웃</small>
     </form>
     <div id="adm-main" hidden>
       <div class="adm-title"><span>관리자 · 접속 현황</span><small id="adm-asof"></small></div>
@@ -76,6 +76,7 @@
     </div>`;
 
   let S = null, unit = "d", allLogins = false;
+  let range = null;   // 기간 조회에서 고른 [시작일, 종료일]. 없으면 최근 90일
   const kst = ts => new Date(ts + KST).toISOString();
   const dayOf = ts => kst(ts).slice(0, 10);
   const dayMs = d => Date.parse(d + "T00:00:00Z");
@@ -110,12 +111,28 @@
     const pmEnd = addDays(m, -1), pm = pmEnd.slice(0, 8) + "01";
     const pmSame = addDays(pm, Number(t.slice(8)) - 1);
     const kpi = (l, cur, prev) => `<div class="adm-kpi"><span>${l}</span><b>${cur.n}<i>회</i></b><small>방문자(IP) ${cur.u} · ${prev}</small></div>`;
-    const long = sum(addDays(t, -89), t);
     $("adm-kpis").innerHTML =
       kpi(`오늘 (${md(t).replace("-", "/")})`, sum(t, t), `어제 ${sum(addDays(t, -1), addDays(t, -1)).n}회`) +
       kpi(`이번 주 (${md(w).replace("-", "/")}~)`, sum(w, t), `지난주 같은 기간 ${sum(addDays(w, -7), addDays(t, -7)).n}회`) +
       kpi(`이번 달 (${Number(t.slice(5, 7))}월)`, sum(m, t), `지난달 같은 기간 ${sum(pm, pmSame < pmEnd ? pmSame : pmEnd).n}회`) +
-      kpi("최근 90일", long, `하루 평균 ${Math.round(long.n / 90 * 10) / 10}회`);
+      `<div class="adm-kpi adm-range"><span>기간 조회</span>
+        <label>시작<input type="date" id="adm-from" max="${t}"></label>
+        <label>종료<input type="date" id="adm-to" max="${t}"></label>
+        <div id="adm-range-out" aria-live="polite"></div></div>`;
+    const [a, b] = range || [addDays(t, -89), t];
+    $("adm-from").value = a; $("adm-to").value = b;
+    drawRange();
+  }
+
+  // 방문 횟수는 전체 기간, IP 수는 IP 기록이 남아 있는 기간만 셉니다. 같은 IP는 기간 안에서 1번
+  function drawRange(){
+    const a = $("adm-from").value, b = $("adm-to").value, out = $("adm-range-out");
+    if(!a || !b || a > b){ out.innerHTML = `<small>${a && b ? "시작일이 종료일보다 늦습니다." : "시작일과 종료일을 고르세요."}</small>`; return; }
+    range = [a, b];
+    const r = sum(a, b), days = Math.round((dayMs(b) - dayMs(a)) / DAY) + 1;
+    const cut = addDays(dayOf(S.now - S.keepDays * DAY), 1);
+    const ip = !r.old ? `방문자(IP) ${r.u} · ` : b >= cut ? `방문자(IP) ${r.u} (${cut} 이후분) · ` : "IP 수는 보관 기간이 지남 · ";
+    out.innerHTML = `<b>${r.n}<i>회</i></b><small>${ip}${days}일, 하루 평균 ${Math.round(r.n / days * 10) / 10}회</small>`;
   }
 
   function drawChart(){
@@ -184,7 +201,7 @@
   }
 
   function showLogin(msg){
-    token = ""; S = null; allLogins = false; sessionStorage.removeItem("adm-token");
+    token = ""; S = null; allLogins = false; range = null; sessionStorage.removeItem("adm-token");
     $("adm-login").hidden = false; $("adm-main").hidden = true;
     $("adm-msg").textContent = msg || "";
   }
@@ -215,6 +232,7 @@
   $("adm-out").addEventListener("click", async () => { try{ await call("/logout", {}); }catch(_){} showLogin(); });
   $("adm-seg").addEventListener("click", e => { const u = e.target.dataset.u; if(!u) return; unit = u; [...e.currentTarget.children].forEach(b => b.classList.toggle("on", b === e.target)); drawChart(); });
   $("adm-q").addEventListener("input", drawIps);
+  $("adm-kpis").addEventListener("change", e => { if(e.target.matches("input[type=date]")) drawRange(); });
   $("adm-logins").addEventListener("click", e => { if(e.target.closest(".adm-more")){ allLogins = !allLogins; drawLogins(); } });
   $("adm-ips").addEventListener("click", e => {
     const ip = e.target.dataset.label;

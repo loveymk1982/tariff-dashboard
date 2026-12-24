@@ -37,7 +37,7 @@ html[data-theme="dark"] #adm-chart .bar{fill:#3987e5}
 .adm-set button{margin-left:auto}
 @media (max-width:375px){body:not(.force-landscape) .tab-btn{padding:4.5px 3px}body:not(.force-landscape) .nav-tabs{gap:1px}}
 @media (max-width:640px){
-  .adm-kpis{grid-template-columns:1fr 1fr}
+  .adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .adm-two{grid-template-columns:1fr}
   .adm-tools input{width:110px}
   #adm-ips thead{display:none}
@@ -92,3 +92,6 @@ button.adm-name.none{background:transparent;color:var(--co2);font-weight:500}
 }
 #view-admin .adm-tag{white-space:nowrap}
 .adm-more{display:block;width:100%;margin-top:8px;padding:8px;font:inherit;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.adm-range label{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:10.5px;color:var(--ink-2);white-space:nowrap}
+.adm-range input{flex:1;min-width:0;width:100%;font:inherit;font-size:12px;padding:2px 4px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px}
+.adm-range b{margin-top:6px}
