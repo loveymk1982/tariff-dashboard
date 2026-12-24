@@ -1,7 +1,7 @@
 // 관세 대시보드 접속 통계 서버 (Cloudflare Workers + D1)
 // 설정: D1 바인딩 이름 DB, 비밀값 ADMIN_PASSWORD(12자 이상). 비밀번호는 이 파일에 적지 않습니다.
 const ORIGIN = "https://loveymk1982.github.io";
-const KEEP_DAYS = 90;            // IP가 들어 있는 기록의 보관 기간
+const KEEP_DAYS = 365;           // IP가 들어 있는 기록의 보관 기간 (월별 요약은 IP 없이 계속 보관)
 const VISIT_GAP = 30 * 60e3;     // 30분 안 재접속은 같은 방문
 const SESSION_MS = 60 * 60e3;    // 로그인 유지 1시간
 const LOCK_MS = 15 * 60e3, LOCK_FAILS = 5;
@@ -15,6 +15,7 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS visits_ts ON visits(ts)",
   "CREATE TABLE IF NOT EXISTS daily(day TEXT PRIMARY KEY, n INTEGER)",
   "CREATE TABLE IF NOT EXISTS menu(day TEXT, page TEXT, n INTEGER, PRIMARY KEY(day, page))",
+  "CREATE TABLE IF NOT EXISTS monthly(month TEXT PRIMARY KEY, visits INTEGER, uniq INTEGER)",
   "CREATE TABLE IF NOT EXISTS logins(ts INTEGER, ip TEXT, ok INTEGER)",
   "CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY, exp INTEGER)",
 ];
@@ -29,7 +30,18 @@ const kstDay = ts => new Date(ts + 9 * 3600e3).toISOString().slice(0, 10);
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 const device = ua => /Mobi|Android|iPhone|iPad/i.test(ua) ? "모바일" : "PC";
 
+// 월별 요약(방문 수·방문자 IP 수). 기록이 모두 남아 있는 달만 다시 계산해, 지워진 달의 값은 그대로 둡니다.
+async function summarize(db, now){
+  const [y, m] = kstDay(now - KEEP_DAYS * DAY).split("-").map(Number);
+  const from = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7);
+  await db.batch([
+    db.prepare("UPDATE monthly SET visits = 0, uniq = 0 WHERE month >= ?").bind(from),
+    db.prepare("INSERT INTO monthly(month, visits, uniq) SELECT strftime('%Y-%m', v.ts / 1000 + 32400, 'unixepoch') AS mon, COUNT(*), COUNT(DISTINCT v.ip) FROM visits v JOIN ips i ON i.ip = v.ip WHERE i.excluded = 0 AND strftime('%Y-%m', v.ts / 1000 + 32400, 'unixepoch') >= ? GROUP BY mon ON CONFLICT(month) DO UPDATE SET visits = excluded.visits, uniq = excluded.uniq").bind(from),
+  ]);
+}
+
 async function purge(db, now){
+  await summarize(db, now);   // 삭제하기 전에 요약부터 저장
   const cut = now - KEEP_DAYS * DAY;
   await db.batch([
     db.prepare("DELETE FROM visits WHERE ts < ?").bind(cut),
@@ -82,6 +94,7 @@ async function stats(db, ip){
   const q = async (sql, ...a) => (await db.prepare(sql).bind(...a).all()).results;
   const ips = await q("SELECT * FROM ips ORDER BY last DESC");
   const index = new Map(ips.map((r, i) => [r.ip, i]));
+  await summarize(db, now);
   const visits = (await q("SELECT ts, ip FROM visits WHERE ts >= ? ORDER BY ts", now - KEEP_DAYS * DAY))
     .filter(v => index.has(v.ip)).map(v => [v.ts, index.get(v.ip)]);
   return {
@@ -89,6 +102,7 @@ async function stats(db, ip){
     daily: Object.fromEntries((await q("SELECT day, n FROM daily")).map(r => [r.day, r.n])),
     menu: Object.fromEntries((await q("SELECT page, SUM(n) AS n FROM menu WHERE day >= ? GROUP BY page", kstDay(now).slice(0, 8) + "01")).map(r => [r.page, r.n])),
     logins: await q("SELECT ts, ip, ok FROM logins ORDER BY ts DESC LIMIT 20"),
+    monthly: await q("SELECT month, visits, uniq FROM monthly ORDER BY month DESC"),
   };
 }
 

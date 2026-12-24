@@ -52,6 +52,11 @@
         <details><summary>표로 보기</summary><div class="table-scroll" id="adm-tbl"></div></details>
       </div>
       <div class="card">
+        <div class="card-hd"><h2>월별 요약</h2></div>
+        <p class="adm-help">IP 없이 계속 보관합니다. CSV에도 함께 담깁니다.</p>
+        <div class="table-scroll" id="adm-monthly"></div>
+      </div>
+      <div class="card">
         <div class="card-hd"><h2>접속 IP</h2><div class="adm-tools"><input id="adm-q" placeholder="IP·이름표 검색" aria-label="IP 검색"><button type="button" id="adm-csv">CSV 내려받기</button></div></div>
         <p class="adm-help">'제외'에 체크한 IP는 통계에서 빠집니다. 본인 접속을 빼려면 '지금 이 기기' 줄에 체크하세요.</p>
         <div class="table-scroll" id="adm-ips"></div>
@@ -98,12 +103,12 @@
     const pmEnd = addDays(m, -1), pm = pmEnd.slice(0, 8) + "01";
     const pmSame = addDays(pm, Number(t.slice(8)) - 1);
     const kpi = (l, cur, prev) => `<div class="adm-kpi"><span>${l}</span><b>${cur.n}<i>회</i></b><small>방문자(IP) ${cur.u} · ${prev}</small></div>`;
-    const long = sum(addDays(t, 1 - S.keepDays), t);
+    const long = sum(addDays(t, -89), t);
     $("adm-kpis").innerHTML =
       kpi(`오늘 (${md(t).replace("-", "/")})`, sum(t, t), `어제 ${sum(addDays(t, -1), addDays(t, -1)).n}회`) +
       kpi(`이번 주 (${md(w).replace("-", "/")}~)`, sum(w, t), `지난주 같은 기간 ${sum(addDays(w, -7), addDays(t, -7)).n}회`) +
       kpi(`이번 달 (${Number(t.slice(5, 7))}월)`, sum(m, t), `지난달 같은 기간 ${sum(pm, pmSame < pmEnd ? pmSame : pmEnd).n}회`) +
-      kpi(`최근 ${S.keepDays}일`, long, `하루 평균 ${Math.round(long.n / S.keepDays * 10) / 10}회`);
+      kpi("최근 90일", long, `하루 평균 ${Math.round(long.n / 90 * 10) / 10}회`);
   }
 
   function drawChart(){
@@ -132,11 +137,12 @@
 
   function ipRows(){
     const t = dayOf(S.now), w = monday(t), m = t.slice(0, 8) + "01";
+    const pmEnd = addDays(m, -1), pm = pmEnd.slice(0, 8) + "01";
     const q = $("adm-q").value.trim().toLowerCase();
     return S.ips.map((r, i) => {
       const days = S.visits.filter(v => v[1] === i).map(v => dayOf(v[0]));
       const c = from => days.filter(d => d >= from).length;
-      return {...r, today: c(t), week: c(w), month: c(m), loc: [r.country, r.city].filter(Boolean).join(" · ")};
+      return {...r, today: c(t), week: c(w), month: c(m), prev: days.filter(d => d >= pm && d <= pmEnd).length, loc: [r.country, r.city].filter(Boolean).join(" · ")};
     }).filter(r => !q || (r.ip + " " + r.label).toLowerCase().includes(q))
       .sort((a, b) => a.excluded - b.excluded || b.month - a.month || b.last - a.last);
   }
@@ -156,7 +162,9 @@
     const total = Object.values(S.menu).reduce((a, b) => a + b, 0), max = Math.max(1, ...Object.values(S.menu));
     $("adm-menu").innerHTML = total ? Object.entries(PAGE_NAMES).map(([k, n]) => `<div class="adm-bar"><span>${n}</span><div><i style="width:${(S.menu[k] || 0) / max * 100}%"></i></div><b>${Math.round((S.menu[k] || 0) / total * 100)}%</b></div>`).join("") : `<p class="adm-help">아직 기록이 없습니다.</p>`;
     $("adm-logins").innerHTML = `<table class="adm-t"><thead><tr><th>일시 (KST)</th><th>IP</th><th>결과</th></tr></thead><tbody>${S.logins.map(l => `<tr><td>${when(l.ts)}</td><td>${esc(l.ip)}</td><td class="${l.ok ? "ok" : "bad"}">${l.ok ? "✓ 성공" : "✕ 실패"}</td></tr>`).join("")}</tbody></table>`;
-    $("adm-keep").textContent = `IP 기록 ${S.keepDays}일 보관, 일별 합계는 계속 보관`;
+    const monthly = S.monthly || [];
+    $("adm-monthly").innerHTML = monthly.length ? `<table class="adm-t"><thead><tr><th>월</th><th class="n">방문</th><th class="n">방문자(IP)</th></tr></thead><tbody>${monthly.map(x => `<tr><td>${esc(x.month)}</td><td class="n">${x.visits}</td><td class="n">${x.uniq}</td></tr>`).join("")}</tbody></table>` : `<p class="adm-help">아직 기록이 없습니다.</p>`;
+    $("adm-keep").textContent = `IP 기록 ${S.keepDays === 365 ? "1년" : S.keepDays + "일"} 보관, 일별 합계·월별 요약은 계속 보관`;
     $("adm-asof").textContent = `기준 ${when(S.now).replace("-", "/")} (KST)`;
   }
 
@@ -202,8 +210,9 @@
   $("adm-csv").addEventListener("click", () => {
     // 엑셀 수식으로 해석될 수 있는 첫 글자는 막습니다.
     const q = v => { let s = String(v ?? ""); if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-    const lines = [["IP", "이름표", "오늘", "이번 주", "이번 달", "최초 접속", "최근 접속", "국가·도시", "통신사", "기기", "제외"]]
-      .concat(ipRows().map(r => [r.ip, r.label, r.today, r.week, r.month, dayOf(r.first), when(r.last), r.loc, r.isp, r.dev, r.excluded ? "Y" : ""]));
+    const lines = [["IP", "이름표", "오늘", "이번 주", "이번 달", "지난달", "최초 접속", "최근 접속", "국가·도시", "통신사", "기기", "제외"]]
+      .concat(ipRows().map(r => [r.ip, r.label, r.today, r.week, r.month, r.prev, dayOf(r.first), when(r.last), r.loc, r.isp, r.dev, r.excluded ? "Y" : ""]))
+      .concat([[], ["월별 요약"], ["월", "방문", "방문자(IP)"]], (S.monthly || []).map(x => [x.month, x.visits, x.uniq]));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.map(l => l.map(q).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}));
     a.download = `visit_ip_${dayOf(S.now)}.csv`;
