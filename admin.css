@@ -50,7 +50,6 @@ html[data-theme="dark"] #adm-chart .bar{fill:#3987e5}
 /* 회사 색: 1) #F7B230 주색  2) #787B7D 보조. 노랑 위 글자는 진한색(흰 글자는 읽기 어려움) */
 #view-admin{--co:#F7B230;--co2:#787B7D;--co-tint:#fef6e4;--on-co:#1f2023}
 html[data-theme="dark"] #view-admin{--co-tint:#33290f}
-#admin-btn{background:#787B7D;border-color:#787B7D;color:#fff}
 #view-admin .card{border-top:3px solid var(--co2)}
 #view-admin .card-hd h2{border-left:4px solid var(--co);padding-left:8px}
 .adm-title{display:flex;justify-content:space-between;align-items:center;background:var(--co2);color:#fff;border-radius:10px;border-bottom:4px solid var(--co);padding:10px 14px;margin-bottom:10px;font-weight:800;font-size:14px}
@@ -78,8 +77,7 @@ button.adm-name{font:inherit;font-size:11px;font-weight:700;background:var(--co-
 button.adm-name.none{background:transparent;color:var(--co2);font-weight:500}
 .adm-t tr.off{opacity:.45}
 .adm-t .adm-tag{margin-left:4px}
-#privacy-note{container-type:inline-size;color:var(--muted);text-align:center;padding:3px 0}
-#privacy-note span{display:block;white-space:nowrap;font-size:10px;font-size:min(10px,1.95cqi)}
+#privacy-note{color:var(--muted);padding:3px 8px}
 /* 폭: 시뮬레이터·CBAM과 동일. 긴 IPv6 주소는 줄바꿈해 카드가 넓어지지 않게 함 */
 #view-admin{max-width:1300px;margin:0 auto}
 .adm-two{grid-template-columns:repeat(2,minmax(0,1fr))}
