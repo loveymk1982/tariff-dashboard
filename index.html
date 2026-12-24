@@ -1224,9 +1224,9 @@ function renderMap(){
 
   // 4) 멕시코 (MX: 275, 295)
   const mxExps = ["KR", "US", "PL", "IN", "CN"];
-  connectors.push(renderConnector(275, 295, 344, 482, 275, 412, "#059669", "MEXICO", 12, -10, "MX"));
+  connectors.push(renderConnector(275, 295, 344, 520, 275, 430, "#059669", "MEXICO", 12, -10, "MX"));
   cards.push(`
-    <g filter="url(#card-shadow)">
+    <g filter="url(#card-shadow)" transform="translate(0 38)">
       ${cardFrame(186, 482, 322, 120, "멕시코 수입  ·  NNM", "CIF · PROSEC / IMMEX 0%", "#059669")}
       ${renderExecRateRow("MX", mxExps, 200, 520, 60)}
     </g>
@@ -1287,13 +1287,13 @@ function renderMap(){
   // 좌측 하단 Executive 시뮬레이터 런처 + 카피라이트
   cards.push(`
     <g class="sim-badge" id="map-sim-btn" filter="url(#card-shadow)">
-      <rect x="10" y="560" width="166" height="72" rx="10" fill="${dk ? "#101929" : "#ffffff"}" stroke="${dk ? "#3b82f6" : "#0f234a"}" stroke-width="1.5"/>
-      <rect x="10" y="560" width="5" height="72" rx="2.5" fill="#2563eb"/>
-      <text x="26" y="584" font-size="12.5" font-weight="900" fill="${dk ? "#f1f5f9" : "#0f234a"}">관세 시뮬레이션</text>
-      <text x="26" y="602" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">역내산 충족·미충족 비교</text>
-      <text x="26" y="619" font-size="10" font-weight="800" fill="#2563eb">실시간 환율 계산기 열기 ›</text>
+      <rect x="10" y="568" width="166" height="72" rx="10" fill="${dk ? "#101929" : "#ffffff"}" stroke="${dk ? "#3b82f6" : "#0f234a"}" stroke-width="1.5"/>
+      <rect x="10" y="568" width="5" height="72" rx="2.5" fill="#2563eb"/>
+      <text x="26" y="592" font-size="12.5" font-weight="900" fill="${dk ? "#f1f5f9" : "#0f234a"}">관세 시뮬레이션</text>
+      <text x="26" y="610" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}">역내산 충족·미충족 비교</text>
+      <text x="26" y="627" font-size="10" font-weight="800" fill="#2563eb">실시간 환율 계산기 열기 ›</text>
     </g>
-    <text x="14" y="648" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK</text>
+    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK</text>
   `);
 
   svg.innerHTML = `
