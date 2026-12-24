@@ -19,6 +19,7 @@
 | M13 | 관리자 페이지(접속 기록): `admin.js`·`admin.css`·`worker/`(설정은 `worker/README.md`), 회사 색 #F7B230·#787B7D. 서버 `tariff-stats`(Workers+D1) 연결 | 완료 (2026-12-24 main 배포, 폭 1300px·모바일 넘침 수정 포함). 회사망·휴대폰 로그인 확인됨 |
 | M14 | IP 기록 보관 1년, IP 없는 월별 요약 계속 보관, CSV에 지난달 횟수·월별 요약, 월초 CSV 사내 보관(1년 뒤 삭제). `worker.js`는 Cloudflare에 다시 붙여넣어야 반영 | 완료 (2026-12-24 main 배포). Cloudflare 코드 교체는 사용자 확인 필요 |
 | M15 | 관세 지도 하단 상자 4개(시뮬레이션·멕시코·인도·한국) 밑선 정렬 (SVG y=640) | 완료 (2026-12-24 main 배포) |
+| M16 | 지도 상자 윗선·연결선·잠금 버튼 회사 회색 통일(`MAP_ACCENT`), 시뮬레이션 상자를 같은 틀로, 수집 안내 문구 한 줄 표시 | 완료 (2026-12-24 main 배포) |
 
 `main` 반영(배포) 여부는 git 이력으로 확인하세요. 작업 브랜치: `claude/beautiful-darwin-73qn17`.
 
@@ -58,7 +59,7 @@
 - 사용자 확인 자료: 법인별 실제 수입신고 세번·적용세율·협정 (금액·물량·부품번호는 저장소에 올리지 않음)
 
 ### 5. 작업 정보
-- 배포: `main` = 작업 브랜치 `claude/beautiful-darwin-73qn17`. 직전 main 백업: `backup/20261224-3`
+- 배포: `main` = 작업 브랜치 `claude/beautiful-darwin-73qn17`. 직전 main 백업: `backup/20261224-4`
 - 출처 데이터: `tariff_sources.json` (화면 표시와 통상·API 탭 표가 이 파일을 읽음)
 
 ### 운영 단계 (2026-12-24)
