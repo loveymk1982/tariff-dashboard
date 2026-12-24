@@ -688,6 +688,7 @@ body.force-landscape #view-sim .form-grid .field{justify-content:flex-end}
 body.force-landscape #view-sim .amt-basis{display:none}
 body.force-landscape #view-sim .form-grid .field input,body.force-landscape #view-sim .form-grid .field select{min-height:33px}
 </style>
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
@@ -719,6 +720,7 @@ body.force-landscape #view-sim .form-grid .field input,body.force-landscape #vie
         <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
         <span class="tab-no">5.</span>통상·API
       </button>
+      <button class="icon-btn" id="admin-btn" type="button" title="관리자" aria-label="관리자" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
       <button class="icon-btn" id="theme-btn" type="button" title="라이트/다크 테마 전환">
         <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
@@ -896,6 +898,8 @@ body.force-landscape #view-sim .form-grid .field input,body.force-landscape #vie
     </section>
 
     <!-- 4. 통상·API 정보 뷰 -->
+    <section id="view-admin" class="view-panel"></section>
+
     <section id="view-info" class="view-panel">
       <div class="panel-wrap">
         <div class="info-grid">
@@ -929,6 +933,7 @@ body.force-landscape #view-sim .form-grid .field input,body.force-landscape #vie
         <div class="cp-mark">Copyright © YMK</div>
       </div>
     </section>
+  <div id="privacy-note" hidden>접속 통계를 위해 IP·접속 시각·기기 종류를 수집하며, IP 기록은 90일 뒤 삭제합니다. (저장: Cloudflare)</div>
   </main>
 </div>
 
@@ -2466,5 +2471,7 @@ async function loadData(){
 document.getElementById("rf-btn").addEventListener("click", loadData);
 loadData();
 </script>
+<script>window.ADMIN_API = "";   // Cloudflare Worker 주소를 넣으면 접속 기록·관리자 페이지가 켜집니다</script>
+<script src="admin.js"></script>
 </body>
 </html>

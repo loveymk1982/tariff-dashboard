@@ -1,0 +1,213 @@
+/* 관리자 페이지 · 접속 기록. 서버 주소(ADMIN_API)가 비어 있으면 아무 것도 보이거나 전송되지 않습니다. */
+(function(){
+  // Cloudflare Worker 주소 (예: https://tariff-stats.계정.workers.dev). 연결할 때 채웁니다.
+  const API = (window.ADMIN_API || "").replace(/\/$/, "");
+  const btn = document.getElementById("admin-btn");
+  const view = document.getElementById("view-admin");
+  if(!API || !btn || !view) return;
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+  const DAY = 86400e3, KST = 9 * 3600e3;
+  const PAGE_NAMES = {map: "관세 지도", matrix: "매트릭스", sim: "시뮬레이터", cbam: "CBAM", info: "통상·API"};
+
+  /* ----- 접속 기록 전송: 메뉴 이름만 보냅니다 (입력값은 보내지 않음) ----- */
+  const hit = page => { try{ fetch(API + "/hit", {method: "POST", body: JSON.stringify({page}), keepalive: true}).catch(() => {}); }catch(_){} };
+  hit("map");
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => hit(b.getAttribute("data-tab"))));
+  btn.hidden = false;
+  const notice = $("privacy-note");
+  if(notice) notice.hidden = false;
+
+  /* ----- 서버 호출 ----- */
+  let token = sessionStorage.getItem("adm-token") || "";
+  async function call(path, body){
+    const r = await fetch(API + path, {
+      method: body ? "POST" : "GET",
+      headers: token ? {Authorization: "Bearer " + token} : {},
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await r.json().catch(() => ({}));
+    if(!r.ok) throw Object.assign(new Error(data.error || "서버에 연결할 수 없습니다."), {status: r.status});
+    return data;
+  }
+
+  view.innerHTML = `
+    <form id="adm-login" class="card adm-login">
+      <h2>관리자 로그인</h2>
+      <p>접속 통계는 관리자만 볼 수 있습니다.</p>
+      <input id="adm-pw" type="password" placeholder="비밀번호" autocomplete="current-password" aria-label="비밀번호">
+      <button type="submit">로그인</button>
+      <div id="adm-msg" role="alert"></div>
+      <small>5회 틀리면 15분 잠금 · 1시간 뒤 자동 로그아웃</small>
+    </form>
+    <div id="adm-main" hidden>
+      <div class="adm-title"><span>관리자 · 접속 현황</span><small id="adm-asof"></small></div>
+      <div class="adm-kpis" id="adm-kpis"></div>
+      <div class="card">
+        <div class="card-hd"><h2>접속 추이</h2>
+          <div class="adm-seg" id="adm-seg"><button type="button" data-u="d" class="on">일</button><button type="button" data-u="w">주</button><button type="button" data-u="m">월</button></div>
+        </div>
+        <div id="adm-chart"></div>
+        <details><summary>표로 보기</summary><div class="table-scroll" id="adm-tbl"></div></details>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h2>접속 IP</h2><div class="adm-tools"><input id="adm-q" placeholder="IP·이름표 검색" aria-label="IP 검색"><button type="button" id="adm-csv">CSV 내려받기</button></div></div>
+        <p class="adm-help">'제외'에 체크한 IP는 통계에서 빠집니다. 본인 접속을 빼려면 '지금 이 기기' 줄에 체크하세요.</p>
+        <div class="table-scroll" id="adm-ips"></div>
+      </div>
+      <div class="adm-two">
+        <div class="card"><div class="card-hd"><h2>메뉴별 이용 (이번 달)</h2></div><div id="adm-menu"></div></div>
+        <div class="card"><div class="card-hd"><h2>관리자 로그인 기록</h2></div><div class="table-scroll" id="adm-logins"></div></div>
+      </div>
+      <div class="card adm-set"><b>기준</b><span id="adm-keep"></span><span>30분 안 재접속 = 1회</span><span>한국시간 · 주는 월~일</span><button type="button" id="adm-out">로그아웃</button></div>
+    </div>`;
+
+  let S = null, unit = "d";
+  const kst = ts => new Date(ts + KST).toISOString();
+  const dayOf = ts => kst(ts).slice(0, 10);
+  const dayMs = d => Date.parse(d + "T00:00:00Z");
+  const addDays = (d, n) => new Date(dayMs(d) + n * DAY).toISOString().slice(0, 10);
+  const monday = d => addDays(d, -((new Date(dayMs(d)).getUTCDay() + 6) % 7));
+  const md = d => d.slice(5);
+  const when = ts => kst(ts).slice(5, 16).replace("T", " ");
+
+  /* 기간 합계: 보관 기간 안은 IP별 기록으로, 그보다 오래된 날은 일별 합계로 셉니다. */
+  function sum(from, to){
+    const cut = addDays(dayOf(S.now - S.keepDays * DAY), 1);
+    let n = 0; const ips = new Set();
+    S.visits.forEach(([ts, i]) => { const d = dayOf(ts); if(d >= from && d <= to && d >= cut && !S.ips[i].excluded){ n++; ips.add(i); } });
+    for(const [d, c] of Object.entries(S.daily)) if(d >= from && d <= to && d < cut) n += c;
+    return {n, u: ips.size, old: from < cut};
+  }
+
+  function buckets(u){
+    const today = dayOf(S.now);
+    if(u === "d") return Array.from({length: 30}, (_, i) => { const d = addDays(today, i - 29); return {l: md(d), ...sum(d, d)}; });
+    if(u === "w") return Array.from({length: 12}, (_, i) => { const d = addDays(monday(today), (i - 11) * 7); return {l: md(d) + "~", ...sum(d, addDays(d, 6))}; });
+    const [y, m] = today.split("-").map(Number);
+    return Array.from({length: 12}, (_, i) => {
+      const a = new Date(Date.UTC(y, m - 12 + i, 1)).toISOString().slice(0, 10);
+      const b = new Date(Date.UTC(y, m - 11 + i, 0)).toISOString().slice(0, 10);
+      return {l: Number(a.slice(5, 7)) + "월", ...sum(a, b)};
+    });
+  }
+
+  function drawKpis(){
+    const t = dayOf(S.now), w = monday(t), m = t.slice(0, 8) + "01";
+    const pmEnd = addDays(m, -1), pm = pmEnd.slice(0, 8) + "01";
+    const pmSame = addDays(pm, Number(t.slice(8)) - 1);
+    const kpi = (l, cur, prev) => `<div class="adm-kpi"><span>${l}</span><b>${cur.n}<i>회</i></b><small>방문자(IP) ${cur.u} · ${prev}</small></div>`;
+    const long = sum(addDays(t, 1 - S.keepDays), t);
+    $("adm-kpis").innerHTML =
+      kpi(`오늘 (${md(t).replace("-", "/")})`, sum(t, t), `어제 ${sum(addDays(t, -1), addDays(t, -1)).n}회`) +
+      kpi(`이번 주 (${md(w).replace("-", "/")}~)`, sum(w, t), `지난주 같은 기간 ${sum(addDays(w, -7), addDays(t, -7)).n}회`) +
+      kpi(`이번 달 (${Number(t.slice(5, 7))}월)`, sum(m, t), `지난달 같은 기간 ${sum(pm, pmSame < pmEnd ? pmSame : pmEnd).n}회`) +
+      kpi(`최근 ${S.keepDays}일`, long, `하루 평균 ${Math.round(long.n / S.keepDays * 10) / 10}회`);
+  }
+
+  function drawChart(){
+    const box = $("adm-chart"), d = buckets(unit);
+    const W = Math.max(300, box.clientWidth), H = 190, L = 30, B = 20, T = 16;
+    const max = Math.ceil(Math.max(...d.map(x => x.n), 1) / 4) * 4;
+    const step = (W - L) / d.length, bw = Math.min(46, Math.max(3, step - 2));
+    const y = n => T + (H - T - B) * (1 - n / max), every = Math.ceil(d.length / Math.floor((W - L) / 52));
+    let g = [0, .5, 1].map(f => `<line class="grid" x1="${L}" x2="${W}" y1="${y(max * f)}" y2="${y(max * f)}"/><text x="${L - 5}" y="${y(max * f) + 4}" text-anchor="end">${max * f}</text>`).join("");
+    d.forEach((x, i) => {
+      const cx = L + i * step + step / 2, x0 = cx - bw / 2, h = H - B - y(x.n), r = Math.min(4, h, bw / 2);
+      if(x.n) g += `<path class="bar" d="M${x0},${H - B}v${-(h - r)}q0,${-r} ${r},${-r}h${bw - 2 * r}q${r},0 ${r},${r}v${h - r}z"/>`;
+      if(i === d.length - 1) g += `<text x="${cx}" y="${y(x.n) - 4}" text-anchor="middle">${x.n}</text>`;
+      if((d.length - 1 - i) % every === 0) g += `<text x="${Math.min(cx, W - 18)}" y="${H - 5}" text-anchor="middle">${x.l}</text>`;
+      g += `<rect data-i="${i}" x="${L + i * step}" y="0" width="${step}" height="${H - B}" fill="transparent"/>`;
+    });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="접속 횟수 추이">${g}</svg><div id="adm-tip"></div>`;
+    const tip = $("adm-tip");
+    box.querySelectorAll("rect").forEach(r => {
+      const show = () => { const x = d[r.dataset.i]; tip.style.display = "block"; tip.textContent = `${x.l} · 방문 ${x.n}회` + (x.old ? "" : ` · IP ${x.u}개`); tip.style.left = Math.max(0, Math.min(W - 160, L + r.dataset.i * step)) + "px"; };
+      r.addEventListener("pointerenter", show); r.addEventListener("click", show);
+      r.addEventListener("pointerleave", () => tip.style.display = "none");
+    });
+    $("adm-tbl").innerHTML = `<table class="adm-t"><thead><tr><th>기간</th><th class="n">방문</th><th class="n">IP</th></tr></thead><tbody>${[...d].reverse().map(x => `<tr><td>${x.l}</td><td class="n">${x.n}</td><td class="n">${x.old ? "-" : x.u}</td></tr>`).join("")}</tbody></table>`;
+  }
+
+  function ipRows(){
+    const t = dayOf(S.now), w = monday(t), m = t.slice(0, 8) + "01";
+    const q = $("adm-q").value.trim().toLowerCase();
+    return S.ips.map((r, i) => {
+      const days = S.visits.filter(v => v[1] === i).map(v => dayOf(v[0]));
+      const c = from => days.filter(d => d >= from).length;
+      return {...r, today: c(t), week: c(w), month: c(m), loc: [r.country, r.city].filter(Boolean).join(" · ")};
+    }).filter(r => !q || (r.ip + " " + r.label).toLowerCase().includes(q))
+      .sort((a, b) => a.excluded - b.excluded || b.month - a.month || b.last - a.last);
+  }
+
+  function drawIps(){
+    const cell = (h, v, c = "") => `<td data-h="${h}" class="${c}">${v}</td>`;
+    const rows = ipRows();
+    $("adm-ips").innerHTML = rows.length ? `<table class="adm-t"><thead><tr><th>IP</th><th>이름표 ✎</th><th class="n">오늘</th><th class="n">이번 주</th><th class="n">이번 달</th><th>최초 접속</th><th>최근 접속</th><th>국가·도시</th><th>통신사</th><th>기기</th><th>제외</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.excluded ? "off" : ""}">` +
+      cell("IP", `<b>${esc(r.ip)}</b>${r.ip === S.me ? ' <span class="adm-tag">지금 이 기기</span>' : ""}`) +
+      cell("", `<button type="button" class="adm-name ${r.label ? "" : "none"}" data-label="${esc(r.ip)}">${r.label ? esc(r.label) : "+ 이름표"}</button>`) +
+      cell("오늘", r.today, "n") + cell("이번 주", r.week, "n") + cell("이번 달", r.month, "n") +
+      cell("최초", md(dayOf(r.first))) + cell("최근", when(r.last)) + cell("위치", esc(r.loc)) + cell("통신사", esc(r.isp)) + cell("기기", esc(r.dev)) +
+      cell("제외", `<input type="checkbox" data-ex="${esc(r.ip)}" ${r.excluded ? "checked" : ""} aria-label="통계에서 제외">`) + `</tr>`).join("")}</tbody></table>` : `<p class="adm-help">표시할 기록이 없습니다.</p>`;
+  }
+
+  function drawRest(){
+    const total = Object.values(S.menu).reduce((a, b) => a + b, 0), max = Math.max(1, ...Object.values(S.menu));
+    $("adm-menu").innerHTML = total ? Object.entries(PAGE_NAMES).map(([k, n]) => `<div class="adm-bar"><span>${n}</span><div><i style="width:${(S.menu[k] || 0) / max * 100}%"></i></div><b>${Math.round((S.menu[k] || 0) / total * 100)}%</b></div>`).join("") : `<p class="adm-help">아직 기록이 없습니다.</p>`;
+    $("adm-logins").innerHTML = `<table class="adm-t"><thead><tr><th>일시 (KST)</th><th>IP</th><th>결과</th></tr></thead><tbody>${S.logins.map(l => `<tr><td>${when(l.ts)}</td><td>${esc(l.ip)}</td><td class="${l.ok ? "ok" : "bad"}">${l.ok ? "✓ 성공" : "✕ 실패"}</td></tr>`).join("")}</tbody></table>`;
+    $("adm-keep").textContent = `IP 기록 ${S.keepDays}일 보관, 일별 합계는 계속 보관`;
+    $("adm-asof").textContent = `기준 ${when(S.now).replace("-", "/")} (KST)`;
+  }
+
+  function showLogin(msg){
+    token = ""; S = null; sessionStorage.removeItem("adm-token");
+    $("adm-login").hidden = false; $("adm-main").hidden = true;
+    $("adm-msg").textContent = msg || "";
+  }
+  async function load(){
+    try{
+      S = await call("/stats");
+      $("adm-login").hidden = true; $("adm-main").hidden = false;
+      drawKpis(); drawChart(); drawIps(); drawRest();
+    }catch(e){ showLogin(e.message); }
+  }
+  async function edit(change){
+    try{ await call("/ip", change); await load(); }
+    catch(e){ if(e.status === 401) showLogin(e.message); else alert(e.message); }
+  }
+
+  btn.addEventListener("click", () => { switchTab("admin"); if(token) load(); else showLogin(); });
+  $("adm-login").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("adm-msg").textContent = "확인 중…";
+    try{
+      token = "";
+      token = (await call("/login", {password: $("adm-pw").value})).token;
+      sessionStorage.setItem("adm-token", token);
+      $("adm-pw").value = ""; $("adm-msg").textContent = "";
+      await load();
+    }catch(err){ $("adm-msg").textContent = err.message === "Failed to fetch" ? "서버에 연결할 수 없습니다." : err.message; }
+  });
+  $("adm-out").addEventListener("click", async () => { try{ await call("/logout", {}); }catch(_){} showLogin(); });
+  $("adm-seg").addEventListener("click", e => { const u = e.target.dataset.u; if(!u) return; unit = u; [...e.currentTarget.children].forEach(b => b.classList.toggle("on", b === e.target)); drawChart(); });
+  $("adm-q").addEventListener("input", drawIps);
+  $("adm-ips").addEventListener("click", e => {
+    const ip = e.target.dataset.label;
+    if(!ip) return;
+    const label = prompt(`${ip} 이름표 (30자 이내, 비우면 삭제)`, S.ips.find(r => r.ip === ip)?.label || "");
+    if(label !== null) edit({ip, label});
+  });
+  $("adm-ips").addEventListener("change", e => { const ip = e.target.dataset.ex; if(ip) edit({ip, excluded: e.target.checked}); });
+  $("adm-csv").addEventListener("click", () => {
+    // 엑셀 수식으로 해석될 수 있는 첫 글자는 막습니다.
+    const q = v => { let s = String(v ?? ""); if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+    const lines = [["IP", "이름표", "오늘", "이번 주", "이번 달", "최초 접속", "최근 접속", "국가·도시", "통신사", "기기", "제외"]]
+      .concat(ipRows().map(r => [r.ip, r.label, r.today, r.week, r.month, dayOf(r.first), when(r.last), r.loc, r.isp, r.dev, r.excluded ? "Y" : ""]));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.map(l => l.map(q).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}));
+    a.download = `visit_ip_${dayOf(S.now)}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+})();

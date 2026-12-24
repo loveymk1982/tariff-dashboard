@@ -1,0 +1,81 @@
+/* 관리자 페이지 (회사 색 #F7B230 · #787B7D) */
+#view-admin .card{margin-bottom:12px}
+.adm-login{max-width:340px;margin:40px auto;text-align:center;padding:26px 22px}
+.adm-login p{font-size:12px;color:var(--muted);margin:8px 0 16px}
+.adm-login input,.adm-login>button{width:100%;font:inherit;font-size:14px;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);margin-bottom:8px}
+.adm-login>button{background:var(--brand-2);border-color:var(--brand-2);color:#fff;font-weight:800}
+.adm-login small{font-size:10.5px;color:var(--muted)}
+.adm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.adm-kpi{background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px}
+.adm-kpi span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.adm-kpi b{display:block;font-size:26px;margin:4px 0 2px;color:var(--ink)}
+.adm-kpi b i{font-style:normal;font-size:12px;color:var(--muted);margin-left:3px}
+.adm-kpi small{font-size:11px;color:var(--ink-2)}
+.adm-seg button,.adm-tools button,.adm-set button{font:inherit;font-size:11.5px;font-weight:700;padding:4px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px}
+.adm-seg button.on{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.adm-tools{display:flex;gap:6px}.adm-tools input{font:inherit;font-size:11.5px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+#adm-chart{position:relative}
+#adm-chart svg{display:block;width:100%;height:auto}
+#adm-chart text{fill:var(--muted);font-size:11px}
+#adm-chart .grid{stroke:var(--line-soft)}
+#adm-chart .bar{fill:#2563eb}
+html[data-theme="dark"] #adm-chart .bar{fill:#3987e5}
+#adm-tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:11px;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.adm-t{width:100%;border-collapse:collapse;font-size:12px}
+.adm-t th,.adm-t td{border-bottom:1px solid var(--line-soft);padding:7px 8px;text-align:left;white-space:nowrap}
+.adm-t th{font-size:11px;color:var(--muted)}
+.adm-t td.n,.adm-t th.n{text-align:right;font-variant-numeric:tabular-nums}
+.adm-t .ok{color:var(--ink-2)}.adm-t .bad{color:#dc2626;font-weight:700}
+.adm-name{border:1px solid var(--line);border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700}
+.adm-name.none{border-style:dashed;color:var(--muted);font-weight:500}
+.adm-tag{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.adm-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-bar{display:grid;grid-template-columns:82px 1fr 40px;gap:8px;align-items:center;font-size:12px;margin:8px 0}
+.adm-bar i{display:block;height:10px;border-radius:0 4px 4px 0;background:#2563eb}
+.adm-bar b{text-align:right}
+.adm-set{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px}
+.adm-set button{margin-left:auto}
+@media (max-width:375px){body:not(.force-landscape) .tab-btn{padding:4.5px 3px}body:not(.force-landscape) .nav-tabs{gap:1px}}
+@media (max-width:640px){
+  .adm-kpis{grid-template-columns:1fr 1fr}
+  .adm-two{grid-template-columns:1fr}
+  .adm-tools input{width:110px}
+  #adm-ips thead{display:none}
+  #adm-ips table,#adm-ips tbody{display:block}
+  #adm-ips tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:8px}
+  #adm-ips td{border:0;padding:0;white-space:normal;text-align:left!important}
+  #adm-ips td::before{content:attr(data-h)" ";color:var(--muted);font-size:10.5px}
+}
+
+/* 회사 색: 1) #F7B230 주색  2) #787B7D 보조. 노랑 위 글자는 진한색(흰 글자는 읽기 어려움) */
+#view-admin{--co:#F7B230;--co2:#787B7D;--co-tint:#fef6e4;--on-co:#1f2023}
+html[data-theme="dark"] #view-admin{--co-tint:#33290f}
+#admin-btn{background:#F7B230;border-color:#F7B230;color:#1f2023}
+#view-admin .card{border-top:3px solid var(--co2)}
+#view-admin .card-hd h2{border-left:4px solid var(--co);padding-left:8px}
+.adm-title{display:flex;justify-content:space-between;align-items:center;background:var(--co2);color:#fff;border-radius:10px;border-bottom:4px solid var(--co);padding:10px 14px;margin-bottom:10px;font-weight:800;font-size:14px}
+.adm-title small{font-weight:600;font-size:11px;opacity:.92}
+.adm-kpi{border-top:4px solid var(--co)}
+.adm-kpi:first-child{background:var(--co-tint)}
+.adm-kpi span{color:var(--co2)}
+.adm-login{border-top:5px solid var(--co)!important}
+.adm-login>button{background:var(--co);border-color:var(--co);color:var(--on-co)}
+.adm-login input:focus{outline:2px solid var(--co)}
+.adm-seg button.on{background:var(--co);border-color:var(--co);color:var(--on-co)}
+.adm-tools button,.adm-set button{background:var(--co2);border-color:var(--co2);color:#fff}
+#adm-chart .bar,html[data-theme="dark"] #adm-chart .bar{fill:var(--co)}
+.adm-bar i{background:var(--co)}
+.adm-t thead th{border-bottom:2px solid var(--co2);color:var(--co2)}
+.adm-name{border-color:var(--co);background:var(--co-tint)}
+.adm-name.none{border-color:var(--co2);background:transparent;color:var(--co2)}
+.adm-tag{border-color:var(--co2);color:var(--co2)}
+
+/* 실제 동작용 */
+#admin-btn[hidden],#privacy-note[hidden],#adm-main[hidden],#adm-login[hidden]{display:none}
+#adm-msg{font-size:12px;color:#dc2626;min-height:18px;margin-bottom:4px}
+.adm-help{font-size:11px;color:var(--muted);margin:0 0 8px}
+button.adm-name{font:inherit;font-size:11px;font-weight:700;background:var(--co-tint);color:var(--ink);cursor:pointer}
+button.adm-name.none{background:transparent;color:var(--co2);font-weight:500}
+.adm-t tr.off{opacity:.45}
+.adm-t .adm-tag{margin-left:4px}
+#privacy-note{font-size:10.5px;color:var(--muted);text-align:center;padding:4px 10px}
