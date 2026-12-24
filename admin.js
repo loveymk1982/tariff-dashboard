@@ -75,7 +75,7 @@
       <div class="card adm-set"><b>기준</b><span id="adm-keep"></span><span>10분 안 재접속 = 1회</span><span>한국시간 · 주는 월~일</span><button type="button" id="adm-out">로그아웃</button></div>
     </div>`;
 
-  let S = null, unit = "d";
+  let S = null, unit = "d", allLogins = false;
   const kst = ts => new Date(ts + KST).toISOString();
   const dayOf = ts => kst(ts).slice(0, 10);
   const dayMs = d => Date.parse(d + "T00:00:00Z");
@@ -165,10 +165,18 @@
       cell("제외", `<input type="checkbox" data-ex="${esc(r.ip)}" ${r.excluded ? "checked" : ""} aria-label="통계에서 제외">`) + `</tr>`).join("")}</tbody></table>` : `<p class="adm-help">표시할 기록이 없습니다.</p>`;
   }
 
+  // 최근 3건만 보이고 나머지는 접어 둠. 접힌 기록에 실패가 있으면 버튼에 건수를 표시
+  function drawLogins(){
+    const rows = allLogins ? S.logins : S.logins.slice(0, 3), rest = S.logins.length - 3;
+    const bad = S.logins.slice(3).filter(l => !l.ok).length;
+    $("adm-logins").innerHTML = `<table class="adm-t"><thead><tr><th>일시 (KST)</th><th>IP</th><th>결과</th></tr></thead><tbody>${rows.map(l => `<tr><td>${when(l.ts)}</td><td>${esc(l.ip)}</td><td class="${l.ok ? "ok" : "bad"}">${l.ok ? "✓ 성공" : "✕ 실패"}</td></tr>`).join("")}</tbody></table>` +
+      (rest > 0 ? `<button type="button" class="adm-more" aria-expanded="${allLogins}">${allLogins ? "접기 ▲" : `이전 기록 ${rest}건 열기${bad ? ` (실패 ${bad}건)` : ""} ▼`}</button>` : "");
+  }
+
   function drawRest(){
     const total = Object.values(S.menu).reduce((a, b) => a + b, 0), max = Math.max(1, ...Object.values(S.menu));
     $("adm-menu").innerHTML = total ? Object.entries(PAGE_NAMES).map(([k, n]) => `<div class="adm-bar"><span>${n}</span><div><i style="width:${(S.menu[k] || 0) / max * 100}%"></i></div><b>${Math.round((S.menu[k] || 0) / total * 100)}%</b></div>`).join("") : `<p class="adm-help">아직 기록이 없습니다.</p>`;
-    $("adm-logins").innerHTML = `<table class="adm-t"><thead><tr><th>일시 (KST)</th><th>IP</th><th>결과</th></tr></thead><tbody>${S.logins.map(l => `<tr><td>${when(l.ts)}</td><td>${esc(l.ip)}</td><td class="${l.ok ? "ok" : "bad"}">${l.ok ? "✓ 성공" : "✕ 실패"}</td></tr>`).join("")}</tbody></table>`;
+    drawLogins();
     const monthly = S.monthly || [];
     $("adm-monthly").innerHTML = monthly.length ? `<table class="adm-t"><thead><tr><th>월</th><th class="n">방문</th><th class="n">방문자(IP)</th></tr></thead><tbody>${monthly.map(x => `<tr><td>${esc(x.month)}</td><td class="n">${x.visits}</td><td class="n">${x.uniq}</td></tr>`).join("")}</tbody></table>` : `<p class="adm-help">아직 기록이 없습니다.</p>`;
     $("adm-keep").textContent = `IP 기록 ${S.keepDays === 365 ? "1년" : S.keepDays + "일"} 보관, 일별 합계·월별 요약은 계속 보관`;
@@ -176,7 +184,7 @@
   }
 
   function showLogin(msg){
-    token = ""; S = null; sessionStorage.removeItem("adm-token");
+    token = ""; S = null; allLogins = false; sessionStorage.removeItem("adm-token");
     $("adm-login").hidden = false; $("adm-main").hidden = true;
     $("adm-msg").textContent = msg || "";
   }
@@ -207,6 +215,7 @@
   $("adm-out").addEventListener("click", async () => { try{ await call("/logout", {}); }catch(_){} showLogin(); });
   $("adm-seg").addEventListener("click", e => { const u = e.target.dataset.u; if(!u) return; unit = u; [...e.currentTarget.children].forEach(b => b.classList.toggle("on", b === e.target)); drawChart(); });
   $("adm-q").addEventListener("input", drawIps);
+  $("adm-logins").addEventListener("click", e => { if(e.target.closest(".adm-more")){ allLogins = !allLogins; drawLogins(); } });
   $("adm-ips").addEventListener("click", e => {
     const ip = e.target.dataset.label;
     if(!ip) return;

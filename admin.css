@@ -91,3 +91,4 @@ button.adm-name.none{background:transparent;color:var(--co2);font-weight:500}
   #adm-logins th,#adm-logins td{padding:7px 4px;font-size:11.5px}
 }
 #view-admin .adm-tag{white-space:nowrap}
+.adm-more{display:block;width:100%;margin-top:8px;padding:8px;font:inherit;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;cursor:pointer}
