@@ -713,6 +713,37 @@ body.force-landscape .brand-hs{display:none}
   body:not(.force-landscape) .tab-btn{padding:4.5px 3.5px;letter-spacing:-.4px}
   body:not(.force-landscape) .icon-btn{width:20px}
 }
+/* 언어 칩 = 아이콘 버튼 같은 크기·간격. 휴대폰 세로는 화면 폭에 비례해 줄고 늘며, 가로 전체화면 버튼까지 양쪽 끝선 일치 */
+:root{--tool-w:29px;--tool-g:4px}
+.lang-seg{gap:var(--tool-g)!important}
+.lang-seg button{width:var(--tool-w);height:28px;padding:0!important;border-radius:7px!important;font-size:10px!important;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+body:not(.force-landscape) .icon-btn{width:var(--tool-w)!important;flex-shrink:0}
+@media (orientation: portrait) and (max-width: 840px){
+  :root{--tool-w:clamp(20px,7vw,28px);--tool-g:clamp(2px,1vw,4px)}
+  body:not(.force-landscape) .lang-seg button{height:26px;font-size:clamp(8px,2.3vw,9px)!important}
+  body:not(.force-landscape) .icon-btn{height:26px}
+  body:not(.force-landscape) .nav-tabs{gap:2px!important}
+  body:not(.force-landscape) #theme-btn,body:not(.force-landscape) #rf-btn{margin-left:calc(var(--tool-g) - 2px)}
+  body:not(.force-landscape) .tab-btn{flex-shrink:0;font-size:clamp(8.5px,2.82vw,11.5px)!important;padding:4.5px clamp(2px,1.25vw,9px)!important;letter-spacing:-.3px}
+  body:not(.force-landscape) .brand-title{font-size:clamp(10.5px,3.33vw,13px)!important}
+  body:not(.force-landscape) .brand-mark{font-size:clamp(8px,2.56vw,10px)!important}
+  body:not(.force-landscape) .portrait-banner{padding-left:10px;padding-right:10px}
+  body:not(.force-landscape) .portrait-banner button{width:calc(var(--tool-w) * 3 + var(--tool-g) * 2);flex-shrink:0;padding-left:0;padding-right:0;font-size:clamp(8.5px,2.7vw,10.5px);letter-spacing:-.3px}
+}
+@media (orientation: portrait) and (max-width: 440px){
+  body:not(.force-landscape) .portrait-banner{padding-left:7px;padding-right:7px}
+}
+@media (orientation: portrait) and (max-width: 840px){
+  body:not(.force-landscape) .lang-seg{margin-left:auto}
+  html[lang="ko"] body:not(.force-landscape) .tab-btn{padding-left:clamp(2px,.9vw,9px)!important;padding-right:clamp(2px,.9vw,9px)!important;letter-spacing:-.5px}
+}
+@media (orientation: landscape) and (max-width: 760px){
+  :root{--tool-w:21px;--tool-g:2px}
+  body:not(.force-landscape) .lang-seg button{height:22px;font-size:8.5px!important}
+}
+@media (orientation: landscape) and (max-width: 700px){
+  body:not(.force-landscape) .brand-title{font-size:11px!important;letter-spacing:-.4px}
+}
 </style>
 <link rel="stylesheet" href="admin.css?v=20261224f">
 </head>
