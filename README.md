@@ -1,5 +1,7 @@
 # 글로벌 법인 관세 대시보드 (tariff-dashboard)
 
+> ⛔ **AI·작업자는 시작 전에 [AGENTS.md](AGENTS.md)의 "1순위" 절을 반드시 읽으십시오.**
+
 한국(`NNK`), 멕시코(`NNM`), 인도(`NNI`), 폴란드/EU(`NNP`), 중국(`NNC`) 5개 생산법인과 미국(`US`) 수입 거점 간 관세 정보를 한눈에 조회하고, 클릭 시 FTA·과세표준·원산지 결정기준·세부 HS코드별 관세 정보를 상세 팝업으로 확인하는 **모바일 가로 최적화 대시보드**입니다.
 
 `macro-dashboard`와 동일한 **Zero-Build 정적 HTML + GitHub Actions 자동갱신** 구조로 운영합니다.
