@@ -1224,5 +1224,7 @@ window.I18N_DICT = {
 "협정 발효 전": ["Not yet in force", "协定未生效"],
 "MFN (APTA 제외)": ["MFN (excl. APTA)", "MFN（不含APTA）"],
 "서울 종가": ["Seoul close", "首尔收盘价"],
-"매크로 대시보드 연동": ["linked to Macro Dashboard", "与宏观看板同步"]
+"매크로 대시보드 연동": ["linked to Macro Dashboard", "与宏观看板同步"],
+"일부 값은 더블체크 필요 · 신고·견적 전 확인": ["Double-check some values before filing or quoting", "部分数值需复核 · 申报/报价前请确认"],
+"301조 추가관세 별도 더블체크": ["Double-check Sec.301 duty", "301条款关税另行复核"]
 };
