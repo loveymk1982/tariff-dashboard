@@ -1952,6 +1952,7 @@
           "status": "warn",
           "rvc_summary": "한미 합의 상한 15% (한-미 FTA 원산지: CTSH 또는 RVC 35~55%)",
           "composition": "MFN 포함 총액 상한 (한미 합의)",
+          "short_basis": "한미 합의 상한",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -1986,6 +1987,7 @@
           "status": "cond",
           "rvc_summary": "USMCA 역내산율 충족 시 0% (승용 NC75↑ · 기타 NC50↑) / 미충족 시 27.5%",
           "composition": "USMCA 충족 시 0% / 미충족 시 2.5% + Sec.232 25%",
+          "short_basis": "USMCA 조건부",
           "breakdown": [
             {
               "label": "USMCA 역내산율 충족 시",
@@ -2019,6 +2021,7 @@
           "status": "warn",
           "rvc_summary": "비특혜 원산지(EU산) 판정 시 총 15% 정액 (미-EU 합의)",
           "composition": "총 15% 정액 (미-EU 합의)",
+          "short_basis": "미-EU 합의",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2048,6 +2051,7 @@
           "status": "high",
           "rvc_summary": "FTA 미체결 · 인도산 비특혜 원산지 기준 27.5%",
           "composition": "2.5% + Sec.232 25%",
+          "short_basis": "MFN+232조",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2081,6 +2085,7 @@
           "status": "critical",
           "rvc_summary": "FTA 미체결 · 중국산 232조+301조 누적 52.5%",
           "composition": "2.5% + Sec.232 25% + Sec.301 25%",
+          "short_basis": "MFN+232+301조",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2134,6 +2139,7 @@
           "status": "zero",
           "rvc_summary": "한-EU FTA 역내산율 충족 시 0% (CTH 또는 비원산지 50%↓ = 역내산 50%↑)",
           "composition": "한-EU FTA 특혜 0% (미충족 시 4.5%)",
+          "short_basis": "한-EU FTA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2169,6 +2175,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · EU 기본관세(MFN) 4.5%",
           "composition": "EU 기본관세(MFN) 4.5%",
+          "short_basis": "EU MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2194,6 +2201,7 @@
           "status": "zero",
           "rvc_summary": "EU-멕시코 협정 충족 시 0% (CTH 또는 비원산지 40%↓ = 역내산 60%↑)",
           "composition": "EU-멕시코 글로벌 협정 0% (미충족 시 4.5%)",
+          "short_basis": "EU-멕시코 협정",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2223,6 +2231,7 @@
           "status": "cond",
           "rvc_summary": "EU-인도 FTA(2026.12.16 서명·미발효) 발효 후 단계 철폐 시 4.5% → 0%",
           "composition": "현행 4.5% → 발효 후 5~10년 단계 철폐(0%)",
+          "short_basis": "협정 발효 전",
           "breakdown": [
             {
               "label": "현행 기본세율 (MFN)",
@@ -2258,6 +2267,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · EU 기본관세(MFN) 4.5%",
           "composition": "EU 기본관세(MFN) 4.5%",
+          "short_basis": "EU MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2303,6 +2313,7 @@
           "status": "low",
           "rvc_summary": "한-중 FTA·RCEP 모두 8708.94 양허 제외 → MFN 6.0%",
           "composition": "기본세율 6.0% (한-중 FTA·RCEP 제외)",
+          "short_basis": "MFN (FTA 제외)",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2340,6 +2351,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · 기본세율 6.0% (보복관세 추이 유의)",
           "composition": "기본세율 6.0%",
+          "short_basis": "MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2365,6 +2377,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · 기본세율 6.0%",
           "composition": "기본세율 6.0%",
+          "short_basis": "MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2390,6 +2403,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · 기본세율 6.0%",
           "composition": "기본세율 6.0%",
+          "short_basis": "MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2415,6 +2429,7 @@
           "status": "low",
           "rvc_summary": "APTA 양허 제외 · 기본세율 6.0%",
           "composition": "기본세율 6.0% (APTA 제외)",
+          "short_basis": "MFN (APTA 제외)",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2465,6 +2480,7 @@
           "status": "zero",
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0% (한-멕시코 FTA 미체결)",
           "composition": "0% (PROSEC 자동차부문 / IMMEX 적용)",
+          "short_basis": "PROSEC·IMMEX",
           "breakdown": [
             {
               "label": "실제 적용관세",
@@ -2500,6 +2516,7 @@
           "status": "zero",
           "rvc_summary": "USMCA 역내산율 충족 시 0% (승용 NC75↑ · 기타 NC50↑)",
           "composition": "0% (USMCA / IMMEX)",
+          "short_basis": "USMCA·IMMEX",
           "breakdown": [
             {
               "label": "USMCA 적용관세",
@@ -2525,6 +2542,7 @@
           "status": "zero",
           "rvc_summary": "EU-멕시코 협정 충족 시 0% (CTH 또는 비원산지 40%↓ = 역내산 60%↑)",
           "composition": "0% (EU-멕시코 협정 / PROSEC)",
+          "short_basis": "EU협정·PROSEC",
           "breakdown": [
             {
               "label": "EU-멕시코 협정 적용관세",
@@ -2550,6 +2568,7 @@
           "status": "zero",
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0%",
           "composition": "0% (PROSEC / IMMEX 적용)",
+          "short_basis": "PROSEC·IMMEX",
           "breakdown": [
             {
               "label": "실제 적용관세",
@@ -2581,6 +2600,7 @@
           "status": "zero",
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0% (대중 관세·USMCA 원산지 주의)",
           "composition": "0% (PROSEC / IMMEX 적용)",
+          "short_basis": "PROSEC·IMMEX",
           "breakdown": [
             {
               "label": "실제 적용관세",
@@ -2627,6 +2647,7 @@
           "status": "warn",
           "rvc_summary": "한-인도 CEPA(CTH+BD40)·APTA 모두 8708.94 양허 제외 → 실효 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 18% 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2678,6 +2699,7 @@
           "status": "warn",
           "rvc_summary": "FTA 미발효 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2725,6 +2747,7 @@
           "status": "warn",
           "rvc_summary": "FTA 미체결 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2768,6 +2791,7 @@
           "status": "warn",
           "rvc_summary": "EU-인도 FTA 서명(2026.12.16)·미발효 → 현행 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2815,6 +2839,7 @@
           "status": "warn",
           "rvc_summary": "APTA 양허 제외 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2873,6 +2898,7 @@
           "status": "zero",
           "rvc_summary": "한-미 FTA 역내산율 충족 시 0% (CTSH 또는 BU35 / NC35 / BD55)",
           "composition": "한-미 FTA 특혜 0.0% (미충족 시 8.0%)",
+          "short_basis": "한미 FTA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2902,6 +2928,7 @@
           "status": "mid",
           "rvc_summary": "한-멕시코 FTA 미체결 · 기본세율 8.0%",
           "composition": "기본세율 8.0% (한-멕시코 FTA 미체결)",
+          "short_basis": "MFN (FTA 없음)",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2927,6 +2954,7 @@
           "status": "zero",
           "rvc_summary": "한-EU FTA 역내산율 충족 시 0% (CTH 또는 비원산지 50%↓ = 역내산 50%↑)",
           "composition": "한-EU FTA 특혜 0.0% (미충족 시 8.0%)",
+          "short_basis": "한-EU FTA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2956,6 +2984,7 @@
           "status": "zero",
           "rvc_summary": "한-인도 CEPA 결합기준 충족 시 0% (CTH + 공제법 역내산율 40%↑)",
           "composition": "한-인도 CEPA 특혜 0.0% (미충족 시 8.0%)",
+          "short_basis": "한-인도 CEPA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2985,6 +3014,7 @@
           "status": "low",
           "rvc_summary": "한-중 FTA(BD50: 역내산 50%↑) 5.6% / APTA(역내산 45%↑) 충족 시 4.0%",
           "composition": "한-중 FTA 5.6% (APTA 적용 시 4.0%)",
+          "short_basis": "한-중 FTA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",

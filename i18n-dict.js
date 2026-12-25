@@ -1211,5 +1211,18 @@ window.I18N_DICT = {
 "#차 알루미늄(K) 또는 #차 알루미늄": ["Route # aluminium (K) or route # aluminium", "#次铝(K)或#次铝"],
 "국가별 기본경로 ·": ["country default route ·", "各国默认路径 ·"],
 "#차(K) #": ["route #(K) #", "#次(K) #"],
-"#차(L) # tCO₂/t": ["route #(L) # tCO₂/t", "#次(L) # tCO₂/t"]
+"#차(L) # tCO₂/t": ["route #(L) # tCO₂/t", "#次(L) # tCO₂/t"],
+"목록 보기": ["List view", "列表视图"],
+"지도 보기": ["Map view", "地图视图"],
+"CBAM 비용 요약": ["CBAM cost summary", "CBAM成本摘要"],
+"한미 FTA": ["KORUS FTA", "韩美FTA"],
+"MFN (FTA 없음)": ["MFN (no FTA)", "MFN（无FTA）"],
+"USMCA 조건부": ["USMCA conditional", "USMCA有条件"],
+"MFN+232조": ["MFN + Sec.232", "MFN+232条款"],
+"MFN+232+301조": ["MFN+232+301", "MFN+232+301条款"],
+"EU협정·PROSEC": ["EU pact · PROSEC", "欧盟协定·PROSEC"],
+"협정 발효 전": ["Not yet in force", "协定未生效"],
+"MFN (APTA 제외)": ["MFN (excl. APTA)", "MFN（不含APTA）"],
+"서울 종가": ["Seoul close", "首尔收盘价"],
+"매크로 대시보드 연동": ["linked to Macro Dashboard", "与宏观看板同步"]
 };
