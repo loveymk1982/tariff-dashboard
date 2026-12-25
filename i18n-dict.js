@@ -1226,5 +1226,9 @@ window.I18N_DICT = {
 "서울 종가": ["Seoul close", "首尔收盘价"],
 "매크로 대시보드 연동": ["linked to Macro Dashboard", "与宏观看板同步"],
 "일부 값은 더블체크 필요 · 신고·견적 전 확인": ["Double-check some values before filing or quoting", "部分数值需复核 · 申报/报价前请确认"],
-"301조 추가관세 별도 더블체크": ["Double-check Sec.301 duty", "301条款关税另行复核"]
+"301조 추가관세 별도 더블체크": ["Double-check Sec.301 duty", "301条款关税另行复核"],
+"일부 값 더블체크 필요": ["Double-check values", "部分数值需复核"],
+"원산지 충족 전제": ["Origin met", "满足原产地"],
+"카드": ["Cards", "卡片"],
+"카드 보기": ["Card view", "卡片视图"]
 };
