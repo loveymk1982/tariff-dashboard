@@ -3,7 +3,7 @@
 (function(){
 const DICT = {
   // 상단 메뉴
-  "글로벌 법인 관세 대시보드": ["Tariff Dashboard", "全球法人关税看板"],
+  "글로벌 법인 관세 대시보드": ["Tariff Dashboard", "全球子公司关税看板"],
   "관세 지도": ["Map", "关税地图"], "매트릭스": ["Matrix", "矩阵"], "시뮬레이터": ["Simulator", "模拟器"],
   "통상·API": ["Trade·API", "贸易·API"], "✕ 세로": ["✕ Portrait", "✕ 竖屏"],
   "가로 화면에 최적화된 임원 보고용 대시보드입니다": ["Executive dashboard, best viewed in landscape", "高管汇报看板，建议横屏查看"],
@@ -13,7 +13,7 @@ const DICT = {
   "✓ 역내산율(원산지 기준) 충족 전제": ["✓ Assumes origin (RVC) met", "✓ 以满足原产地(RVC)为前提"],
   "HS 8708.94 (스티어링 컬럼) · 인도·CBAM '26.12.22 / 그 외 '26.07 기준 · 거점/관세율 클릭 시 상세 팝업":
     ["HS 8708.94 (steering column) · India/CBAM as of '26.12.22, others '26.07 · Click a site or rate for details",
-     "HS 8708.94（转向管柱）· 印度/CBAM 截至'26.12.22，其他'26.07 · 点击据点或税率查看详情"],
+     "HS 8708.94（转向管柱）· 印度/CBAM 截至'26.12.22，其他'26.07 · 点击地点或税率查看详情"],
   "0% 특혜": ["0% Pref.", "0% 优惠"], "조건부": ["Conditional", "有条件"],
   // 국가
   "한국": ["Korea", "韩国"], "미국": ["USA", "美国"], "멕시코": ["Mexico", "墨西哥"], "폴란드": ["Poland", "波兰"], "인도": ["India", "印度"], "중국": ["China", "中国"],
@@ -45,9 +45,7 @@ const DICT = {
     ["Visit stats: IP, time, device collected; IPs deleted after 1 year (Cloudflare)", "访问统计收集IP·时间·设备，IP一年后删除（Cloudflare存储）"],
   "축소": ["Zoom out", "缩小"], "확대": ["Zoom in", "放大"], "초기화": ["Reset", "重置"],
 };
-const LANGS = ["ko", "en", "zh"], LABEL = {ko: "KO", en: "EN", zh: "中"};
-let lang = "ko";
-try{ const s = localStorage.getItem("lang"); if(LANGS.includes(s)) lang = s; }catch(_){}
+let lang = "ko";   // 열 때는 항상 한국어. 필요한 사람만 칩을 눌러 바꿉니다(기억하지 않음).
 
 window.T = s => { if(lang === "ko") return s; const e = DICT[String(s).trim()]; return e ? e[lang === "en" ? 0 : 1] : s; };
 
@@ -65,7 +63,7 @@ window.applyLang = () => {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   ["header", ".portrait-banner", ".map-subbar", "#privacy-note"].forEach(s => swap(document.querySelector(s)));
   [["zm-out", "축소"], ["zm-in", "확대"], ["zm-reset", "초기화"]].forEach(([id, ko]) => { const b = document.getElementById(id); if(b) b.title = window.T(ko); });
-  const btn = document.getElementById("lang-btn"); if(btn) btn.textContent = LABEL[lang];
+  document.querySelectorAll("[data-lang]").forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   fitNotice();
 };
 function fitNotice(){
@@ -91,11 +89,11 @@ window.fitMapText = () => {
 };
 
 window.initLang = onChange => {
-  document.getElementById("lang-btn").addEventListener("click", () => {
-    lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
-    try{ localStorage.setItem("lang", lang); }catch(_){}
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    if(lang === b.dataset.lang) return;
+    lang = b.dataset.lang;
     window.applyLang(); onChange();
-  });
+  }));
   window.applyLang();
 };
 })();
