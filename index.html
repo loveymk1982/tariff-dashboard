@@ -961,7 +961,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           </div>
           <div class="matrix-scroll sticky-pool" id="products-container"></div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.2 (R.51)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>
       </div>
     </section>
 
@@ -1023,7 +1023,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             </div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.2 (R.51)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>
       </div>
     </section>
 
@@ -1061,7 +1061,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           <div class="table-scroll" id="cbam-ef"></div>
           <div class="chip-note" style="margin-top:6px">8708 하류제품의 기본값은 확인되지 않아 표에 없습니다.</div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.2 (R.51)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>
       </div>
     </section>
 
@@ -1098,10 +1098,10 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             <div id="extra-api-box" style="margin-top:10px"></div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.2 (R.51)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>
       </div>
     </section>
-  <div id="privacy-note" hidden><svg viewBox="0 0 400 14" width="100%" style="display:block;margin:0 auto;max-width:400px" role="img" aria-label="접속통계용 IP·시각·기기·유입 경로 수집, IP는 1년 뒤 삭제 (Cloudflare 저장)"><text x="0" y="10.5" font-size="10" fill="currentColor">접속통계용 IP·시각·기기·유입 경로 수집, IP는 1년 뒤 삭제 (Cloudflare 저장)</text></svg></div>
+  <div id="privacy-note" hidden><svg viewBox="0 0 400 14" width="100%" style="display:block;margin:0 auto;max-width:400px" role="img" aria-label="접속통계: IP·위치·통신사·기기·시각·유입경로 수집, IP 1년 후 삭제 (Cloudflare)"><text x="0" y="10.5" font-size="10" fill="currentColor">접속통계: IP·위치·통신사·기기·시각·유입경로 수집, IP 1년 후 삭제 (Cloudflare)</text></svg></div>
   </main>
 </div>
 
@@ -1146,7 +1146,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
   </div>
 </div>
 
-<script src="i18n-dict.js?v=20261226b"></script>
+<script src="i18n-dict.js?v=20261226d"></script>
 <script src="i18n.js?v=20261225d"></script>
 <script>
 const ORDER = ["KR", "US", "MX", "PL", "IN", "CN"];
@@ -1315,7 +1315,7 @@ function renderMapList(){
         const st = rateStyle(r.status);
         return `<button type="button" class="ml-chip" data-imp="${code}" data-exp="${ex}"><svg viewBox="0 0 40 27"><use href="#flag-${ex}" width="40" height="27"/></svg><span>${esc(DATA.countries[ex].name)}</span><span class="ml-rate" style="background:${st.bg};color:${st.tx};border-color:${st.bd};${st.dash ? "border-style:dashed" : ""}">${esc(r.short_rate || r.display_rate)}</span>${r.trade_flag ? `<span class="ml-flag">${esc(r.trade_flag.label)}</span>` : ""}</button>`;
       }).join("") + `</div></div>`;
-  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.9.2 (R.51)</span></div>`;
+  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>`;
   box.querySelectorAll("[data-imp]").forEach(el => el.addEventListener("click", () => openModal(el.dataset.imp, el.dataset.exp, "fta")));
   document.getElementById("ml-sim").addEventListener("click", () => switchTab("sim"));
   document.getElementById("ml-cbam").addEventListener("click", openCbamPop);
@@ -1489,7 +1489,7 @@ function renderMap(){
       <text x="22" y="614" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}" data-fit="144">${T("역내산 충족·미충족 비교")}</text>
       <text x="22" y="631" font-size="10" font-weight="800" fill="${dk ? "#e2e8f0" : "#0f172a"}" data-fit="144">${T("실시간 환율 계산기 열기 ›")}</text>
     </g>
-    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.9.2 (R.51)</tspan></text>
+    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.9.3 (R.52)</tspan></text>
   `);
 
   svg.innerHTML = `
