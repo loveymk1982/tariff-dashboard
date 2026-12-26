@@ -59,13 +59,21 @@
         <details><summary>표로 보기</summary><div class="table-scroll" id="adm-tbl"></div></details>
       </div>
       <div class="card">
-        <div class="card-hd"><h2>월별 요약</h2></div>
-        <p class="adm-help">IP 없이 계속 보관합니다. CSV에도 함께 담깁니다.</p>
-        <div class="table-scroll" id="adm-monthly"></div>
+        <div class="card-hd"><h2>이용 분석 (최근 30일)</h2></div>
+        <div class="adm-ana" id="adm-ana"></div>
       </div>
       <div class="card">
         <div class="card-hd"><h2>접속 IP</h2><div class="adm-tools"><input id="adm-q" placeholder="IP·이름표 검색" aria-label="IP 검색"><button type="button" id="adm-csv">CSV 내려받기</button></div></div>
         <p class="adm-help">'제외'에 체크한 IP는 통계에서 빠집니다. 본인 접속을 빼려면 '지금 이 기기' 줄에 체크하세요.</p>
+        <div class="adm-filters">
+          <select id="adm-f-country" aria-label="국가"></select>
+          <select id="adm-f-isp" aria-label="통신사"></select>
+          <select id="adm-f-dev" aria-label="기기"></select>
+          <select id="adm-f-when" aria-label="접속 시점"><option value="">접속 시점 전체</option><option value="today">오늘 접속</option><option value="week">이번 주 접속</option><option value="month">이번 달 접속</option></select>
+          <span class="adm-msort"><select id="adm-sort" aria-label="정렬 기준"></select><button type="button" id="adm-dir" aria-label="정렬 방향"></button></span>
+          <button type="button" id="adm-reset">초기화</button>
+          <small id="adm-count" aria-live="polite"></small>
+        </div>
         <div class="table-scroll" id="adm-ips"></div>
       </div>
       <div class="adm-two">
@@ -76,6 +84,12 @@
     </div>`;
 
   let S = null, unit = "d", allLogins = false;
+  let sortKey = "", sortDir = 1;   // 빈 값이면 기본 순서(제외 아래로 → 이번 달 → 최근 접속)
+  // [키, 제목, 처음 누를 때 방향(1 오름, -1 내림), 열 너비%]
+  const COLS = [["ip", "IP", 1, 19], ["label", "이름표", 1, 9], ["today", "오늘", -1, 5], ["week", "이번 주", -1, 6], ["month", "이번 달", -1, 6],
+    ["first", "최초 접속", -1, 7], ["last", "최근 접속", -1, 10], ["loc", "국가·도시", 1, 11], ["isp", "통신사", 1, 17], ["dev", "기기", 1, 5], ["excluded", "제외", -1, 5]];
+  const COUNTRY = {KR: "한국", CN: "중국", IN: "인도", MX: "멕시코", PL: "폴란드", US: "미국"};
+  const countryName = c => c ? (COUNTRY[c] || c) : "알 수 없음";
   let range = null;   // 기간 조회에서 고른 [시작일, 종료일]. 없으면 최근 90일
   const kst = ts => new Date(ts + KST).toISOString();
   const dayOf = ts => kst(ts).slice(0, 10);
@@ -156,7 +170,7 @@
       r.addEventListener("pointerenter", show); r.addEventListener("click", show);
       r.addEventListener("pointerleave", () => tip.style.display = "none");
     });
-    $("adm-tbl").innerHTML = `<table class="adm-t"><thead><tr><th>기간</th><th class="n">방문</th><th class="n">IP</th></tr></thead><tbody>${[...d].reverse().map(x => `<tr><td>${x.l}</td><td class="n">${x.n}</td><td class="n">${x.old ? "-" : x.u}</td></tr>`).join("")}</tbody></table>`;
+    $("adm-tbl").innerHTML = `<table class="adm-t"><thead><tr><th>기간</th><th class="n">방문</th><th class="n">IP</th></tr></thead><tbody>${(unit === "m" && S.monthly?.length ? S.monthly.map(x => ({l: esc(x.month), n: x.visits, u: x.uniq})) : [...d].reverse()).map(x => `<tr><td>${x.l}</td><td class="n">${x.n}</td><td class="n">${x.old ? "-" : x.u}</td></tr>`).join("")}</tbody></table>`;
   }
 
   function ipRows(){
@@ -167,25 +181,87 @@
       const days = S.visits.filter(v => v[1] === i).map(v => dayOf(v[0]));
       const c = from => days.filter(d => d >= from).length;
       return {...r, today: c(t), week: c(w), month: c(m), prev: days.filter(d => d >= pm && d <= pmEnd).length, loc: [r.country, r.city].filter(Boolean).join(" · ")};
-    }).filter(r => !q || (r.ip + " " + r.label).toLowerCase().includes(q))
-      .sort((a, b) => a.excluded - b.excluded || b.month - a.month || b.last - a.last);
+    }).filter(r => (!q || (r.ip + " " + r.label).toLowerCase().includes(q))
+        && (!$("adm-f-country").value || countryName(r.country) === $("adm-f-country").value)
+        && (!$("adm-f-isp").value || (r.isp || "") === $("adm-f-isp").value)
+        && (!$("adm-f-dev").value || r.dev === $("adm-f-dev").value)
+        && (!$("adm-f-when").value || r[$("adm-f-when").value] > 0))
+      .sort(compare);
+  }
+  function compare(a, b){
+    if(!sortKey) return a.excluded - b.excluded || b.month - a.month || b.last - a.last;
+    const x = a[sortKey], y = b[sortKey];
+    if(typeof x === "number") return (x - y) * sortDir || b.last - a.last;
+    if(!x !== !y) return x ? -1 : 1;   // 빈 값은 방향과 관계없이 아래
+    return String(x || "").localeCompare(String(y || ""), "ko", {numeric: true}) * sortDir || b.last - a.last;
+  }
+  function fillFilters(){
+    const fill = (id, all, values) => { const el = $(id), v = el.value;
+      el.innerHTML = `<option value="">${all}</option>` + [...new Set(values)].filter(Boolean).sort((a, b) => a.localeCompare(b, "ko")).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      el.value = v; if(el.selectedIndex < 0) el.value = ""; };
+    fill("adm-f-country", "국가 전체", S.ips.map(r => countryName(r.country)));
+    fill("adm-f-isp", "통신사 전체", S.ips.map(r => r.isp));
+    fill("adm-f-dev", "기기 전체", S.ips.map(r => r.dev));
+  }
+  // 10행까지만 보이고, 더 있으면 제목 줄을 고정한 채 안에서 스크롤
+  function capIps(){
+    const box = $("adm-ips"), rows = box.querySelectorAll("tbody tr");
+    box.style.maxHeight = "";
+    if(rows.length <= 10 || !box.offsetParent) return;
+    box.style.maxHeight = matchMedia("(max-width:1180px)").matches ? "70vh" : (rows[10].offsetTop + 1) + "px";
   }
 
   function drawIps(){
     const cell = (h, v, c = "") => `<td data-h="${h}" class="${c}">${v}</td>`;
-    const rows = ipRows();
-    $("adm-ips").innerHTML = rows.length ? `<table class="adm-t"><thead><tr><th>IP</th><th>이름표 ✎</th><th class="n">오늘</th><th class="n">이번 주</th><th class="n">이번 달</th><th>최초 접속</th><th>최근 접속</th><th>국가·도시</th><th>통신사</th><th>기기</th><th>제외</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.excluded ? "off" : ""}">` +
-      cell("IP", `<b>${esc(r.ip)}</b>${r.ip === S.me ? ' <span class="adm-tag">지금 이 기기</span>' : ""}`) +
+    const long = v => `<div class="adm-x" title="${esc(v)}">${esc(v)}</div>`;   // 긴 값은 그 칸만 좌우로 밀기
+    const rows = ipRows(), box = $("adm-ips"), top = box.scrollTop;
+    const arrow = k => sortKey === k ? (sortDir > 0 ? " ▲" : " ▼") : "";
+    const num = k => ["today", "week", "month"].includes(k) ? "n" : "";
+    box.innerHTML = rows.length ? `<table class="adm-t adm-ip"><colgroup>${COLS.map(c => `<col style="width:${c[3]}%">`).join("")}</colgroup><thead><tr>${COLS.map(([k, t]) =>
+        `<th class="${num(k)}" aria-sort="${sortKey === k ? (sortDir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${k}">${t}${k === "label" ? " ✎" : ""}${arrow(k)}</button></th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr class="${r.excluded ? "off" : ""}">` +
+      cell("IP", `<div class="adm-ipc">${long(r.ip).replace('class="adm-x"', 'class="adm-x adm-b"')}${r.ip === S.me ? '<span class="adm-tag">지금 이 기기</span>' : ""}</div>`) +
       cell("", `<button type="button" class="adm-name ${r.label ? "" : "none"}" data-label="${esc(r.ip)}">${r.label ? esc(r.label) : "+ 이름표"}</button>`) +
       cell("오늘", r.today, "n") + cell("이번 주", r.week, "n") + cell("이번 달", r.month, "n") +
-      cell("최초", md(dayOf(r.first))) + cell("최근", when(r.last)) + cell("위치", esc(r.loc)) + cell("통신사", esc(r.isp)) + cell("기기", esc(r.dev)) +
+      cell("최초", md(dayOf(r.first))) + cell("최근", when(r.last)) + cell("위치", long(r.loc)) + cell("통신사", long(r.isp)) + cell("기기", esc(r.dev)) +
       cell("제외", `<input type="checkbox" data-ex="${esc(r.ip)}" ${r.excluded ? "checked" : ""} aria-label="통계에서 제외">`) + `</tr>`).join("")}</tbody></table>` : `<p class="adm-help">표시할 기록이 없습니다.</p>`;
+    $("adm-count").textContent = `${rows.length}건 표시 / 전체 ${S.ips.length}건`;
+    $("adm-sort").innerHTML = `<option value="">기본 순서</option>` + COLS.map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
+    $("adm-sort").value = sortKey;
+    $("adm-dir").textContent = sortDir > 0 ? "▲" : "▼";
+    $("adm-dir").disabled = !sortKey;
+    capIps();
+    box.scrollTop = top;
   }
 
-  // 최근 3건만 보이고 나머지는 접어 둠. 접힌 기록에 실패가 있으면 버튼에 건수를 표시
+  /* 최근 30일 이용 분석 (제외 IP는 뺌) */
+  function drawAnalysis(){
+    const from = addDays(dayOf(S.now), -29);
+    const v = S.visits.filter(([ts, i]) => !S.ips[i].excluded && dayOf(ts) >= from);
+    if(!v.length){ $("adm-ana").innerHTML = `<p class="adm-help">아직 기록이 없습니다.</p>`; return; }
+    const per = new Map(); v.forEach(([, i]) => per.set(i, (per.get(i) || 0) + 1));
+    const again = [...per.values()].filter(n => n > 1).length;
+    const share = key => { const m = new Map(); v.forEach(([, i]) => { const k = key(S.ips[i]); m.set(k, (m.get(k) || 0) + 1); });
+      return [...m].sort((a, b) => b[1] - a[1]); };
+    const bars = list => { const max = Math.max(...list.map(x => x[1])); return list.map(([k, n]) =>
+      `<div class="adm-bar"><span>${esc(k)}</span><div><i style="width:${n / max * 100}%"></i></div><b>${Math.round(n / v.length * 100)}%</b></div>`).join(""); };
+    const countries = share(r => countryName(r.country));
+    if(countries.length > 6) countries.splice(5, countries.length - 5, ["그 외", countries.slice(5).reduce((a, x) => a + x[1], 0)]);
+    const days = ["월", "화", "수", "목", "금", "토", "일"];
+    const heat = days.map(() => Array(8).fill(0));
+    v.forEach(([ts]) => { const d = new Date(ts + KST); heat[(d.getUTCDay() + 6) % 7][Math.floor(d.getUTCHours() / 3)]++; });
+    const hmax = Math.max(...heat.flat());
+    $("adm-ana").innerHTML =
+      `<div><h3>재방문</h3><div class="adm-big">${Math.round(again / per.size * 100)}<i>%</i></div><p class="adm-help">방문자(IP) ${per.size} 중 2회 이상 ${again}<br>1인당 평균 ${Math.round(v.length / per.size * 10) / 10}회<br>휴대폰은 IP가 바뀌면 다른 사람으로 셉니다.</p></div>` +
+      `<div><h3>국가별 방문</h3>${bars(countries)}</div>` +
+      `<div><h3>기기별 방문</h3>${bars(share(r => r.dev || "알 수 없음"))}</div>` +
+      `<div><h3>요일·시간대 (KST)</h3><table class="adm-heat"><thead><tr><th></th>${[0, 3, 6, 9, 12, 15, 18, 21].map(h => `<th>${h}시</th>`).join("")}</tr></thead><tbody>${heat.map((row, d) =>
+        `<tr><th>${days[d]}</th>${row.map((n, i) => `<td style="--a:${n ? Math.round(15 + n / hmax * 85) : 0}%" title="${days[d]} ${i * 3}~${i * 3 + 3}시 ${n}회">${n || ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  // 최근 2건만 보이고 나머지는 접어 둠. 접힌 기록에 실패가 있으면 버튼에 건수를 표시
   function drawLogins(){
-    const rows = allLogins ? S.logins : S.logins.slice(0, 3), rest = S.logins.length - 3;
-    const bad = S.logins.slice(3).filter(l => !l.ok).length;
+    const rows = allLogins ? S.logins : S.logins.slice(0, 2), rest = S.logins.length - 2;
+    const bad = S.logins.slice(2).filter(l => !l.ok).length;
     $("adm-logins").innerHTML = `<table class="adm-t"><thead><tr><th>일시 (KST)</th><th>IP</th><th>결과</th></tr></thead><tbody>${rows.map(l => `<tr><td>${when(l.ts)}</td><td>${esc(l.ip)}</td><td class="${l.ok ? "ok" : "bad"}">${l.ok ? "✓ 성공" : "✕ 실패"}</td></tr>`).join("")}</tbody></table>` +
       (rest > 0 ? `<button type="button" class="adm-more" aria-expanded="${allLogins}">${allLogins ? "접기 ▲" : `이전 기록 ${rest}건 열기${bad ? ` (실패 ${bad}건)` : ""} ▼`}</button>` : "");
   }
@@ -194,8 +270,6 @@
     const total = Object.values(S.menu).reduce((a, b) => a + b, 0), max = Math.max(1, ...Object.values(S.menu));
     $("adm-menu").innerHTML = total ? Object.entries(PAGE_NAMES).map(([k, n]) => `<div class="adm-bar"><span>${n}</span><div><i style="width:${(S.menu[k] || 0) / max * 100}%"></i></div><b>${Math.round((S.menu[k] || 0) / total * 100)}%</b></div>`).join("") : `<p class="adm-help">아직 기록이 없습니다.</p>`;
     drawLogins();
-    const monthly = S.monthly || [];
-    $("adm-monthly").innerHTML = monthly.length ? `<table class="adm-t"><thead><tr><th>월</th><th class="n">방문</th><th class="n">방문자(IP)</th></tr></thead><tbody>${monthly.map(x => `<tr><td>${esc(x.month)}</td><td class="n">${x.visits}</td><td class="n">${x.uniq}</td></tr>`).join("")}</tbody></table>` : `<p class="adm-help">아직 기록이 없습니다.</p>`;
     $("adm-keep").textContent = `IP 기록 ${S.keepDays === 365 ? "1년" : S.keepDays + "일"} 보관, 일별 합계·월별 요약은 계속 보관`;
     $("adm-asof").textContent = `기준 ${when(S.now).replace("-", "/")} (KST)`;
   }
@@ -209,7 +283,7 @@
     try{
       S = await call("/stats");
       $("adm-login").hidden = true; $("adm-main").hidden = false;
-      drawKpis(); drawChart(); drawIps(); drawRest();
+      drawKpis(); drawChart(); drawAnalysis(); fillFilters(); drawIps(); drawRest();
     }catch(e){ showLogin(e.message); }
   }
   async function edit(change){
@@ -232,9 +306,16 @@
   $("adm-out").addEventListener("click", async () => { try{ await call("/logout", {}); }catch(_){} showLogin(); });
   $("adm-seg").addEventListener("click", e => { const u = e.target.dataset.u; if(!u) return; unit = u; [...e.currentTarget.children].forEach(b => b.classList.toggle("on", b === e.target)); drawChart(); });
   $("adm-q").addEventListener("input", drawIps);
+  ["adm-f-country", "adm-f-isp", "adm-f-dev", "adm-f-when"].forEach(id => $(id).addEventListener("change", drawIps));
+  $("adm-sort").addEventListener("change", e => { sortKey = e.target.value; sortDir = COLS.find(c => c[0] === sortKey)?.[2] || 1; drawIps(); });
+  $("adm-dir").addEventListener("click", () => { sortDir = -sortDir; drawIps(); });
+  $("adm-reset").addEventListener("click", () => { ["adm-q", "adm-f-country", "adm-f-isp", "adm-f-dev", "adm-f-when"].forEach(id => $(id).value = ""); sortKey = ""; sortDir = 1; drawIps(); });
+  window.addEventListener("resize", () => { if(S) capIps(); });
   $("adm-kpis").addEventListener("change", e => { if(e.target.matches("input[type=date]")) drawRange(); });
   $("adm-logins").addEventListener("click", e => { if(e.target.closest(".adm-more")){ allLogins = !allLogins; drawLogins(); } });
   $("adm-ips").addEventListener("click", e => {
+    const k = e.target.dataset.sort;
+    if(k){ sortDir = sortKey === k ? -sortDir : COLS.find(c => c[0] === k)[2]; sortKey = k; drawIps(); return; }
     const ip = e.target.dataset.label;
     if(!ip) return;
     const label = prompt(`${ip} 이름표 (30자 이내, 비우면 삭제)`, S.ips.find(r => r.ip === ip)?.label || "");

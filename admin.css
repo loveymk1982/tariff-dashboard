@@ -40,11 +40,6 @@ html[data-theme="dark"] #adm-chart .bar{fill:#3987e5}
   .adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .adm-two{grid-template-columns:1fr}
   .adm-tools input{width:110px}
-  #adm-ips thead{display:none}
-  #adm-ips table,#adm-ips tbody{display:block}
-  #adm-ips tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:8px}
-  #adm-ips td{border:0;padding:0;white-space:normal;text-align:left!important}
-  #adm-ips td::before{content:attr(data-h)" ";color:var(--muted);font-size:10.5px}
 }
 
 /* 회사 색: 1) #F7B230 주색  2) #787B7D 보조. 노랑 위 글자는 진한색(흰 글자는 읽기 어려움) */
@@ -72,6 +67,28 @@ html[data-theme="dark"] #view-admin{--co-tint:#33290f}
 /* 실제 동작용 */
 #admin-btn[hidden],#privacy-note[hidden],#adm-main[hidden],#adm-login[hidden]{display:none}
 #adm-msg{font-size:12px;color:#dc2626;min-height:18px;margin-bottom:4px}
+.adm-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.adm-filters select,.adm-filters button{font:inherit;font-size:11.5px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);max-width:180px}
+.adm-filters small{font-size:11px;color:var(--muted);margin-left:auto}
+.adm-msort{display:none;gap:4px}
+#adm-ips{overflow-y:auto}
+.adm-ip{table-layout:fixed}
+.adm-t.adm-ip th,.adm-t.adm-ip td{padding:7px 5px;overflow:hidden}
+.adm-ip thead th{position:sticky;top:0;z-index:1;background:var(--surface)}
+.adm-ip th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.adm-x{overflow-x:auto;white-space:nowrap;scrollbar-width:thin;overscroll-behavior-x:contain}
+.adm-ipc{display:flex;align-items:center}
+.adm-ipc .adm-x{flex:1;min-width:0}
+.adm-b{font-weight:700}
+.adm-ana{display:grid;grid-template-columns:0.8fr 1fr 1fr 1.5fr;gap:18px}
+.adm-ana>div{min-width:0}
+.adm-ana h3{font-size:11.5px;color:var(--co2);margin:0 0 6px}
+.adm-big{font-size:28px;font-weight:800;margin-bottom:6px}.adm-big i{font-style:normal;font-size:13px;color:var(--muted)}
+.adm-heat{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:10px;text-align:center}
+.adm-heat th{color:var(--muted);font-weight:600;white-space:nowrap}
+.adm-heat td{height:17px;border-radius:3px;background:color-mix(in srgb,var(--co) var(--a),var(--surface-2))}
+@media (max-width:900px){.adm-ana{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.adm-ana{grid-template-columns:minmax(0,1fr)}}
 .adm-help{font-size:11px;color:var(--muted);margin:0 0 8px}
 button.adm-name{font:inherit;font-size:11px;font-weight:700;background:var(--co-tint);color:var(--ink);cursor:pointer}
 button.adm-name.none{background:transparent;color:var(--co2);font-weight:500}
@@ -85,9 +102,6 @@ button.adm-name.none{background:transparent;color:var(--co2);font-weight:500}
 #adm-logins td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
 @media (max-width:640px){
   .adm-two{grid-template-columns:minmax(0,1fr)}
-  #adm-ips tr{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #adm-ips td{min-width:0;overflow-wrap:anywhere}
-  #adm-ips td:nth-child(-n+2){grid-column:1/-1}
   #adm-logins th,#adm-logins td{padding:7px 4px;font-size:11.5px}
 }
 #view-admin .adm-tag{white-space:nowrap}
@@ -95,3 +109,18 @@ button.adm-name.none{background:transparent;color:var(--co2);font-weight:500}
 .adm-range label{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:10.5px;color:var(--ink-2);white-space:nowrap}
 .adm-range input{flex:1;min-width:0;width:100%;font:inherit;font-size:12px;padding:2px 4px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px}
 .adm-range b{margin-top:6px}
+@media (max-width:1180px){
+  #adm-ips thead{display:none}
+  #adm-ips table,#adm-ips tbody{display:block}
+  #adm-ips tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:8px}
+  #adm-ips td{border:0;padding:0;white-space:normal;text-align:left!important}
+  #adm-ips td::before{content:attr(data-h)" ";color:var(--muted);font-size:10.5px}
+  #adm-ips colgroup{display:none}
+  #adm-ips tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #adm-ips td{min-width:0;overflow-wrap:anywhere}
+  #adm-ips td:nth-child(-n+2),#adm-ips td[data-h="통신사"]{grid-column:1/-1}
+  #adm-ips td[data-h="위치"],#adm-ips td[data-h="통신사"]{display:flex;gap:4px}
+  #adm-ips td .adm-x{min-width:0;flex:1}
+  .adm-msort{display:inline-flex}
+  .adm-filters select{max-width:150px}
+}

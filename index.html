@@ -850,7 +850,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
   body:not(.force-landscape) .sim-kpi-top3 .sim-kpi.highlight{grid-column:1/-1}
 }
 </style>
-<link rel="stylesheet" href="admin.css?v=20261224f">
+<link rel="stylesheet" href="admin.css?v=20261226a">
 </head>
 <body>
 
@@ -961,7 +961,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           </div>
           <div class="matrix-scroll sticky-pool" id="products-container"></div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.7.5 (R.48)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.8.1 (R.49)</span></div>
       </div>
     </section>
 
@@ -1023,7 +1023,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             </div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.7.5 (R.48)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.8.1 (R.49)</span></div>
       </div>
     </section>
 
@@ -1061,7 +1061,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           <div class="table-scroll" id="cbam-ef"></div>
           <div class="chip-note" style="margin-top:6px">8708 하류제품의 기본값은 확인되지 않아 표에 없습니다.</div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.7.5 (R.48)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.8.1 (R.49)</span></div>
       </div>
     </section>
 
@@ -1098,7 +1098,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             <div id="extra-api-box" style="margin-top:10px"></div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.7.5 (R.48)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.8.1 (R.49)</span></div>
       </div>
     </section>
   <div id="privacy-note" hidden><svg viewBox="0 0 400 14" width="100%" style="display:block;margin:0 auto;max-width:400px" role="img" aria-label="접속통계용 IP·시각·기기 수집, IP는 1년 뒤 삭제 (Cloudflare 저장)"><text x="0" y="10.5" font-size="10" fill="currentColor">접속통계용 IP·시각·기기 수집, IP는 1년 뒤 삭제 (Cloudflare 저장)</text></svg></div>
@@ -1315,7 +1315,7 @@ function renderMapList(){
         const st = rateStyle(r.status);
         return `<button type="button" class="ml-chip" data-imp="${code}" data-exp="${ex}"><svg viewBox="0 0 40 27"><use href="#flag-${ex}" width="40" height="27"/></svg><span>${esc(DATA.countries[ex].name)}</span><span class="ml-rate" style="background:${st.bg};color:${st.tx};border-color:${st.bd};${st.dash ? "border-style:dashed" : ""}">${esc(r.short_rate || r.display_rate)}</span>${r.trade_flag ? `<span class="ml-flag">${esc(r.trade_flag.label)}</span>` : ""}</button>`;
       }).join("") + `</div></div>`;
-  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.7.5 (R.48)</span></div>`;
+  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.8.1 (R.49)</span></div>`;
   box.querySelectorAll("[data-imp]").forEach(el => el.addEventListener("click", () => openModal(el.dataset.imp, el.dataset.exp, "fta")));
   document.getElementById("ml-sim").addEventListener("click", () => switchTab("sim"));
   document.getElementById("ml-cbam").addEventListener("click", openCbamPop);
@@ -1489,7 +1489,7 @@ function renderMap(){
       <text x="22" y="614" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}" data-fit="144">${T("역내산 충족·미충족 비교")}</text>
       <text x="22" y="631" font-size="10" font-weight="800" fill="${dk ? "#e2e8f0" : "#0f172a"}" data-fit="144">${T("실시간 환율 계산기 열기 ›")}</text>
     </g>
-    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.7.5 (R.48)</tspan></text>
+    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.8.1 (R.49)</tspan></text>
   `);
 
   svg.innerHTML = `
@@ -2553,7 +2553,7 @@ document.getElementById("theme-btn").addEventListener("click", () => {
    강제 가로 모드의 비지도 탭(매트릭스·시뮬레이터·통상API)에서 손가락 상하/좌우 이동을 정확히 매핑 */
 (function bindRotatedScroll(){
   const mainEl = document.querySelector("main");
-  let active = false, sx = 0, sy = 0, stTop = 0, stLeft = 0, stBox = 0, hBox = null;
+  let active = false, sx = 0, sy = 0, stTop = 0, stLeft = 0, stBox = 0, hBox = null, xCell = null, xLeft = 0;
   const offTop = el => { let t = 0; for(; el; el = el.offsetParent) t += el.offsetTop; return t; }; // 회전 영향 없는 좌표
 
   mainEl.addEventListener("touchstart", e => {
@@ -2567,6 +2567,9 @@ document.getElementById("theme-btn").addEventListener("click", () => {
     hBox = e.target.closest(".matrix-scroll, .table-scroll");
     stLeft = hBox ? hBox.scrollLeft : mainEl.scrollLeft;
     stBox = hBox ? hBox.scrollTop : 0;
+    xCell = e.target.closest(".adm-x");
+    if(xCell && xCell.scrollWidth <= xCell.clientWidth) xCell = null;
+    xLeft = xCell ? xCell.scrollLeft : 0;
   }, { passive: true });
 
   mainEl.addEventListener("touchmove", e => {
@@ -2586,7 +2589,8 @@ document.getElementById("theme-btn").addEventListener("click", () => {
       const atEnd = dx > 0 ? stBox >= boxMax - 1 : stBox <= 0;
       mainEl.scrollTop = stTop + (atEnd ? dx - (boxTop - stBox) : lead);
     }else mainEl.scrollTop = stTop + dx;
-    if(hBox) hBox.scrollLeft = stLeft - dy;
+    if(xCell) xCell.scrollLeft = xLeft - dy;
+    else if(hBox) hBox.scrollLeft = stLeft - dy;
     else mainEl.scrollLeft = stLeft - dy;
   }, { passive: false });
 
@@ -2696,6 +2700,6 @@ initLang(() => { if(DATA) renderMap(); });
 loadData();
 </script>
 <script>window.ADMIN_API = "https://tariff-stats.loveymk82.workers.dev";   // 비우면 접속 기록·관리자 페이지가 꺼집니다</script>
-<script src="admin.js?v=20261224f"></script>
+<script src="admin.js?v=20261226a"></script>
 </body>
 </html>
