@@ -6,7 +6,7 @@ const VISIT_GAP = 10 * 60e3;     // 10분 안 재접속은 같은 방문
 const SESSION_MS = 12 * 3600e3;  // 로그인 유지 12시간
 const LOCK_MS = 15 * 60e3, LOCK_FAILS = 5;
 const PAGES = ["map", "matrix", "sim", "cbam", "info"];
-const SOURCES = ["kakao", "mail"];   // 안내 링크 꼬리표(?from=)로 인정하는 값. 그 밖의 값은 저장하지 않음
+const SOURCES = ["kakao", "mail", "cn", "pl", "mx", "in"];   // 안내 링크 꼬리표(?from=)로 인정하는 값. 그 밖의 값은 저장하지 않음
 const DAY = 86400e3;
 
 const SCHEMA = [
@@ -72,7 +72,8 @@ async function hit(req, db, ip, body){
     if(open.views >= 100) return;   // 반복 전송으로 수치가 부풀지 않게 제한
     await db.prepare("UPDATE visits SET last = ?, views = views + 1 WHERE id = ?").bind(now, open.id).run();
   }else{
-    const src = SOURCES.includes(body.from) ? body.from : "";
+    // 꼬리표가 우선. 없으면 카카오톡 안의 브라우저인지 확인
+    const src = SOURCES.includes(body.from) ? body.from : /KAKAOTALK/i.test(req.headers.get("User-Agent") || "") ? "kakao" : "";
     await db.prepare("INSERT INTO visits(ts, last, ip, src) VALUES(?,?,?,?)").bind(now, now, ip, src).run();
     if(counted){
       const row = await db.prepare("INSERT INTO daily(day, n) VALUES(?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n").bind(day).first();

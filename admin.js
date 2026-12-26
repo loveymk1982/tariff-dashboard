@@ -234,7 +234,7 @@
     box.scrollTop = top;
   }
 
-  const SRC_NAMES = {kakao: "카카오톡", mail: "메일"};
+  const SRC_NAMES = {kakao: "카카오톡", mail: "메일", cn: "중국 법인", pl: "폴란드 법인", mx: "멕시코 법인", in: "인도 법인"};
   const span = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s}<i>초</i>` : `${Math.floor(s / 60)}<i>분</i> ${s % 60}<i>초</i>`; };
 
   /* 최근 30일 이용 분석 (제외 IP는 뺌) */
@@ -257,7 +257,7 @@
       const mid = stay.length ? (stay[(stay.length - 1) >> 1] + stay[stay.length >> 1]) / 2 : 0;
       read = `<div class="adm-big">${stay.length ? span(mid) : "-"}</div><p class="adm-help">머문 시간 중앙값 (2회 이상 조회한 방문 ${stay.length}건)<br>방문당 평균 조회 ${Math.round(views / v.length * 10) / 10}회 · 1회만 조회 ${Math.round((v.length - stay.length) / v.length * 100)}%<br>마지막 클릭까지의 시간이며, 새로고침도 조회로 셉니다.</p>`;
       const m = new Map(); v.forEach(x => { const k = SRC_NAMES[x[4]] || "직접·알 수 없음"; m.set(k, (m.get(k) || 0) + 1); });
-      source = bars([...m].sort((a, b) => b[1] - a[1])) + `<p class="adm-help">링크 끝에 ?from=kakao 또는 ?from=mail을 붙여 보내면 구분됩니다. 적용 전 방문은 '직접·알 수 없음'입니다.</p>`;
+      source = bars([...m].sort((a, b) => b[1] - a[1])) + `<p class="adm-help">링크 끝 ?from= 값(kakao, mail, cn, pl, mx, in)으로 구분합니다. 꼬리표가 없어도 카카오톡 안에서 열면 '카카오톡'입니다. 적용 전 방문은 다시 분류하지 않습니다.</p>`;
     }
     const countries = share(r => countryName(r.country));
     if(countries.length > 6) countries.splice(5, countries.length - 5, ["그 외", countries.slice(5).reduce((a, x) => a + x[1], 0)]);
