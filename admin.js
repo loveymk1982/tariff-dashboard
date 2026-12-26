@@ -11,8 +11,9 @@
   const DAY = 86400e3, KST = 9 * 3600e3;
   const PAGE_NAMES = {map: "관세 지도", matrix: "매트릭스", sim: "시뮬레이터", cbam: "CBAM", info: "통상·API"};
 
-  /* ----- 접속 기록 전송: 메뉴 이름만 보냅니다 (입력값은 보내지 않음) ----- */
-  const hit = page => { try{ fetch(API + "/hit", {method: "POST", body: JSON.stringify({page}), keepalive: true}).catch(() => {}); }catch(_){} };
+  /* ----- 접속 기록 전송: 메뉴 이름과 링크 꼬리표(?from=)만 보냅니다 (입력값은 보내지 않음) ----- */
+  const from = (new URLSearchParams(location.search).get("from") || "").slice(0, 10);   // 허용 값 확인은 서버에서
+  const hit = page => { try{ fetch(API + "/hit", {method: "POST", body: JSON.stringify({page, from}), keepalive: true}).catch(() => {}); }catch(_){} };
   hit("map");
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => hit(b.getAttribute("data-tab"))));
   btn.hidden = false;
@@ -233,6 +234,9 @@
     box.scrollTop = top;
   }
 
+  const SRC_NAMES = {kakao: "카카오톡", mail: "메일"};
+  const span = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s}<i>초</i>` : `${Math.floor(s / 60)}<i>분</i> ${s % 60}<i>초</i>`; };
+
   /* 최근 30일 이용 분석 (제외 IP는 뺌) */
   function drawAnalysis(){
     const from = addDays(dayOf(S.now), -29);
@@ -244,6 +248,17 @@
       return [...m].sort((a, b) => b[1] - a[1]); };
     const bars = list => { const max = Math.max(...list.map(x => x[1])); return list.map(([k, n]) =>
       `<div class="adm-bar"><span>${esc(k)}</span><div><i style="width:${n / max * 100}%"></i></div><b>${Math.round(n / v.length * 100)}%</b></div>`).join(""); };
+    // 조회수·머문 시간·유입 경로는 새 서버 코드에서만 옵니다.
+    const extended = v[0].length > 2;
+    const pending = `<p class="adm-help">Cloudflare의 서버 코드를 바꾸면 표시됩니다.</p>`;
+    let read = pending, source = pending;
+    if(extended){
+      const views = v.reduce((a, x) => a + x[2], 0), stay = v.filter(x => x[2] > 1).map(x => x[3]).sort((a, b) => a - b);
+      const mid = stay.length ? (stay[(stay.length - 1) >> 1] + stay[stay.length >> 1]) / 2 : 0;
+      read = `<div class="adm-big">${stay.length ? span(mid) : "-"}</div><p class="adm-help">머문 시간 중앙값 (2회 이상 조회한 방문 ${stay.length}건)<br>방문당 평균 조회 ${Math.round(views / v.length * 10) / 10}회 · 1회만 조회 ${Math.round((v.length - stay.length) / v.length * 100)}%<br>마지막 클릭까지의 시간이며, 새로고침도 조회로 셉니다.</p>`;
+      const m = new Map(); v.forEach(x => { const k = SRC_NAMES[x[4]] || "직접·알 수 없음"; m.set(k, (m.get(k) || 0) + 1); });
+      source = bars([...m].sort((a, b) => b[1] - a[1])) + `<p class="adm-help">링크 끝에 ?from=kakao 또는 ?from=mail을 붙여 보내면 구분됩니다. 적용 전 방문은 '직접·알 수 없음'입니다.</p>`;
+    }
     const countries = share(r => countryName(r.country));
     if(countries.length > 6) countries.splice(5, countries.length - 5, ["그 외", countries.slice(5).reduce((a, x) => a + x[1], 0)]);
     const days = ["월", "화", "수", "목", "금", "토", "일"];
@@ -252,6 +267,8 @@
     const hmax = Math.max(...heat.flat());
     $("adm-ana").innerHTML =
       `<div><h3>재방문</h3><div class="adm-big">${Math.round(again / per.size * 100)}<i>%</i></div><p class="adm-help">방문자(IP) ${per.size} 중 2회 이상 ${again}<br>1인당 평균 ${Math.round(v.length / per.size * 10) / 10}회<br>휴대폰은 IP가 바뀌면 다른 사람으로 셉니다.</p></div>` +
+      `<div><h3>읽는 정도</h3>${read}</div>` +
+      `<div><h3>유입 경로</h3>${source}</div>` +
       `<div><h3>국가별 방문</h3>${bars(countries)}</div>` +
       `<div><h3>기기별 방문</h3>${bars(share(r => r.dev || "알 수 없음"))}</div>` +
       `<div><h3>요일·시간대 (KST)</h3><table class="adm-heat"><thead><tr><th></th>${[0, 3, 6, 9, 12, 15, 18, 21].map(h => `<th>${h}시</th>`).join("")}</tr></thead><tbody>${heat.map((row, d) =>

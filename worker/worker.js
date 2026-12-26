@@ -6,11 +6,12 @@ const VISIT_GAP = 10 * 60e3;     // 10분 안 재접속은 같은 방문
 const SESSION_MS = 12 * 3600e3;  // 로그인 유지 12시간
 const LOCK_MS = 15 * 60e3, LOCK_FAILS = 5;
 const PAGES = ["map", "matrix", "sim", "cbam", "info"];
+const SOURCES = ["kakao", "mail"];   // 안내 링크 꼬리표(?from=)로 인정하는 값. 그 밖의 값은 저장하지 않음
 const DAY = 86400e3;
 
 const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS ips(ip TEXT PRIMARY KEY, first INTEGER, last INTEGER, label TEXT DEFAULT '', excluded INTEGER DEFAULT 0, country TEXT, city TEXT, isp TEXT, dev TEXT)",
-  "CREATE TABLE IF NOT EXISTS visits(id INTEGER PRIMARY KEY, ts INTEGER, last INTEGER, ip TEXT, views INTEGER DEFAULT 1)",
+  "CREATE TABLE IF NOT EXISTS visits(id INTEGER PRIMARY KEY, ts INTEGER, last INTEGER, ip TEXT, views INTEGER DEFAULT 1, src TEXT DEFAULT '')",
   "CREATE INDEX IF NOT EXISTS visits_ip ON visits(ip, last)",
   "CREATE INDEX IF NOT EXISTS visits_ts ON visits(ts)",
   "CREATE TABLE IF NOT EXISTS daily(day TEXT PRIMARY KEY, n INTEGER)",
@@ -23,6 +24,12 @@ let ready = false;
 async function setup(db){
   if(ready) return;
   await db.batch(SCHEMA.map(q => db.prepare(q)));
+  // 이전 버전에서 만든 visits 표에는 src 열이 없으므로, 없을 때만 더합니다 (기존 기록은 그대로).
+  const cols = (await db.prepare("PRAGMA table_info(visits)").all()).results;
+  if(!cols.some(c => c.name === "src")){
+    try{ await db.prepare("ALTER TABLE visits ADD COLUMN src TEXT DEFAULT ''").run(); }
+    catch(e){ if(!/duplicate column/i.test(String(e.message))) throw e; }   // 동시에 들어온 요청이 먼저 더한 경우
+  }
   ready = true;
 }
 
@@ -65,7 +72,8 @@ async function hit(req, db, ip, body){
     if(open.views >= 100) return;   // 반복 전송으로 수치가 부풀지 않게 제한
     await db.prepare("UPDATE visits SET last = ?, views = views + 1 WHERE id = ?").bind(now, open.id).run();
   }else{
-    await db.prepare("INSERT INTO visits(ts, last, ip) VALUES(?,?,?)").bind(now, now, ip).run();
+    const src = SOURCES.includes(body.from) ? body.from : "";
+    await db.prepare("INSERT INTO visits(ts, last, ip, src) VALUES(?,?,?,?)").bind(now, now, ip, src).run();
     if(counted){
       const row = await db.prepare("INSERT INTO daily(day, n) VALUES(?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n").bind(day).first();
       if(row && row.n === 1) await purge(db, now);   // 하루 첫 방문 때 오래된 기록 삭제
@@ -95,8 +103,8 @@ async function stats(db, ip){
   const ips = await q("SELECT * FROM ips ORDER BY last DESC");
   const index = new Map(ips.map((r, i) => [r.ip, i]));
   await summarize(db, now);
-  const visits = (await q("SELECT ts, ip FROM visits WHERE ts >= ? ORDER BY ts", now - KEEP_DAYS * DAY))
-    .filter(v => index.has(v.ip)).map(v => [v.ts, index.get(v.ip)]);
+  const visits = (await q("SELECT ts, last, ip, views, src FROM visits WHERE ts >= ? ORDER BY ts", now - KEEP_DAYS * DAY))
+    .filter(v => index.has(v.ip)).map(v => [v.ts, index.get(v.ip), v.views, v.last - v.ts, v.src || ""]);   // [시작, IP 번호, 조회수, 머문 시간(ms), 유입 경로]
   return {
     now, me: ip, keepDays: KEEP_DAYS, ips, visits,
     daily: Object.fromEntries((await q("SELECT day, n FROM daily")).map(r => [r.day, r.n])),
