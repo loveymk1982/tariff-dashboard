@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:52+09:00",
+  "generated_at": "2026-12-28T11:18+09:00",
   "meta": {
     "company": "NAMYANG NEXMO",
     "title": "글로벌 법인 관세 대시보드",
@@ -631,8 +631,8 @@
           {
             "code": "7215.50-00",
             "desc": "비합금강 냉간봉",
-            "mfn": "6.0%",
-            "mfn_rate": 6.0,
+            "mfn": "7.0%",
+            "mfn_rate": 7.0,
             "valuation": "CIF"
           }
         ],
@@ -833,8 +833,8 @@
           {
             "code": "7318.21-00",
             "desc": "철강제 스프링 워셔",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
             "valuation": "CIF"
           }
         ],
@@ -900,8 +900,8 @@
           {
             "code": "7318.22-00",
             "desc": "철강제 기타 워셔",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
             "valuation": "CIF"
           }
         ],
@@ -967,8 +967,8 @@
           {
             "code": "7318.24-00",
             "desc": "철강제 코터·코터핀",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
             "valuation": "CIF"
           }
         ],
@@ -1034,8 +1034,8 @@
           {
             "code": "7318.29-00",
             "desc": "철강제 기타 무나사 제품",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
             "valuation": "CIF"
           }
         ],
@@ -1101,8 +1101,8 @@
           {
             "code": "7320.10-20",
             "desc": "자동차용 판스프링",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
             "valuation": "CIF"
           }
         ],
@@ -1169,8 +1169,8 @@
           {
             "code": "7320.20-90",
             "desc": "철강제 코일 스프링",
-            "mfn": "10.0%",
-            "mfn_rate": 10.0,
+            "mfn": "8.0%",
+            "mfn_rate": 8.0,
             "valuation": "CIF"
           }
         ],
@@ -1370,8 +1370,8 @@
           {
             "code": "8302.30-00",
             "desc": "자동차용 장착구",
-            "mfn": "6.0%",
-            "mfn_rate": 6.0,
+            "mfn": "9.0%",
+            "mfn_rate": 9.0,
             "valuation": "CIF"
           }
         ],
@@ -1437,8 +1437,8 @@
           {
             "code": "8308.20-00",
             "desc": "관형·분할 리벳",
-            "mfn": "10.5%",
-            "mfn_rate": 10.5,
+            "mfn": "9.0%",
+            "mfn_rate": 9.0,
             "valuation": "CIF"
           }
         ],
@@ -1477,8 +1477,8 @@
           {
             "code": "8482.10-2000",
             "desc": "볼 베어링 (기타)",
-            "mfn": "8.0%",
-            "mfn_rate": 8.0,
+            "mfn": "13.0%",
+            "mfn_rate": 13.0,
             "valuation": "CIF"
           }
         ],
@@ -1696,8 +1696,8 @@
           {
             "code": "8483.30-80",
             "desc": "플레인 샤프트 베어링 (EU CN)",
-            "mfn": "4.5%",
-            "mfn_rate": 4.5,
+            "mfn": "3.4%",
+            "mfn_rate": 3.4,
             "valuation": "CIF"
           }
         ],
@@ -1953,6 +1953,7 @@
           "status": "warn",
           "rvc_summary": "한미 합의 상한 15% (한-미 FTA 원산지: CTSH 또는 RVC 35~55%)",
           "composition": "MFN 포함 총액 상한 (한미 합의)",
+          "short_basis": "한미 합의 상한",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -1987,6 +1988,7 @@
           "status": "cond",
           "rvc_summary": "USMCA 역내산율 충족 시 0% (승용 NC75↑ · 기타 NC50↑) / 미충족 시 27.5%",
           "composition": "USMCA 충족 시 0% / 미충족 시 2.5% + Sec.232 25%",
+          "short_basis": "USMCA 조건부",
           "breakdown": [
             {
               "label": "USMCA 역내산율 충족 시",
@@ -2020,6 +2022,7 @@
           "status": "warn",
           "rvc_summary": "비특혜 원산지(EU산) 판정 시 총 15% 정액 (미-EU 합의)",
           "composition": "총 15% 정액 (미-EU 합의)",
+          "short_basis": "미-EU 합의",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2049,6 +2052,7 @@
           "status": "high",
           "rvc_summary": "FTA 미체결 · 인도산 비특혜 원산지 기준 27.5%",
           "composition": "2.5% + Sec.232 25%",
+          "short_basis": "MFN+232조",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2082,6 +2086,7 @@
           "status": "critical",
           "rvc_summary": "FTA 미체결 · 중국산 232조+301조 누적 52.5%",
           "composition": "2.5% + Sec.232 25% + Sec.301 25%",
+          "short_basis": "MFN+232+301조",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2135,6 +2140,7 @@
           "status": "zero",
           "rvc_summary": "한-EU FTA 역내산율 충족 시 0% (CTH 또는 비원산지 50%↓ = 역내산 50%↑)",
           "composition": "한-EU FTA 특혜 0% (미충족 시 4.5%)",
+          "short_basis": "한-EU FTA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2170,6 +2176,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · EU 기본관세(MFN) 4.5%",
           "composition": "EU 기본관세(MFN) 4.5%",
+          "short_basis": "EU MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2195,6 +2202,7 @@
           "status": "zero",
           "rvc_summary": "EU-멕시코 협정 충족 시 0% (CTH 또는 비원산지 40%↓ = 역내산 60%↑)",
           "composition": "EU-멕시코 글로벌 협정 0% (미충족 시 4.5%)",
+          "short_basis": "EU-멕시코 협정",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2224,6 +2232,7 @@
           "status": "cond",
           "rvc_summary": "EU-인도 FTA(2026.12.16 서명·미발효) 발효 후 단계 철폐 시 4.5% → 0%",
           "composition": "현행 4.5% → 발효 후 5~10년 단계 철폐(0%)",
+          "short_basis": "협정 발효 전",
           "breakdown": [
             {
               "label": "현행 기본세율 (MFN)",
@@ -2259,6 +2268,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · EU 기본관세(MFN) 4.5%",
           "composition": "EU 기본관세(MFN) 4.5%",
+          "short_basis": "EU MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2304,6 +2314,7 @@
           "status": "low",
           "rvc_summary": "한-중 FTA·RCEP 모두 8708.94 양허 제외 → MFN 6.0%",
           "composition": "기본세율 6.0% (한-중 FTA·RCEP 제외)",
+          "short_basis": "MFN (FTA 제외)",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2341,6 +2352,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · 기본세율 6.0% (보복관세 추이 유의)",
           "composition": "기본세율 6.0%",
+          "short_basis": "MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2366,6 +2378,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · 기본세율 6.0%",
           "composition": "기본세율 6.0%",
+          "short_basis": "MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2391,6 +2404,7 @@
           "status": "low",
           "rvc_summary": "FTA 미체결 · 기본세율 6.0%",
           "composition": "기본세율 6.0%",
+          "short_basis": "MFN",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2416,6 +2430,7 @@
           "status": "low",
           "rvc_summary": "APTA 양허 제외 · 기본세율 6.0%",
           "composition": "기본세율 6.0% (APTA 제외)",
+          "short_basis": "MFN (APTA 제외)",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2466,6 +2481,7 @@
           "status": "zero",
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0% (한-멕시코 FTA 미체결)",
           "composition": "0% (PROSEC 자동차부문 / IMMEX 적용)",
+          "short_basis": "PROSEC·IMMEX",
           "breakdown": [
             {
               "label": "실제 적용관세",
@@ -2501,6 +2517,7 @@
           "status": "zero",
           "rvc_summary": "USMCA 역내산율 충족 시 0% (승용 NC75↑ · 기타 NC50↑)",
           "composition": "0% (USMCA / IMMEX)",
+          "short_basis": "USMCA·IMMEX",
           "breakdown": [
             {
               "label": "USMCA 적용관세",
@@ -2526,6 +2543,7 @@
           "status": "zero",
           "rvc_summary": "EU-멕시코 협정 충족 시 0% (CTH 또는 비원산지 40%↓ = 역내산 60%↑)",
           "composition": "0% (EU-멕시코 협정 / PROSEC)",
+          "short_basis": "EU협정·PROSEC",
           "breakdown": [
             {
               "label": "EU-멕시코 협정 적용관세",
@@ -2551,6 +2569,7 @@
           "status": "zero",
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0%",
           "composition": "0% (PROSEC / IMMEX 적용)",
+          "short_basis": "PROSEC·IMMEX",
           "breakdown": [
             {
               "label": "실제 적용관세",
@@ -2582,6 +2601,7 @@
           "status": "zero",
           "rvc_summary": "PROSEC/IMMEX 승인 유지 시 0% (대중 관세·USMCA 원산지 주의)",
           "composition": "0% (PROSEC / IMMEX 적용)",
+          "short_basis": "PROSEC·IMMEX",
           "breakdown": [
             {
               "label": "실제 적용관세",
@@ -2628,6 +2648,7 @@
           "status": "warn",
           "rvc_summary": "한-인도 CEPA(CTH+BD40)·APTA 모두 8708.94 양허 제외 → 실효 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 18% 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2679,6 +2700,7 @@
           "status": "warn",
           "rvc_summary": "FTA 미발효 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2726,6 +2748,7 @@
           "status": "warn",
           "rvc_summary": "FTA 미체결 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2769,6 +2792,7 @@
           "status": "warn",
           "rvc_summary": "EU-인도 FTA 서명(2026.12.16)·미발효 → 현행 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2816,6 +2840,7 @@
           "status": "warn",
           "rvc_summary": "APTA 양허 제외 · BCD 15% + SWS 1.5% = 16.5%",
           "composition": "BCD 15% + SWS 1.5% (IGST 환급 제외)",
+          "short_basis": "BCD+SWS",
           "breakdown": [
             {
               "label": "① 기본관세 (BCD)",
@@ -2874,6 +2899,7 @@
           "status": "zero",
           "rvc_summary": "한-미 FTA 역내산율 충족 시 0% (CTSH 또는 BU35 / NC35 / BD55)",
           "composition": "한-미 FTA 특혜 0.0% (미충족 시 8.0%)",
+          "short_basis": "한미 FTA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2903,6 +2929,7 @@
           "status": "mid",
           "rvc_summary": "한-멕시코 FTA 미체결 · 기본세율 8.0%",
           "composition": "기본세율 8.0% (한-멕시코 FTA 미체결)",
+          "short_basis": "MFN (FTA 없음)",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2928,6 +2955,7 @@
           "status": "zero",
           "rvc_summary": "한-EU FTA 역내산율 충족 시 0% (CTH 또는 비원산지 50%↓ = 역내산 50%↑)",
           "composition": "한-EU FTA 특혜 0.0% (미충족 시 8.0%)",
+          "short_basis": "한-EU FTA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2957,6 +2985,7 @@
           "status": "zero",
           "rvc_summary": "한-인도 CEPA 결합기준 충족 시 0% (CTH + 공제법 역내산율 40%↑)",
           "composition": "한-인도 CEPA 특혜 0.0% (미충족 시 8.0%)",
+          "short_basis": "한-인도 CEPA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -2986,6 +3015,7 @@
           "status": "low",
           "rvc_summary": "한-중 FTA(BD50: 역내산 50%↑) 5.6% / APTA(역내산 45%↑) 충족 시 4.0%",
           "composition": "한-중 FTA 5.6% (APTA 적용 시 4.0%)",
+          "short_basis": "한-중 FTA",
           "breakdown": [
             {
               "label": "기본세율 (MFN)",
@@ -3038,14 +3068,14 @@
   "manual_brief": [],
   "fx": {
     "base": "USD",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "source": "ECB 기준환율 (Frankfurter API)",
     "rates": {
-      "CNY": 6.703,
-      "EUR": 0.9365,
-      "INR": 92.85,
-      "KRW": 1338.7,
-      "MXN": 20.045,
+      "CNY": 6.6791,
+      "EUR": 0.935,
+      "INR": 92.89,
+      "KRW": 1334.75,
+      "MXN": 19.9364,
       "USD": 1.0
     }
   },
@@ -3053,12 +3083,12 @@
     "price": 82.32,
     "label": "2026년 3분기",
     "published": "2026-10-05",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-28",
     "source": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en",
     "ok": true
   },
   "ef_check": {
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-28",
     "new_acts": [],
     "source": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en",
     "ok": true
@@ -3066,7 +3096,7 @@
   "api_checks": {
     "usitc": {
       "8708.94": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 8,
         "items": [
           {
@@ -3129,7 +3159,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "3907.10": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 1,
         "items": [
           {
@@ -3143,7 +3173,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "3908.10": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 1,
         "items": [
           {
@@ -3157,7 +3187,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "3923.50": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 1,
         "items": [
           {
@@ -3171,7 +3201,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "3926.90": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 43,
         "items": [
           {
@@ -3262,7 +3292,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "4016.93": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 8,
         "items": [
           {
@@ -3325,7 +3355,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "4016.99": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 13,
         "items": [
           {
@@ -3416,7 +3446,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7215.50": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 8,
         "items": [
           {
@@ -3479,7 +3509,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.15": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 32,
         "items": [
           {
@@ -3570,7 +3600,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.16": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 6,
         "items": [
           {
@@ -3619,7 +3649,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.21": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 3,
         "items": [
           {
@@ -3647,7 +3677,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.22": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 1,
         "items": [
           {
@@ -3661,7 +3691,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.24": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 1,
         "items": [
           {
@@ -3675,7 +3705,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.29": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 1,
         "items": [
           {
@@ -3689,7 +3719,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7320.10": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 7,
         "items": [
           {
@@ -3745,7 +3775,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7320.20": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 6,
         "items": [
           {
@@ -3794,7 +3824,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7326.90": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 16,
         "items": [
           {
@@ -3885,7 +3915,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7616.10": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 9,
         "items": [
           {
@@ -3955,7 +3985,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8302.30": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 4,
         "items": [
           {
@@ -3990,7 +4020,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8308.20": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 2,
         "items": [
           {
@@ -4011,7 +4041,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8482.10": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 19,
         "items": [
           {
@@ -4102,7 +4132,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8482.40": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 1,
         "items": [
           {
@@ -4116,7 +4146,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8483.10": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 8,
         "items": [
           {
@@ -4179,7 +4209,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8483.30": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 12,
         "items": [
           {
@@ -4270,7 +4300,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8483.90": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 14,
         "items": [
           {
@@ -4361,7 +4391,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8501.10": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 11,
         "items": [
           {
@@ -4445,7 +4475,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8544.42": {
-        "checked_at": "2026-12-24T11:52+09:00",
+        "checked_at": "2026-12-28T11:18+09:00",
         "count": 5,
         "items": [
           {
@@ -4515,16 +4545,10 @@
   ],
   "news": [
     {
-      "title": "EU CBAM 검증기관 부족…기본값 적용 시 탄소비용 2~4배, ICC 인상 유예 요구",
+      "title": "재생 알루미늄, 에너지 95% 덜 쓰고도 CBAM 비용 더 낼 수도…스크랩 출처가 변수",
       "source": "임팩트온",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5mMHE2VktWQ3lvSEJHbGlDU2FmeU5QZDVLYTliYnZ3UmpZZkwxVVB5eUNaRTVPQ3k1NzRvY29lNjE4QVZXS2lKOVhrSVc5RzhtMlB4eFFwX3VzY3lpRloxbFVlbFpYWGdUMXc?oc=5",
-      "pub": "Mon, 14 Dec 2026"
-    },
-    {
-      "title": "인도-EU, FTA 공식 서명",
-      "source": "TIN뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBwRmZaSU9vSGhxMlY3R3l4TTBDWmNaNHVIQncxd1dNQ2NrM0xWMHYyaU43UGhtSmpyeFBrcmpJRXlFN1djTVE?oc=5",
-      "pub": "Sun, 20 Dec 2026"
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1MVy15b0pNWTZab1o2VzhvMG9aeE1IS0V1a3lUbzkyRmUzaVNvMW9PblpfeWNpTmVuRDUtcUVlRmVveV9MMmFmR0s1MHhDV0d5T2h0RXV5TkVuWko2VjZmWmlPM1dnNHNyaHc?oc=5",
+      "pub": "Thu, 24 Dec 2026"
     },
     {
       "title": "인도·EU FTA 이후 유럽 브랜드 조달 확대 관측, 관건은 원산지·인증",
@@ -4533,22 +4557,28 @@
       "pub": "Sun, 20 Dec 2026"
     },
     {
+      "title": "내년 1분기 수출 개선 흐름 계속…반도체·통신·선박 호조, 자동차·관세는 부담",
+      "source": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBXNE9KMmtBREc3ZWJINjl1R2ZpVUxsVGNmbXh0U3BCTkgzZWJmazV4WHcwN3BlVjliLU9XVmVGbkY3cVFmRS0zWmZrU3c1QQ?oc=5",
+      "pub": "Sun, 27 Dec 2026"
+    },
+    {
       "title": "인도·EU FTA 서명… 美 관세 폭탄에 맞손 잡은 ‘20억 시장’",
       "source": "아시아투데이",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ubl8tY05KTER1eFJUVGVIdWIydzBMVTFwSUlYUnFmam1oSF9iZEJLVFR3U2NvSGJyWDdyZUhfOUhEZnB4YUlyQ3UyM3EwM3N3Ui1Zb1pOOFBfRnVoZEVsekk2b3AxU2hCUHFRNFF3?oc=5",
       "pub": "Thu, 17 Dec 2026"
     },
     {
-      "title": "2027년 CBAM 인증서 판매 개시…기본값 페널티 30%와 수출 협력사 비용 전가 비상",
-      "source": "센머니",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Xb1g4cWFEWXpyYVJTRFU2QnM5OTYtem5ySGpmTzNtMWhWZFlnTGJVUDN0VG55M2NFXzdDNl9hT1pGdk9pT3dScUtwOXJIbG5MTE1PUlhmV3FZS2dHTnZoNGxacWEzRkhHZzBLag?oc=5",
-      "pub": "Sat, 19 Dec 2026"
+      "title": "[기획-아프리카 블록] 에티오피아 섬유산업 ‘비상’…인도·EU FTA에 수출 경쟁력 위협",
+      "source": "국제통상신문",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GMFNnZDE4NE1zaTBiSXNuMHJhcG82YjQwTjhLY0YzT25tODZibGUtNUFfXzhNVktBYmpKRTVGREJ4TXhlMVZEWERRdm5obXNpUlV2cXZ2UjNlNDhQSzdmM1NvelJhUkNC?oc=5",
+      "pub": "Thu, 24 Dec 2026"
     },
     {
-      "title": "中부품 제한 전기·하이브리드 더 타격…원산지 규정 USMCA 수준 우려",
-      "source": "뉴스1",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1iMlN4UXphTHNnM2dSN25ra3JNNlJSYTVnOVU2RE1FWnd2SllibzBicU1Qd3E2S0R2Wi1wci13Wm01akNDZ0tpaVBuN3c3UTQwVDc3OHdfbDAzSFdNaDdEbg?oc=5",
-      "pub": "Mon, 14 Dec 2026"
+      "title": "﻿[2026 산업결산-자동차] 관세 충격 딛는 K자동차…하이브리드가 버팀목",
+      "source": "파이낸셜투데이",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1xZXZUaFYzcExVejUwZTUxRjhDNHNIaXRpOEJ0NHNrME5LRWVabVNXLTQ3Z0hCNW9TdVdKTld4cVQ4di1iT0NYdUpSdHZlTUdTdEVJQ3hIWnVCNDU2QUIxMG1ueFpZYTVQZ0HSAW5BVV95cUxPNFlzX1ZHWlJZY3lMQTZmMjR0Y29oRmh5TnlRaEN4aUFMS29BUElwbXZ0RGJVTUUycnZlRHFuYVVTRUp6ajI0U0E1eE02bDBTUkJabktXUjRRcElYM3QzVEdmcjducE9QRm1BRllwZw?oc=5",
+      "pub": "Sun, 27 Dec 2026"
     }
   ],
   "errors": [
