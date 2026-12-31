@@ -2484,7 +2484,7 @@ function renderFreq(){
   rows.push(
     ["일반관세 원문", "자동<br>(멕·인·한은 감지)", run, `확인 ${day(DATA.auto?.cn?.checked_at)}`, ["pl", "cn"].some(k => DATA.auto?.[k]?.ok === false) || DATA.auto?.us?.ok === false],
     ["특혜·추가관세·FTA", "수동", "매월 10일 점검", `기준 ${day(DATA.meta?.base_date)}`],
-    ["CBAM 배출계수·벤치마크", "값 수동<br>개정 감지 자동", "매일 확인, 개정 시 반영", CBAM ? `확인 ${day(efStatus().date)}` : "-", CBAM && efStatus().warn]
+    ["CBAM 배출계수·벤치마크", "자동<br>(예외는 확인 후)", "매일 확인, 개정 시 반영", CBAM ? `확인 ${day(efStatus().date)}` : "-", CBAM && efStatus().warn]
   );
   document.getElementById("freq-box").innerHTML = `<table class="api-tbl freq-tbl"><colgroup><col class="c-item"><col class="c-how"><col class="c-cycle"><col class="c-date"></colgroup><thead><tr><th>정보</th><th>방식</th><th>주기</th><th>최근 확인</th></tr></thead><tbody>` +
     rows.map(([item, how, cycle, date, warn]) => `<tr><td><b>${item}</b></td><td>${how}</td><td>${cycle}</td><td>${date}${warn ? `<span class="freq-warn">⚠ 확인 필요</span>` : ""}</td></tr>`).join("") +
