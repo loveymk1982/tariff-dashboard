@@ -1,7 +1,7 @@
 name: update-tariff-data
 on:
   schedule:
-    - cron: "30 22 * * 0,3" # 매주 월·목 KST 07:30 (UTC 일·수 22:30) 자동 갱신
+    - cron: "30 22 * * *" # 매일 KST 07:30 (UTC 전날 22:30) 자동 갱신
   workflow_dispatch:        # GitHub Actions 탭에서 언제든 수동 실행 가능
 permissions:
   contents: write

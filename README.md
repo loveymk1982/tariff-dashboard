@@ -26,7 +26,7 @@
 | `config.json` | **사내 실제 관세 기준** (세번·적용관세·FTA·원산지기준·세부 HS코드) | 관세·품목 변경 시 수동 수정 |
 | `data.json` | `collect.py`가 API·뉴스·환율과 `config.json`을 병합한 결과 | 자동 갱신 |
 | `scripts/collect.py` | Python 3.12 표준 라이브러리 전용 수집 스크립트 | API 출처 변경 시 |
-| `.github/workflows/update.yml` | 주 2회(월·목 KST 07:30) 자동 실행 + 수동 `Run workflow` | 거의 없음 |
+| `.github/workflows/update.yml` | 매일 KST 07:30 자동 실행 + 수동 `Run workflow` | 거의 없음 |
 
 ## 연동 API 및 GitHub Secrets 설정
 - **키 없이 자동 연동**:
