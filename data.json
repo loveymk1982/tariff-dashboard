@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:56+09:00",
+  "generated_at": "2026-12-31T20:42+09:00",
   "meta": {
     "company": "NAMYANG NEXMO",
     "title": "글로벌 법인 관세 대시보드",
@@ -3096,7 +3096,7 @@
   "api_checks": {
     "usitc": {
       "8708.94": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 8,
         "items": [
           {
@@ -3159,7 +3159,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "3907.10": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 1,
         "items": [
           {
@@ -3173,7 +3173,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "3908.10": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 1,
         "items": [
           {
@@ -3187,7 +3187,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "3923.50": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 1,
         "items": [
           {
@@ -3201,7 +3201,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "3926.90": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 43,
         "items": [
           {
@@ -3292,7 +3292,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "4016.93": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 8,
         "items": [
           {
@@ -3355,7 +3355,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "4016.99": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 13,
         "items": [
           {
@@ -3446,7 +3446,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7215.50": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 8,
         "items": [
           {
@@ -3509,7 +3509,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.15": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 32,
         "items": [
           {
@@ -3600,7 +3600,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.16": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 6,
         "items": [
           {
@@ -3649,7 +3649,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.21": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 3,
         "items": [
           {
@@ -3677,7 +3677,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.22": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 1,
         "items": [
           {
@@ -3691,7 +3691,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.24": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 1,
         "items": [
           {
@@ -3705,7 +3705,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7318.29": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 1,
         "items": [
           {
@@ -3719,7 +3719,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7320.10": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 7,
         "items": [
           {
@@ -3775,7 +3775,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7320.20": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 6,
         "items": [
           {
@@ -3824,7 +3824,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7326.90": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 16,
         "items": [
           {
@@ -3915,7 +3915,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "7616.10": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 9,
         "items": [
           {
@@ -3985,7 +3985,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8302.30": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 4,
         "items": [
           {
@@ -4020,7 +4020,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8308.20": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 2,
         "items": [
           {
@@ -4041,7 +4041,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8482.10": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 19,
         "items": [
           {
@@ -4132,7 +4132,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8482.40": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 1,
         "items": [
           {
@@ -4146,7 +4146,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8483.10": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 8,
         "items": [
           {
@@ -4209,7 +4209,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8483.30": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 12,
         "items": [
           {
@@ -4300,7 +4300,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8483.90": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 14,
         "items": [
           {
@@ -4391,7 +4391,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8501.10": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 11,
         "items": [
           {
@@ -4475,7 +4475,7 @@
         "source": "USITC Harmonized Tariff Schedule REST API"
       },
       "8544.42": {
-        "checked_at": "2026-12-31T11:56+09:00",
+        "checked_at": "2026-12-31T20:42+09:00",
         "count": 5,
         "items": [
           {
@@ -4520,6 +4520,33 @@
     "unipass_fx": null,
     "wto": null
   },
+  "auto": {
+    "us": {
+      "ok": true,
+      "checked_at": "2026-12-31",
+      "missing": [],
+      "changes": [],
+      "source": "https://hts.usitc.gov/"
+    },
+    "cbam": {
+      "ok": true,
+      "checked_at": "2026-12-31",
+      "acts": [
+        {
+          "key": "32026R2865",
+          "celex": "32026R2865",
+          "date": "2026-12-21",
+          "first_seen": "2026-12-31",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2865",
+          "applies": "2027-01-01",
+          "count": 0,
+          "status": "no_effect"
+        }
+      ],
+      "overrides": [],
+      "source": "EU 관보 데이터(publications.europa.eu)"
+    }
+  },
   "ai_brief": [
     {
       "tag": "통상",
@@ -4545,6 +4572,18 @@
   ],
   "news": [
     {
+      "title": "트럼프 구리관세 확정에 뉴욕구리 18% 폭등…세계 공급난 비상",
+      "source": "한국경제",
+      "url": "https://www.hankyung.com/article/202612314231i",
+      "pub": "Thu, 31 Dec 2026"
+    },
+    {
+      "title": "관세 벽에 불투명한 세액공제까지…대미투자 셈법 더 복잡해진 K기업 [리빌딩 코리아 산업지도 대전환 (상)]",
+      "source": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202612311703218059",
+      "pub": "Thu,31 Dec 2026 "
+    },
+    {
       "title": "EU, CBAM 한국 전력 배출계수 3.8% 하향…국내 수출기업 영향은 제한적",
       "source": "임팩트온",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9tOWk4TkZkYldlX0lWUXNnMlNGU2MwWGxRVlVQSUcyNmpMUkdnYjZMR09hcnVUa1VDQ3FxbkREbmllRmtEMDdiZnduRVdHN2twRkVSMWU5VGo4V2dGLUdRLTJIZlJqcWFJT2c?oc=5",
@@ -4554,7 +4593,7 @@
       "title": "한국환경공단, CBAM 모니터링 계획 영문 양식 국내 최초 개발",
       "source": "ESG경제",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBhMzUxeU5SajJ3UzFwYlpBOXdzRERqZUVzdWNuakhnYTloTHdMYmJfeGV4NVA4T0tEMmhrcTJnaGRTZk0tTGIyQzhqSDkyQTJBTjFHendjZlM5dHNwM18tb1ZUY183Y0tETldiRQ?oc=5",
-      "pub": "Thu, 31 Dec 2026"
+      "pub": "Tue, 29 Dec 2026"
     },
     {
       "title": "환경공단, CBAM 모니터링 계획 영문 양식 제공…수출기업 작성 부담 완화",
@@ -4566,18 +4605,6 @@
       "title": "환경공단, CBAM 모니터링 계획 영문 양식 국내 최초 개발",
       "source": "전기신문",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB5MWZWd3RUaUh1Q21IQ04xeS1fcXB0T3dINDVwcHhnQXpFN0M3Wk5iaS05czVaWjZBM21CcEthYXltT1R5UEdqRHJzRWNpRXR6N1B1Z1BTeVlpRTRKRDFTeDNNeGo5LXpZVHY3dtIBcEFVX3lxTE9xS09qOFdpY0lnYm5qd19yMXFSU1NGREpJMHJXWXM5OUg1N2dtVnIyR1p0MUJHOV9uem9KeUV6WTJxdHN6U0d1ZVBmMWRMcXdrZkwtOU5xM08tSnZyN3E0MmlIMFNEaWY4dXJENDZLU24?oc=5",
-      "pub": "Wed, 30 Dec 2026"
-    },
-    {
-      "title": "[2027 환경지도] EU CBAM 인증서 2월 판매 개시, 9월 첫 확정 신고",
-      "source": "파인드비",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE95YVRaeUxaMk5VZEhCbV9jRGpQZzhGX2VLU0NITDRSZklVd0pZcDBueXItRENPVHFzdGlSMTVjc3RQSHhCNHZHWUpTMlFZa3A3eTBfWE45Slp0Z0pNRVQ1MWNuNWJ3Z9IBakFVX3lxTE1SWmsyLXZzOVM4SXJjRGdneXA4elIyTFFxcUZqMlZPaDFzQjI0RjlGbXhNNjBLMXUwVUpCRjZOY3hLeE1kV01lcHRiLVZVbU1qcjNWclUzZDBVRHJRaHJwRjE3VFFRaHVkTkE?oc=5",
-      "pub": "Wed, 30 Dec 2026"
-    },
-    {
-      "title": "한국환경공단, 유럽 CBAM 모니터링 계획 영문 양식 개발",
-      "source": "투데이에너지",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBHZGNjMEczZkxiQU03VWdKSFpHaUhkMk9YODB3SWRrRXkyY2pzRlIydl9Sejl2VFVTb0ZyakZ3NEtrUWp1bFNtSHFRdllGcUJRbFZ0MmdLcGZ5bWFtSjZOc2x5UDZkMHVZLVd3U3Z3?oc=5",
       "pub": "Wed, 30 Dec 2026"
     }
   ],
