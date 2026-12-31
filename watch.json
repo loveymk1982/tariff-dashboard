@@ -1,0 +1,42 @@
+{
+ "_comment": "원문을 사람이 확인한 시점의 표식. 새 자료를 확인·반영하면 이 값을 고쳐 안내를 내립니다.",
+ "eu": {
+  "since": "2025-09-01",
+  "known": [
+   "32025R1926"
+  ]
+ },
+ "cn": {
+  "schedule_year": 2027,
+  "seen": [
+   "202612/t20261231_4007735.htm",
+   "202612/t20261228_4007458.htm",
+   "202612/t20261228_4007457.htm",
+   "202611/t20261109_4004260.htm",
+   "202604/t20260428_3988616.htm",
+   "202603/t20260326_3986134.htm"
+  ]
+ },
+ "files": {
+  "MX": {
+   "page": "https://www.diputados.gob.mx/LeyesBiblio/ref/ligie_2022.htm",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf",
+   "files": {
+    "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf": "Wed, 14 Oct 2026 18:07:48 GMT"
+   }
+  },
+  "IN": {
+   "page": "https://www.indiabudget.gov.in/",
+   "url": "https://www.indiabudget.gov.in/",
+   "files": {
+    "https://www.indiabudget.gov.in/doc/Finance_Bill.pdf": "Sat, 31 Jan 2026 19:06:18 GMT",
+    "https://www.indiabudget.gov.in/doc/memo.pdf": "Sat, 31 Jan 2026 23:06:46 GMT"
+   }
+  },
+  "KR": {
+   "page": "https://www.data.go.kr/data/15051179/fileData.do",
+   "url": "https://www.data.go.kr/catalog/15051179/fileData.json",
+   "name": "관세청_품목번호별 관세율표_20260211"
+  }
+ }
+}

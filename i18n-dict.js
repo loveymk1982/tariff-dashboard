@@ -1245,5 +1245,6 @@ window.I18N_DICT = {
 "출처 확인": ["Source", "查看来源"],
 "✓ 자동 갱신": ["✓ Auto-updated", "✓ 自动更新"],
 "자동 갱신": ["Auto-updated", "自动更新"],
-"적용일 #-#-#": ["applies #-#-#", "适用日 #-#-#"]
+"적용일 #-#-#": ["applies #-#-#", "适用日 #-#-#"],
+"{c} 관세정보 변경 확인 · 화면 값 영향 없음": ["{c}: tariff change detected · no effect on values shown", "{c}关税信息变更 · 不影响页面数值"]
 };

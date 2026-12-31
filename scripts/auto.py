@@ -2,13 +2,19 @@
 
 - 기준 파일은 고치지 않습니다. 원문이 달라진 값만 overrides 에 남기고 화면이 덧씌웁니다.
 - 읽지 못했거나 값이 이상하면 반영하지 않고 held(반영 예정) 또는 ok=False(확인 필요)로 둡니다.
-- 대상: 미국 일반관세(USITC HTS), EU CBAM 기본 배출계수·벤치마크(EU 관보 데이터).
+- 대상: 일반관세 - 미국(USITC HTS), EU(EU 관보의 결합품목분류), 중국(재정부 세칙 PDF),
+      CBAM 기본 배출계수·벤치마크(EU 관보 데이터),
+      원문 변경 감지만 - 멕시코·인도·한국 (기준 표식은 watch.json).
 """
 import re
 import json
+import time
+import subprocess
+import tempfile
 import html as html_lib
 import datetime as dt
 import urllib.parse
+import urllib.request
 
 SPARQL_URL = "https://publications.europa.eu/webapi/rdf/sparql"
 ACT_URL = "https://publications.europa.eu/resource/celex/"
@@ -256,3 +262,227 @@ def check_cbam(cbam, get, prev, today):
         print(f"  CBAM 개정 확인 실패: {e}", flush=True)
         return {"ok": False, "checked_at": today, "acts": prev.get("acts", []),
                 "overrides": prev.get("overrides", []), "source": "EU 관보 데이터(publications.europa.eu)"}
+
+
+# ── 공통: 코드별 세율 비교 (EU·중국) ─────────────────────────
+def _compare(cfg, imp, lookup, prev, today, applies, source_doc):
+    """lookup(code) → ("rate", 값) | ("odd", 원문 문구) | ("missing", "") | None(이 문서에는 없음)"""
+    changes, missing = [], []
+    old_list = (prev or {}).get("changes")
+    for p in cfg.get("products", []):
+        hs6 = p.get("hs6")
+        for sc in (p.get("sub_codes") or {}).get(imp) or []:
+            got = lookup(sc["code"])
+            if got is None:
+                continue
+            kind, val = got
+            if kind == "missing":
+                missing.append(sc["code"])
+                continue
+            old, key = float(sc["mfn_rate"]), f"{hs6}|{sc['code']}"
+            new = val if kind == "rate" else None
+            if new is not None and abs(new - old) < 0.001:
+                continue
+            reason = ""
+            if new is None:
+                reason = "세율 표기를 읽지 못함"
+            elif abs(new - old) > US_JUMP:
+                reason = "변동 폭이 커서 확인 필요"
+            elif p.get("is_primary") or hs6 == "8708.94":
+                reason = "합산 적용세율을 함께 고쳐야 해 확인 필요"
+            changes.append({"key": key, "hs6": hs6, "code": sc["code"], "old": old, "new": new,
+                            "raw": "" if new is not None else str(val), "status": "held" if reason else "applied",
+                            "reason": reason, "from": applies, "doc": source_doc,
+                            "first_seen": _first_seen(old_list, key, today)})
+    return changes, missing
+
+
+# ── EU 일반관세 (결합품목분류, 규정 2658/87 부속서) ──────────────
+EU_BASE = "31987R2658"
+
+
+def parse_eu_rate(text):
+    t = re.sub(r"\(\s*\d+\s*\)", "", text or "").strip()
+    if t == "Free":
+        return 0.0
+    return float(t.replace(",", ".")) if re.fullmatch(r"\d+(?:,\d+)?", t) else None
+
+
+def list_eu_acts(get, since):
+    query = f"""PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT DISTINCT ?celex ?date WHERE {{
+ ?b cdm:resource_legal_id_celex "{EU_BASE}"^^<http://www.w3.org/2001/XMLSchema#string> .
+ ?a cdm:resource_legal_amends_resource_legal ?b ; cdm:resource_legal_id_celex ?celex ; cdm:work_date_document ?date .
+ FILTER(?date >= "{since}"^^<http://www.w3.org/2001/XMLSchema#date>)
+}}"""
+    url = SPARQL_URL + "?" + urllib.parse.urlencode({"query": query, "format": "application/sparql-results+json"})
+    rows = json.loads(get(url, headers={"Accept": "application/sparql-results+json"}, timeout=90))
+    acts = [{"celex": r["celex"]["value"], "date": r["date"]["value"]} for r in rows["results"]["bindings"]]
+    if not acts:
+        raise RuntimeError("개정 법령 목록을 확인하지 못함")
+    return sorted(acts, key=lambda a: (a["date"], a["celex"]))
+
+
+def eu_lookup(doc):
+    rows = table_rows(doc)
+    table = {}
+    for c in rows:
+        d = re.sub(r"\D", "", c[0].split("(")[0]) if c else ""
+        if len(c) >= 3 and len(d) == 8:
+            table.setdefault(d, c[2])
+    full, text = len(table) > 5000, _text(doc)
+
+    def look(code):
+        d = re.sub(r"\D", "", code)[:8]
+        if d in table:
+            v = parse_eu_rate(table[d])
+            return ("rate", v) if v is not None else ("odd", table[d])
+        if full:
+            return ("missing", "")
+        if f"{d[:4]} {d[4:6]} {d[6:]}" in text:
+            return ("odd", "개정문에 언급")
+        return None
+    return look
+
+
+def check_eu(cfg, get, watch, prev, today):
+    prev = prev or {}
+    source = "https://eur-lex.europa.eu/oj/direct-access.html"
+    try:
+        acts = [a for a in list_eu_acts(get, watch["since"]) if a["celex"] not in watch["known"]]
+        merged, missing, notices = {}, [], []
+        for act in acts:
+            url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + act["celex"]
+            doc = get(ACT_URL + act["celex"], headers={"Accept": "application/xhtml+xml", "Accept-Language": "eng"},
+                      timeout=180)
+            applies = applies_from(doc, act["date"])
+            changes, miss = _compare(cfg, "PL", eu_lookup(doc), prev, today, applies, act["celex"])
+            for c in changes:
+                merged[c["key"]] = c
+            missing += miss
+            source = url
+            notices.append({"celex": act["celex"], "applies": applies, "count": len(changes), "url": url,
+                            "first_seen": _first_seen([{"key": n.get("celex"), **n} for n in prev.get("acts", [])],
+                                                      act["celex"], today)})
+        return {"ok": not missing, "checked_at": today, "missing": sorted(set(missing)),
+                "changes": list(merged.values()), "acts": notices, "source": source}
+    except Exception as e:
+        print(f"  EU 관세 확인 실패: {e}", flush=True)
+        return {"ok": False, "checked_at": today, "missing": [], "changes": prev.get("changes", []),
+                "acts": prev.get("acts", []), "source": source}
+
+
+# ── 중국 일반관세 (재정부 세칙 PDF와 공지 목록) ───────────────
+CN_LIST = "https://gss.mof.gov.cn/gzdt/zhengcefabu/"
+
+
+def download(url, path, timeout=300):
+    req = urllib.request.Request(url, headers={"User-Agent": "tariff-dashboard/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as r, open(path, "wb") as f:
+        while chunk := r.read(1 << 20):
+            f.write(chunk)
+
+
+def pdf_text(url):
+    with tempfile.TemporaryDirectory() as d:
+        download(url, f"{d}/a.pdf")
+        subprocess.run(["pdftotext", "-layout", f"{d}/a.pdf", f"{d}/a.txt"], check=True, capture_output=True)
+        with open(f"{d}/a.txt", encoding="utf-8") as f:
+            return f.read()
+
+
+def cn_lookup(text):
+    table = {}
+    for line in text.split("\n"):
+        m = re.match(r"\s*\d+\s+(\d{4})\.(\d{4})\s.*?\s(\d+(?:\.\d+)?)\s+\d+(?:\.\d+)?\s+东盟", line)
+        if m:
+            table[m[1] + m[2]] = float(m[3])
+    if len(table) < 5000:
+        raise RuntimeError("세칙 표를 읽지 못함")
+
+    def look(code):
+        d = re.sub(r"\D", "", code)[:8]
+        if d in table:
+            return ("rate", table[d])
+        same = {v for k, v in table.items() if k.startswith(d[:6])} if d[6:] == "00" else set()
+        return ("rate", same.pop()) if len(same) == 1 else ("missing", "")
+    return look
+
+
+def check_cn(cfg, get, watch, prev, today, read_pdf=pdf_text):
+    prev = prev or {}
+    try:
+        page = get(CN_LIST, timeout=60)
+        links = re.findall(r'<a href="\./(\d{6}/t\d+_\d+\.htm)"[^>]*title="([^"]+)"', page)
+        if not links:
+            raise RuntimeError("공지 목록을 읽지 못함")
+        notices, changes, missing = [], prev.get("changes", []), prev.get("missing", [])
+        year = watch["schedule_year"]
+        for path, title in links:
+            if path in watch["seen"] or not re.search("关税|进出口税则", title):
+                continue
+            url = CN_LIST + path
+            notices.append({"key": path, "title": title, "url": url,
+                            "first_seen": _first_seen(prev.get("notices"), path, today)})
+            m = re.search(r"进出口税则（(\d{4})）", title)
+            if m and int(m[1]) > year:
+                pdfs = re.findall(r'href="\./([^"]+\.pdf)"', get(url, timeout=60))
+                text = read_pdf(url.rsplit("/", 1)[0] + "/" + pdfs[0])
+                changes, missing = _compare(cfg, "CN", cn_lookup(text), prev, today, f"{m[1]}-01-01", url)
+        return {"ok": not missing, "checked_at": today, "missing": missing, "changes": changes,
+                "notices": notices, "source": CN_LIST}
+    except Exception as e:
+        print(f"  중국 관세 확인 실패: {e}", flush=True)
+        return {"ok": False, "checked_at": today, "missing": [], "changes": prev.get("changes", []),
+                "notices": prev.get("notices", []), "source": CN_LIST}
+
+
+# ── 원문 변경 감지만 (멕시코·인도·한국) ───────────────────────
+def last_modified(url):
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "tariff-dashboard/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.headers.get("Last-Modified") or ""
+
+
+def _retry(fn, tries=4, wait=8):
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(wait)
+
+
+def check_watch(get, watch, prev, today, head=last_modified, wait=8):
+    """기준 표식(watch.json)과 다르면 changed, 읽지 못하면 failed."""
+    prev, out = prev or {}, {}
+
+    def files(entry):
+        changed = []
+        for url, known in entry["files"].items():
+            now = _retry(lambda: head(url), wait=wait)
+            if not now:
+                raise RuntimeError("수정일 없음")
+            if now != known:
+                changed.append(f"{url.rsplit('/', 1)[-1]} 수정 {now}")
+        return changed
+
+    def kr(entry):
+        name = json.loads(_retry(lambda: get(entry["url"], tries=1), wait=wait)).get("alternateName", "")
+        if not name:
+            raise RuntimeError("파일명 없음")
+        return [] if name == entry["name"] else [f"새 파일 {name}"]
+
+    for cc, entry in watch.items():
+        try:
+            diff = kr(entry) if "name" in entry else files(entry)
+            item = {"status": "changed" if diff else "ok", "detail": diff}
+        except Exception as e:
+            print(f"  {cc} 원문 확인 실패: {e}", flush=True)
+            item = {"status": "failed", "detail": []}
+        item.update(url=entry.get("page") or entry["url"], checked_at=today)
+        if item["status"] == "changed":
+            item["first_seen"] = (prev.get(cc) or {}).get("first_seen") or today
+        out[cc] = item
+    return out

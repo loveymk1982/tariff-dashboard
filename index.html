@@ -793,6 +793,12 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
 #alert-list{border-top:1px solid var(--warn-bd);padding:4px 10px 6px;max-height:32vh;overflow:auto}
 #alert-list div{padding:3px 0;word-break:keep-all;overflow-wrap:anywhere}
 #alert-list a{color:var(--link);font-weight:700;white-space:nowrap}
+#docs-box{font-size:12px}
+#docs-box summary{cursor:pointer;padding:5px 0;border-bottom:1px solid var(--line)}
+#docs-box ul{margin:4px 0 8px;padding-left:18px}
+#docs-box li{padding:3px 0;word-break:keep-all;overflow-wrap:anywhere}
+#docs-box a{color:var(--link);font-weight:700}
+#docs-box small{color:var(--muted)}
 #map-warn{display:inline-flex;align-items:center;flex-shrink:0;font-size:11px;font-weight:800;color:var(--warn-tx);background:var(--warn-bg);border:1.5px solid var(--warn-bd);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .src-note{font-size:12px;font-weight:700;color:var(--warn-tx);background:var(--warn-bg);border:1px solid var(--warn-bd);border-left-width:5px;border-radius:7px;padding:8px 10px;margin-bottom:8px}
 @media (orientation: portrait) and (max-width: 840px){
@@ -973,7 +979,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           </div>
           <div class="matrix-scroll sticky-pool" id="products-container"></div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>
       </div>
     </section>
 
@@ -1035,7 +1041,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             </div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>
       </div>
     </section>
 
@@ -1073,7 +1079,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           <div class="table-scroll" id="cbam-ef"></div>
           <div class="chip-note" style="margin-top:6px">8708 하류제품의 기본값은 확인되지 않아 표에 없습니다.</div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>
       </div>
     </section>
 
@@ -1103,6 +1109,8 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             <div id="freq-box"></div>
             <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">각국 관세 정보 출처 · 검증 현황</div>
             <div id="src-box" class="table-scroll"></div>
+            <h3 style="font-size:13px;color:var(--ink);margin:12px 0 6px">출처·원문 모음 (눌러서 펼치기 · PDF는 열어서 저장)</h3>
+            <div id="docs-box"></div>
             <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">1) 실시간 환율 (Frankfurter ECB)</div>
             <div class="fx-strip" id="fx-strip"></div>
             <div style="font-size:12px;color:var(--ink-2);font-weight:800;margin-top:12px">2) 미국 USITC HTS REST API 대조 (HS 8708.94)</div>
@@ -1110,7 +1118,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             <div id="extra-api-box" style="margin-top:10px"></div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>
       </div>
     </section>
   <div id="privacy-note" hidden><svg viewBox="0 0 400 14" width="100%" style="display:block;margin:0 auto;max-width:400px" role="img" aria-label="접속통계: IP·위치·통신사·기기·시각·유입경로 수집, IP 1년 후 삭제 (Cloudflare)"><text x="0" y="10.5" font-size="10" fill="currentColor">접속통계: IP·위치·통신사·기기·시각·유입경로 수집, IP 1년 후 삭제 (Cloudflare)</text></svg></div>
@@ -1158,7 +1166,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
   </div>
 </div>
 
-<script src="i18n-dict.js?v=20261231a"></script>
+<script src="i18n-dict.js?v=20261231b"></script>
 <script src="i18n.js?v=20261225d"></script>
 <script>
 const ORDER = ["KR", "US", "MX", "PL", "IN", "CN"];
@@ -1327,7 +1335,7 @@ function renderMapList(){
         const st = rateStyle(r.status);
         return `<button type="button" class="ml-chip" data-imp="${code}" data-exp="${ex}"><svg viewBox="0 0 40 27"><use href="#flag-${ex}" width="40" height="27"/></svg><span>${esc(DATA.countries[ex].name)}</span><span class="ml-rate" style="background:${st.bg};color:${st.tx};border-color:${st.bd};${st.dash ? "border-style:dashed" : ""}">${esc(r.short_rate || r.display_rate)}</span>${r.trade_flag ? `<span class="ml-flag">${esc(r.trade_flag.label)}</span>` : ""}</button>`;
       }).join("") + `</div></div>`;
-  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>`;
+  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>`;
   box.querySelectorAll("[data-imp]").forEach(el => el.addEventListener("click", () => openModal(el.dataset.imp, el.dataset.exp, "fta")));
   document.getElementById("ml-sim").addEventListener("click", () => switchTab("sim"));
   document.getElementById("ml-cbam").addEventListener("click", openCbamPop);
@@ -1501,7 +1509,7 @@ function renderMap(){
       <text x="22" y="614" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}" data-fit="144">${T("역내산 충족·미충족 비교")}</text>
       <text x="22" y="631" font-size="10" font-weight="800" fill="${dk ? "#e2e8f0" : "#0f172a"}" data-fit="144">${T("실시간 환율 계산기 열기 ›")}</text>
     </g>
-    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.10.1 (R.53)</tspan></text>
+    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.11.1 (R.54)</tspan></text>
   `);
 
   svg.innerHTML = `
@@ -1846,8 +1854,15 @@ function srcCheck(imp, exp, hs6, shown, kind){
     }
     return srcTag("un", TAG_CHECK);
   }
-  if(imp === "US" && (DATA.auto?.us?.changes || []).some(c => c.status === "applied" && c.hs6 === hs6 && same(c.new))) return srcTag("ok", "✓ 자동 갱신");
+  if((DATA.auto?.[imp.toLowerCase()]?.changes || []).some(c => autoLive(c) && c.hs6 === hs6 && same(c.new))) return srcTag("ok", "✓ 자동 갱신");
   return v && v.mfn !== null && same(v.mfn) ? srcTag("ok", "✓ 원문 확인") : srcTag("un", TAG_CHECK);
+}
+/* 출처·원문 모음: 관세는 tariff_sources.json 의 documents, CBAM 은 cbam.json 의 sources */
+function renderDocs(){
+  const list = (SRC?.documents || []).concat((CBAM?.sources || []).map(s => ({ group: /CBAM|가격/.test(s.group) ? s.group : "CBAM · " + s.group, title: s.title, url: s.url })));
+  const groups = [...new Set(list.map(d => d.group))];
+  document.getElementById("docs-box").innerHTML = groups.map(g => `<details><summary><b>${esc(g)}</b> (${list.filter(d => d.group === g).length})</summary><ul>` +
+    list.filter(d => d.group === g).map(d => `<li>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>` : esc(d.title)}${d.kind ? ` <small>[${esc(d.kind)}]</small>` : ""}</li>`).join("") + `</ul></details>`).join("");
 }
 function renderSources(){
   if(!SRC) return;
@@ -2665,11 +2680,14 @@ async function applyMacroFx(){
 }
 
 /* 원문 대비 변경분(scripts/auto.py → data.json 의 auto)을 화면에 덧씌운다. 기준 파일은 그대로 둔다. */
-function applyAutoUs(){
-  (DATA.auto?.us?.changes || []).filter(c => c.status === "applied").forEach(c => {
-    const sc = (DATA.products || []).find(p => p.hs6 === c.hs6)?.sub_codes?.US?.find(x => x.code === c.code);
+/* 일반관세 자동 반영 대상: 미국(US) · EU(PL) · 중국(CN). 적용일이 지난 값만 바꾼다. */
+const AUTO_RATES = [["US", "us"], ["PL", "pl"], ["CN", "cn"]];
+const autoLive = c => c.status === "applied" && (!c.from || c.from <= todayStr());
+function applyAutoRates(){
+  AUTO_RATES.forEach(([imp, k]) => (DATA.auto?.[k]?.changes || []).filter(autoLive).forEach(c => {
+    const sc = (DATA.products || []).find(p => p.hs6 === c.hs6)?.sub_codes?.[imp]?.find(x => x.code === c.code);
     if(sc && Math.abs(sc.mfn_rate - c.old) < 0.001){ sc.mfn_rate = c.new; sc.mfn = c.new.toFixed(2) + "%"; }
-  });
+  }));
 }
 const todayStr = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
 function applyAutoCbam(){
@@ -2687,15 +2705,26 @@ function buildAlerts(){
   const a = DATA.auto, out = [];
   if(!a) return out;
   const recent = d => (Date.now() - new Date(d)) / 864e5 <= 30;
-  const us = a.us || {}, cb = a.cbam || {};
+  const cb = a.cbam || {};
   const country = k => DATA.countries?.[k]?.name || k;
-  const usUrl = us.source || "https://hts.usitc.gov/";
-  const ch = us.changes || [], held = ch.filter(c => c.status === "held"), done = ch.filter(c => c.status === "applied" && recent(c.first_seen));
-  const line = c => `HS ${c.code} · ${c.old}% → ${c.new === null ? c.raw || "-" : c.new + "%"}`;
-  if(held.length) out.push({ title: `${country("US")} 관세정보 변경 확인 · 반영 예정`, detail: held.map(line), url: usUrl });
-  if(done.length) out.push({ title: `${country("US")} 관세정보 변경 확인 · 반영 완료`, detail: done.map(line), url: usUrl });
-  if(us.ok === false) out.push({ title: `${country("US")} 관세 확인 (API 출처 참고)`, detail: (us.missing || []).map(c => `HS ${c}`), url: usUrl });
-
+  const usUrl = a.us?.source || "https://hts.usitc.gov/";
+  const line = c => `HS ${c.code} · ${c.old}% → ${c.new === null ? c.raw || "-" : c.new + "%"}${c.from && c.from > todayStr() ? ` · 적용일 ${c.from}` : ""}`;
+  AUTO_RATES.forEach(([imp, k]) => {
+    const r = a[k];
+    if(!r) return;
+    const url = r.source, ch = r.changes || [];
+    const held = ch.filter(c => !autoLive(c)), done = ch.filter(c => autoLive(c) && recent(c.first_seen));
+    const fresh = (r.notices || []).filter(n => !ch.length);   // 읽어 반영하지 않은 새 공지
+    if(held.length || fresh.length) out.push({ title: `${country(imp)} 관세정보 변경 확인 · 반영 예정`, detail: held.map(line).concat(fresh.map(n => n.title)), url: fresh[0]?.url || url });
+    if(done.length) out.push({ title: `${country(imp)} 관세정보 변경 확인 · 반영 완료`, detail: done.map(line), url });
+    const same = (r.acts || []).filter(x => !x.count && recent(x.first_seen));
+    if(!ch.length && same.length) out.push({ title: `${country(imp)} 관세정보 변경 확인 · 화면 값 영향 없음`, detail: same.map(x => `(EU) ${x.celex.slice(1, 5)}/${+x.celex.slice(6, 10)} · 적용일 ${x.applies}`), url });
+    if(r.ok === false) out.push({ title: `${country(imp)} 관세 확인 (API 출처 참고)`, detail: (r.missing || []).map(c => `HS ${c}`), url });
+  });
+  Object.entries(a.watch || {}).forEach(([k, w]) => {
+    if(w.status === "changed") out.push({ title: `${country(k)} 관세정보 변경 확인 · 반영 예정`, detail: w.detail || [], url: w.url });
+    if(w.status === "failed") out.push({ title: `${country(k)} 관세 확인 (API 출처 참고)`, detail: [], url: w.url });
+  });
   const euUrl = "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en";
   const act = x => `(EU) ${x.celex.slice(1, 5)}/${+x.celex.slice(6, 10)} · 적용일 ${x.applies || x.date}`;
   const state = x => x.status === "held" ? 0 : x.status === "no_effect" ? 2 : x.applies > todayStr() ? 0 : 1;
@@ -2757,7 +2786,7 @@ async function loadData(){
     if(subPremise) subPremise.innerHTML = '<span class="w-long">✓ 역내산율(원산지 기준) 충족 전제</span><span class="w-short">✓ 원산지 충족 전제</span>';
     const subMeta = document.getElementById("sub-meta");
     if(subMeta && DATA.meta?.subtitle) subMeta.textContent = DATA.meta.subtitle + " · 거점/관세율 클릭 시 상세 팝업";
-    applyAutoUs();
+    applyAutoRates();
     await applyMacroFx();
     applyLang();
     renderAlerts();
@@ -2766,8 +2795,8 @@ async function loadData(){
     renderMatrix();
     initSim();
     renderInfo();
-    try{ const r5 = await fetch("tariff_sources.json" + q, { cache: "no-store" }); if(r5.ok){ SRC = await r5.json(); renderMatrix(); calcSim(); renderSources(); } }catch(e){ console.error(e); }
-    try{ const r4 = await fetch("cbam.json" + q, { cache: "no-store" }); if(r4.ok){ CBAM = await r4.json(); applyAutoCbam(); initCbam(); renderFreq(); } }catch(e){ console.error(e); }
+    try{ const r5 = await fetch("tariff_sources.json" + q, { cache: "no-store" }); if(r5.ok){ SRC = await r5.json(); renderMatrix(); calcSim(); renderSources(); renderDocs(); } }catch(e){ console.error(e); }
+    try{ const r4 = await fetch("cbam.json" + q, { cache: "no-store" }); if(r4.ok){ CBAM = await r4.json(); applyAutoCbam(); initCbam(); renderFreq(); renderDocs(); } }catch(e){ console.error(e); }
   }catch(err){
     console.error(err);
     document.getElementById("sub-meta").textContent = "⚠ 데이터를 불러오지 못했습니다. 새로고침을 눌러 주세요.";

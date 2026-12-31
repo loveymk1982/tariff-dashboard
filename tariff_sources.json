@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-31",
  "scope": "일반관세(MFN) 원문 대조. 표시가 없는 추가관세·협정 특혜세율은 일반조사 값으로 더블체크가 필요합니다.",
  "sources": {
   "US": {
@@ -10,7 +10,7 @@
   "PL": {
    "name": "EU 결합품목분류(CN) 2026 · EU Access2Markets (8708.94.35 특혜)",
    "url": "https://trade.ec.europa.eu/access-to-markets/en/results?product=87089435&origin=KR&destination=PL",
-   "note": "한국산(D0265/11)·멕시코산(D0415/00) 8708.94 특혜 0% 확인. 한국·멕시코산 원산지 결정기준도 화면 표기와 일치 확인(ROSA). 그 밖의 특혜세율은 더블체크 필요. 8483.30.80 일반관세 3.4%는 CN 2026(이행규정 (EU) 2025/1926) 원문 재대조(2026-12-25)"
+   "note": "한국산(D0265/11)·멕시코산(D0415/00) 8708.94 특혜 0% 확인. 한국·멕시코산 원산지 결정기준도 화면 표기와 일치 확인(ROSA). 그 밖의 특혜세율은 더블체크 필요. 8483.30.80 일반관세 3.4%는 CN 2026(이행규정 (EU) 2025/1926) 원문 재대조(2026-12-25). EU 일반관세 27개는 CN 2027(이행규정 (EU) 2026/2163)과 일치(2026-12-31)"
   },
   "MX": {
    "name": "멕시코 LIGIE (2025-12-29 개정본)",
@@ -18,9 +18,9 @@
    "note": "PROSEC·협정 특혜세율은 더블체크 필요"
   },
   "CN": {
-   "name": "중화인민공화국 수출입세칙 2026 (국무원 관세세칙위원회)",
-   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/P020251231607833453633.pdf",
-   "note": "한-중 FTA·RCEP·APTA 협정세율 대조. 잠정(暫定)세율·보복관세는 더블체크 필요. 일반관세 9개 품목 원문 재대조(2026-12-25)"
+   "name": "중화인민공화국 진출구세칙 2027 (국무원 관세세칙위원회)",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/P020261229759987446161.pdf",
+   "note": "일반관세 27개 품목 2027 세칙 대조 일치(2026-12-31). 한-중 FTA·RCEP·APTA 협정세율 대조는 2026 세칙 기준. 잠정(暫定)세율·보복관세는 더블체크 필요"
   },
   "KR": {
    "name": "관세청 품목번호별 관세율표 (2026, 2026-02-11 파일)",
@@ -1826,5 +1826,117 @@
     "cepa": "한-인도 CEPA 양허 확인 안 됨"
    }
   }
- }
+ },
+ "documents": [
+  {
+   "group": "미국",
+   "title": "USITC HTS 관세율표 (일반·Special)",
+   "url": "https://hts.usitc.gov/"
+  },
+  {
+   "group": "미국",
+   "title": "USITC HTS 조회 API (8708.94)",
+   "url": "https://hts.usitc.gov/reststop/search?keyword=8708.94",
+   "kind": "API"
+  },
+  {
+   "group": "미국",
+   "title": "301조 강제노동 추가관세 고시 (FR 2026-15181, 화면 미반영)",
+   "url": "https://www.federalregister.gov/d/2026-15181",
+   "kind": "참고"
+  },
+  {
+   "group": "EU(폴란드)",
+   "title": "결합품목분류(CN) 2027: 이행규정 (EU) 2026/2163",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32026R2163",
+   "kind": "PDF"
+  },
+  {
+   "group": "EU(폴란드)",
+   "title": "결합품목분류(CN) 2026: 이행규정 (EU) 2025/1926",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32025R1926",
+   "kind": "PDF"
+  },
+  {
+   "group": "EU(폴란드)",
+   "title": "Access2Markets 8708.94.35 (한국산→폴란드)",
+   "url": "https://trade.ec.europa.eu/access-to-markets/en/results?product=87089435&origin=KR&destination=PL"
+  },
+  {
+   "group": "EU(폴란드)",
+   "title": "Access2Markets 8708.94.35 (멕시코산→폴란드)",
+   "url": "https://trade.ec.europa.eu/access-to-markets/en/results?product=87089435&origin=MX&destination=PL"
+  },
+  {
+   "group": "중국",
+   "title": "진출구세칙 2027 (약 57MB)",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/P020261229759987446161.pdf",
+   "kind": "PDF"
+  },
+  {
+   "group": "중국",
+   "title": "진출구세칙 2026 (협정세율 대조분, 약 70MB)",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/P020251231607833453633.pdf",
+   "kind": "PDF"
+  },
+  {
+   "group": "중국",
+   "title": "국무원 관세세칙위원회 공지 목록 (변경 감시)",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/"
+  },
+  {
+   "group": "멕시코",
+   "title": "LIGIE 관세법 (2025-12-29 개정 반영본)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf",
+   "kind": "PDF"
+  },
+  {
+   "group": "멕시코",
+   "title": "LIGIE 개정 이력 (연방 하원)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/ligie_2022.htm"
+  },
+  {
+   "group": "멕시코",
+   "title": "연방관보 DOF",
+   "url": "https://dof.gob.mx/"
+  },
+  {
+   "group": "인도",
+   "title": "CBIC 관세율표 (첫 화면, 장별 직접 링크 없음)",
+   "url": "https://www.cbic.gov.in/"
+  },
+  {
+   "group": "인도",
+   "title": "Union Budget: Finance Bill (관세 변경, 감시 대상)",
+   "url": "https://www.indiabudget.gov.in/doc/Finance_Bill.pdf",
+   "kind": "PDF"
+  },
+  {
+   "group": "인도",
+   "title": "Union Budget: Explanatory Memorandum",
+   "url": "https://www.indiabudget.gov.in/doc/memo.pdf",
+   "kind": "PDF"
+  },
+  {
+   "group": "인도",
+   "title": "한-인도 CEPA 2009 양허표 (링크 미등록, 보관 문서)"
+  },
+  {
+   "group": "한국",
+   "title": "관세청 품목번호별 관세율표 (2026-02-11 파일)",
+   "url": "https://www.data.go.kr/data/15051179/fileData.do",
+   "kind": "파일"
+  },
+  {
+   "group": "한국",
+   "title": "관세청 국가별 관세율표",
+   "url": "https://www.data.go.kr/data/15051176/fileData.do",
+   "kind": "파일"
+  },
+  {
+   "group": "한국",
+   "title": "UNI-PASS (관세율 조회)",
+   "url": "https://unipass.customs.go.kr/"
+  }
+ ]
 }

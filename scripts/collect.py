@@ -382,14 +382,25 @@ def main():
     prev_auto = prev.get("auto") or {}
     with open("cbam.json", encoding="utf-8") as f:
         cbam_base = json.load(f)
+    with open("watch.json", encoding="utf-8") as f:
+        watch = json.load(f)
     auto_data = {
         "us": auto.check_us(cfg, us_rows, prev_auto.get("us"), TODAY.isoformat()),
         "cbam": auto.check_cbam(cbam_base, http_get, prev_auto.get("cbam"), TODAY.isoformat()),
+        "pl": auto.check_eu(cfg, http_get, watch["eu"], prev_auto.get("pl"), TODAY.isoformat()),
+        "cn": auto.check_cn(cfg, http_get, watch["cn"], prev_auto.get("cn"), TODAY.isoformat()),
+        "watch": auto.check_watch(http_get, watch["files"], prev_auto.get("watch"), TODAY.isoformat()),
     }
     if not auto_data["us"]["ok"]:
         errors.append("미국 일반관세 자동 확인 실패 또는 세번 없음")
     if not auto_data["cbam"]["ok"]:
         errors.append("CBAM 개정 자동 확인 실패")
+    for name, key in (("EU", "pl"), ("중국", "cn")):
+        if not auto_data[key]["ok"]:
+            errors.append(f"{name} 일반관세 자동 확인 실패 또는 세번 없음")
+    for cc, w in auto_data["watch"].items():
+        if w["status"] == "failed":
+            errors.append(f"{cc} 원문 변경 확인 실패")
 
     # 3. 선택 API: 관세청 UNI-PASS & WTO
     unipass_fx = prev.get("api_checks", {}).get("unipass_fx")
