@@ -16,6 +16,8 @@ import urllib.error
 import urllib.parse
 import xml.etree.ElementTree as ET
 
+import auto
+
 KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
 TODAY = NOW.date()
@@ -80,7 +82,7 @@ def fetch_fx_rates():
     }
 
 
-def fetch_usitc_hts(hs_prefixes):
+def fetch_usitc_hts(hs_prefixes, raw_rows=None):
     """미국 USITC HTS 공식 REST API (키 불필요)로 8708.94 등 세번별 공식 MFN·FTA 조회."""
     results = {}
     for hs6 in hs_prefixes:
@@ -89,6 +91,8 @@ def fetch_usitc_hts(hs_prefixes):
         try:
             raw = json.loads(http_get(url, headers={"Accept": "application/json"}, tries=2, timeout=20))
             items = raw.get("results") if isinstance(raw, dict) else raw
+            if raw_rows is not None:
+                raw_rows[hs6] = items or []
             matched = []
             for row in (items or []):
                 htsno = (row.get("htsno") or "").strip()
@@ -364,14 +368,28 @@ def main():
     # 2. 미국 USITC HTS 공식 API 대조
     hs_list = [p["hs6"] for p in cfg.get("products", []) if p.get("hs6")]
     usitc = prev.get("api_checks", {}).get("usitc") or {}
+    us_rows = {}
     try:
-        got_usitc = fetch_usitc_hts(hs_list)
+        got_usitc = fetch_usitc_hts(hs_list, us_rows)
         if any(v.get("items") for v in got_usitc.values()):
             usitc = got_usitc
         else:
             errors.append("USITC HTS API: 조회 결과 없음(이전값 유지)")
     except Exception as e:
         errors.append(f"USITC HTS API: {e}")
+
+    # 원문 대비 변경분 (자동 반영·안내). 기준 파일은 고치지 않는다.
+    prev_auto = prev.get("auto") or {}
+    with open("cbam.json", encoding="utf-8") as f:
+        cbam_base = json.load(f)
+    auto_data = {
+        "us": auto.check_us(cfg, us_rows, prev_auto.get("us"), TODAY.isoformat()),
+        "cbam": auto.check_cbam(cbam_base, http_get, prev_auto.get("cbam"), TODAY.isoformat()),
+    }
+    if not auto_data["us"]["ok"]:
+        errors.append("미국 일반관세 자동 확인 실패 또는 세번 없음")
+    if not auto_data["cbam"]["ok"]:
+        errors.append("CBAM 개정 자동 확인 실패")
 
     # 3. 선택 API: 관세청 UNI-PASS & WTO
     unipass_fx = prev.get("api_checks", {}).get("unipass_fx")
@@ -428,6 +446,7 @@ def main():
             "unipass_fx": unipass_fx,
             "wto": wto_check,
         },
+        "auto": auto_data,
         "ai_brief": brief,
         "news": news,
         "errors": errors,

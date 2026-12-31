@@ -270,7 +270,8 @@
     "acts": [
       "2025/2621",
       "2026/1740"
-    ]
+    ],
+    "reviewed": ["32025R2621R(01)"]
   },
   "basis": {
     "headline": "기본값(Default Value) · 직접배출 · Column B 벤치마크",

@@ -1230,5 +1230,20 @@ window.I18N_DICT = {
 "일부 값 더블체크 필요": ["Double-check values", "部分数值需复核"],
 "원산지 충족 전제": ["Origin met", "满足原产地"],
 "카드": ["Cards", "卡片"],
-"카드 보기": ["Card view", "卡片视图"]
+"카드 보기": ["Card view", "卡片视图"],
+"{c} 관세정보 변경 확인 · 반영 예정": ["{c}: tariff change detected · pending", "{c}关税信息变更 · 待反映"],
+"{c} 관세정보 변경 확인 · 반영 완료": ["{c}: tariff change detected · applied", "{c}关税信息变更 · 已反映"],
+"{c} 관세 확인 (API 출처 참고)": ["Check {c} tariff (see API source)", "请核对{c}关税（参见API来源）"],
+"EU CBAM 개정 확인 · 반영 예정": ["EU CBAM amendment · pending", "欧盟CBAM修订 · 待反映"],
+"EU CBAM 개정 확인 · 반영 완료": ["EU CBAM amendment · applied", "欧盟CBAM修订 · 已反映"],
+"EU CBAM 개정 확인 · 화면 값 영향 없음": ["EU CBAM amendment · no effect on values shown", "欧盟CBAM修订 · 不影响页面数值"],
+"EU CBAM 확인 (API 출처 참고)": ["Check EU CBAM (see API source)", "请核对欧盟CBAM（参见API来源）"],
+"EU CBAM 인증서 가격 확인 (API 출처 참고)": ["Check EU CBAM certificate price (see API source)", "请核对CBAM证书价格（参见API来源）"],
+"관세 자동 확인 지연 (API 출처 참고)": ["Automatic tariff check delayed (see API source)", "关税自动核查延迟（参见API来源）"],
+"자세히": ["Details", "详情"],
+"접기": ["Close", "收起"],
+"출처 확인": ["Source", "查看来源"],
+"✓ 자동 갱신": ["✓ Auto-updated", "✓ 自动更新"],
+"자동 갱신": ["Auto-updated", "自动更新"],
+"적용일 #-#-#": ["applies #-#-#", "适用日 #-#-#"]
 };

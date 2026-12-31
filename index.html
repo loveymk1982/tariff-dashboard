@@ -202,7 +202,7 @@ main{width:100%;padding:6px max(8px,env(safe-area-inset-right,0px)) 16px max(8px
 /* ===== 1. Executive 관세 지도 캔버스 ===== */
 .map-shell{
   width:100%;max-width:1480px;margin:0 auto;
-  height:calc(100dvh - var(--hdr-h) - 12px);
+  height:calc(100dvh - var(--hdr-h) - 12px - var(--alert-h,0px));
   min-height:290px;max-height:830px;
   background:var(--surface);border:1px solid var(--card-border);
   border-radius:10px;box-shadow:0 4px 20px rgba(15,23,42,.07);
@@ -260,7 +260,7 @@ html[data-theme="dark"] .map-zoom-ctrls .zm-lbl{color:#93c5fd}
 @media (max-height: 520px) and (orientation: landscape){
   :root{--hdr-h:35px}
   main{padding:3px max(6px,env(safe-area-inset-right,0px)) 3px max(6px,env(safe-area-inset-left,0px))}
-  .map-shell{height:calc(100dvh - var(--hdr-h) - 6px);min-height:0;border-radius:8px}
+  .map-shell{height:calc(100dvh - var(--hdr-h) - 6px - var(--alert-h,0px));min-height:0;border-radius:8px}
   .map-subbar{padding:2.5px 8px}
   .sub-hint{display:none}
   .brand-title{font-size:12px}
@@ -786,6 +786,13 @@ body:not(.force-landscape) .icon-btn{width:var(--tool-w)!important;flex-shrink:0
 :root{--warn-tx:#92400e;--warn-bg:#fef3c7;--warn-bd:#d97706}
 html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-bd:#d97706}
 .src-tag.un,html[data-theme="dark"] .src-tag.un{font-size:10px;font-weight:800;color:var(--warn-tx);background:var(--warn-bg);border:1.5px solid var(--warn-bd);white-space:nowrap;letter-spacing:-.3px}
+#alert-bar{flex-shrink:0;margin:4px 8px 0;border:1.5px solid var(--warn-bd);background:var(--warn-bg);color:var(--warn-tx);border-radius:6px;font-size:11.5px;line-height:1.45}
+#alert-bar[hidden],#alert-list[hidden]{display:none}
+#alert-head{display:flex;width:100%;gap:8px;align-items:center;justify-content:center;background:none;border:0;color:inherit;font:inherit;font-weight:800;padding:4px 8px;cursor:pointer;text-align:center;word-break:keep-all}
+#alert-head .al-more{flex-shrink:0;font-weight:600;text-decoration:underline}
+#alert-list{border-top:1px solid var(--warn-bd);padding:4px 10px 6px;max-height:32vh;overflow:auto}
+#alert-list div{padding:3px 0;word-break:keep-all;overflow-wrap:anywhere}
+#alert-list a{color:var(--link);font-weight:700;white-space:nowrap}
 #map-warn{display:inline-flex;align-items:center;flex-shrink:0;font-size:11px;font-weight:800;color:var(--warn-tx);background:var(--warn-bg);border:1.5px solid var(--warn-bd);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .src-note{font-size:12px;font-weight:700;color:var(--warn-tx);background:var(--warn-bg);border:1px solid var(--warn-bd);border-left-width:5px;border-radius:7px;padding:8px 10px;margin-bottom:8px}
 @media (orientation: portrait) and (max-width: 840px){
@@ -900,6 +907,11 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
     <button id="enter-rotate-btn" type="button">↻ 가로 전체화면</button>
   </div>
 
+  <div id="alert-bar" hidden>
+    <button type="button" id="alert-head" aria-expanded="false"></button>
+    <div id="alert-list" hidden></div>
+  </div>
+
   <main>
     <!-- 1. 관세 지도 뷰 -->
     <section id="view-map" class="view-panel active">
@@ -961,7 +973,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           </div>
           <div class="matrix-scroll sticky-pool" id="products-container"></div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>
       </div>
     </section>
 
@@ -1023,7 +1035,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             </div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>
       </div>
     </section>
 
@@ -1061,7 +1073,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           <div class="table-scroll" id="cbam-ef"></div>
           <div class="chip-note" style="margin-top:6px">8708 하류제품의 기본값은 확인되지 않아 표에 없습니다.</div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>
       </div>
     </section>
 
@@ -1098,7 +1110,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             <div id="extra-api-box" style="margin-top:10px"></div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>
       </div>
     </section>
   <div id="privacy-note" hidden><svg viewBox="0 0 400 14" width="100%" style="display:block;margin:0 auto;max-width:400px" role="img" aria-label="접속통계: IP·위치·통신사·기기·시각·유입경로 수집, IP 1년 후 삭제 (Cloudflare)"><text x="0" y="10.5" font-size="10" fill="currentColor">접속통계: IP·위치·통신사·기기·시각·유입경로 수집, IP 1년 후 삭제 (Cloudflare)</text></svg></div>
@@ -1146,7 +1158,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
   </div>
 </div>
 
-<script src="i18n-dict.js?v=20261226d"></script>
+<script src="i18n-dict.js?v=20261231a"></script>
 <script src="i18n.js?v=20261225d"></script>
 <script>
 const ORDER = ["KR", "US", "MX", "PL", "IN", "CN"];
@@ -1315,7 +1327,7 @@ function renderMapList(){
         const st = rateStyle(r.status);
         return `<button type="button" class="ml-chip" data-imp="${code}" data-exp="${ex}"><svg viewBox="0 0 40 27"><use href="#flag-${ex}" width="40" height="27"/></svg><span>${esc(DATA.countries[ex].name)}</span><span class="ml-rate" style="background:${st.bg};color:${st.tx};border-color:${st.bd};${st.dash ? "border-style:dashed" : ""}">${esc(r.short_rate || r.display_rate)}</span>${r.trade_flag ? `<span class="ml-flag">${esc(r.trade_flag.label)}</span>` : ""}</button>`;
       }).join("") + `</div></div>`;
-  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.9.3 (R.52)</span></div>`;
+  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.10.1 (R.53)</span></div>`;
   box.querySelectorAll("[data-imp]").forEach(el => el.addEventListener("click", () => openModal(el.dataset.imp, el.dataset.exp, "fta")));
   document.getElementById("ml-sim").addEventListener("click", () => switchTab("sim"));
   document.getElementById("ml-cbam").addEventListener("click", openCbamPop);
@@ -1489,7 +1501,7 @@ function renderMap(){
       <text x="22" y="614" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}" data-fit="144">${T("역내산 충족·미충족 비교")}</text>
       <text x="22" y="631" font-size="10" font-weight="800" fill="${dk ? "#e2e8f0" : "#0f172a"}" data-fit="144">${T("실시간 환율 계산기 열기 ›")}</text>
     </g>
-    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.9.3 (R.52)</tspan></text>
+    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.10.1 (R.53)</tspan></text>
   `);
 
   svg.innerHTML = `
@@ -1834,6 +1846,7 @@ function srcCheck(imp, exp, hs6, shown, kind){
     }
     return srcTag("un", TAG_CHECK);
   }
+  if(imp === "US" && (DATA.auto?.us?.changes || []).some(c => c.status === "applied" && c.hs6 === hs6 && same(c.new))) return srcTag("ok", "✓ 자동 갱신");
   return v && v.mfn !== null && same(v.mfn) ? srcTag("ok", "✓ 원문 확인") : srcTag("un", TAG_CHECK);
 }
 function renderSources(){
@@ -2293,6 +2306,7 @@ document.addEventListener("keydown", e => { if(e.key === "Escape") closeCbamPop(
 let CBAM = null;
 const cbamBm = (c, ex, y) => c.bm_by_country ? c.bm_by_country[ex] : (typeof c.bm === "number" ? c.bm : c.bm[y >= 2028 ? "2028" : "2027"]);
 const cbamEurPerTon = (c, ex, y, price) => Math.max(0, c.dv[ex] * (1 + CBAM.markup[y]) - CBAM.factors[y] * cbamBm(c, ex, y)) * price;
+const aluBm = (c, primary) => (primary ? Math.max : Math.min)(...Object.values(c.bm_by_country));
 const matTag = c => `<span class="mat-tag mat-${c.metal}">${c.metal === "alu" ? "알루미늄" : "철강"}</span>`;
 
 function drawCbam(){
@@ -2302,7 +2316,7 @@ function drawCbam(){
   const ton = val("cbam-ton"), price = val("cbam-price"), fx = val("cbam-fx");
   const isKrw = document.getElementById("cbam-unit").value === "krw";
   const years = Object.keys(CBAM.factors);
-  const bmTxt = c.bm_by_country ? "1차(K) 1.485 / 2차(L) 0.148" : (typeof c.bm === "number" ? c.bm : `${c.bm["2027"]} ('27) → ${c.bm["2028"]} ('28~)`);
+  const bmTxt = c.bm_by_country ? `1차(K) ${aluBm(c, true)} / 2차(L) ${aluBm(c, false)}` : (typeof c.bm === "number" ? c.bm : `${c.bm["2027"]} ('27) → ${c.bm["2028"]} ('28~)`);
 
   /* 선택한 CN코드·국가의 배출계수와 기준 시점 */
   const eb = CBAM.ef_basis, chk = DATA.ef_check, sc = document.getElementById("cbam-country").value || CBAM.exporters[0];
@@ -2394,7 +2408,7 @@ function initCbam(){
     CBAM.exporters.map(ex => `<th>${inlineFlagHtml(ex)} ${esc(DATA.countries[ex].name)}</th>`).join("") + `<th>Column B<small>벤치마크 tCO₂/t</small></th></tr></thead><tbody>` +
     CBAM.codes.map(c => `<tr><td><b>${esc(c.cn)}</b> ${matTag(c)}</td>` +
       CBAM.exporters.map(ex => `<td><b>${c.dv[ex].toFixed(3)}</b><small>'27(+${Math.round(CBAM.markup["2027"] * 100)}%) ${(c.dv[ex] * (1 + CBAM.markup["2027"])).toFixed(3)}</small><small>'28~(+${Math.round(CBAM.markup["2028"] * 100)}%) ${(c.dv[ex] * (1 + CBAM.markup["2028"])).toFixed(3)}</small></td>`).join("") +
-      `<td>${c.bm_by_country ? `<small>1차 1.485</small><small>2차 0.148</small>` : typeof c.bm === "number" ? c.bm.toFixed(3) : `<small>'27 ${c.bm["2027"]}</small><small>'28~ ${c.bm["2028"]}</small>`}</td></tr>`).join("") + `</tbody></table>`;
+      `<td>${c.bm_by_country ? `<small>1차 ${aluBm(c, true)}</small><small>2차 ${aluBm(c, false)}</small>` : typeof c.bm === "number" ? c.bm.toFixed(3) : `<small>'27 ${c.bm["2027"]}</small><small>'28~ ${c.bm["2028"]}</small>`}</td></tr>`).join("") + `</tbody></table>`;
   document.getElementById("cbam-premise").innerHTML = `⚠ ${esc(CBAM.premise)}<div class="cbam-warn-sub">${esc(CBAM.downstream_note)}</div>`;
   const sel = document.getElementById("cbam-cn");
   const keep = Math.max(0, sel.selectedIndex);
@@ -2650,6 +2664,70 @@ async function applyMacroFx(){
   }catch(e){ console.warn("매크로 환율 연동 실패, 자체 수집값 사용", e); }
 }
 
+/* 원문 대비 변경분(scripts/auto.py → data.json 의 auto)을 화면에 덧씌운다. 기준 파일은 그대로 둔다. */
+function applyAutoUs(){
+  (DATA.auto?.us?.changes || []).filter(c => c.status === "applied").forEach(c => {
+    const sc = (DATA.products || []).find(p => p.hs6 === c.hs6)?.sub_codes?.US?.find(x => x.code === c.code);
+    if(sc && Math.abs(sc.mfn_rate - c.old) < 0.001){ sc.mfn_rate = c.new; sc.mfn = c.new.toFixed(2) + "%"; }
+  });
+}
+const todayStr = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+function applyAutoCbam(){
+  (DATA.auto?.cbam?.overrides || []).filter(o => o.from <= todayStr()).forEach(o => {
+    const c = CBAM.codes.find(x => x.cn === o.cn);
+    if(!c) return;
+    if(o.kind === "dv") c.dv[o.slot] = o.new;
+    else if(c.bm_by_country) c.bm_by_country[o.slot] = o.new;
+    else if(o.slot) c.bm[o.slot] = o.new;
+    else c.bm = o.new;
+  });
+}
+/* 안내 문구: 변경 확인(반영 완료/예정/영향 없음)과 확인 실패. 해결된 항목은 30일 뒤 내린다. */
+function buildAlerts(){
+  const a = DATA.auto, out = [];
+  if(!a) return out;
+  const recent = d => (Date.now() - new Date(d)) / 864e5 <= 30;
+  const us = a.us || {}, cb = a.cbam || {};
+  const country = k => DATA.countries?.[k]?.name || k;
+  const usUrl = us.source || "https://hts.usitc.gov/";
+  const ch = us.changes || [], held = ch.filter(c => c.status === "held"), done = ch.filter(c => c.status === "applied" && recent(c.first_seen));
+  const line = c => `HS ${c.code} · ${c.old}% → ${c.new === null ? c.raw || "-" : c.new + "%"}`;
+  if(held.length) out.push({ title: `${country("US")} 관세정보 변경 확인 · 반영 예정`, detail: held.map(line), url: usUrl });
+  if(done.length) out.push({ title: `${country("US")} 관세정보 변경 확인 · 반영 완료`, detail: done.map(line), url: usUrl });
+  if(us.ok === false) out.push({ title: `${country("US")} 관세 확인 (API 출처 참고)`, detail: (us.missing || []).map(c => `HS ${c}`), url: usUrl });
+
+  const euUrl = "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en";
+  const act = x => `(EU) ${x.celex.slice(1, 5)}/${+x.celex.slice(6, 10)} · 적용일 ${x.applies || x.date}`;
+  const state = x => x.status === "held" ? 0 : x.status === "no_effect" ? 2 : x.applies > todayStr() ? 0 : 1;
+  const acts = (cb.acts || []).filter(x => x.status === "held" || recent(x.first_seen) || x.applies > todayStr());
+  [["EU CBAM 개정 확인 · 반영 예정", 0], ["EU CBAM 개정 확인 · 반영 완료", 1], ["EU CBAM 개정 확인 · 화면 값 영향 없음", 2]].forEach(([title, k]) => {
+    const list = acts.filter(x => state(x) === k);
+    if(list.length) out.push({ title, detail: list.map(act), url: list[list.length - 1].url });
+  });
+  if(cb.ok === false || DATA.ef_check?.ok === false) out.push({ title: "EU CBAM 확인 (API 출처 참고)", detail: [], url: euUrl });
+  if(DATA.cbam_price?.ok === false) out.push({ title: "EU CBAM 인증서 가격 확인 (API 출처 참고)", detail: [], url: DATA.cbam_price.source });
+  if(a.cbam && DATA.generated_at && (Date.now() - new Date(DATA.generated_at)) / 864e5 > 10)
+    out.push({ title: "관세 자동 확인 지연 (API 출처 참고)", detail: [`마지막 확인 ${DATA.generated_at.slice(0, 10)}`], url: usUrl });
+  return out;
+}
+function renderAlerts(){
+  const list = buildAlerts(), bar = document.getElementById("alert-bar");
+  bar.hidden = !list.length;
+  const room = () => document.documentElement.style.setProperty("--alert-h", list.length ? (document.getElementById("alert-head").offsetHeight + 7) + "px" : "0px");
+  if(!list.length){ room(); return; }
+  const open = !document.getElementById("alert-list").hidden;
+  document.getElementById("alert-head").innerHTML = `<span>⚠ ${esc(list[0].title)}</span>${list.length > 1 ? `<span>+${list.length - 1}</span>` : ""}<span class="al-more">${open ? "접기" : "자세히"}</span>`;
+  document.getElementById("alert-list").innerHTML = list.map(x => `<div><b>${esc(x.title)}</b>${x.detail.map(d => `<br><span>${esc(d)}</span>`).join("")} <a href="${esc(x.url)}" target="_blank" rel="noopener">출처 확인</a></div>`).join("");
+  applyLang();
+  room();
+}
+document.getElementById("alert-head").addEventListener("click", () => {
+  const box = document.getElementById("alert-list");
+  box.hidden = !box.hidden;
+  document.getElementById("alert-head").setAttribute("aria-expanded", String(!box.hidden));
+  renderAlerts();
+});
+
 async function loadData(){
   const rf = document.getElementById("rf-btn");
   rf.disabled = true;
@@ -2679,15 +2757,17 @@ async function loadData(){
     if(subPremise) subPremise.innerHTML = '<span class="w-long">✓ 역내산율(원산지 기준) 충족 전제</span><span class="w-short">✓ 원산지 충족 전제</span>';
     const subMeta = document.getElementById("sub-meta");
     if(subMeta && DATA.meta?.subtitle) subMeta.textContent = DATA.meta.subtitle + " · 거점/관세율 클릭 시 상세 팝업";
+    applyAutoUs();
     await applyMacroFx();
     applyLang();
+    renderAlerts();
 
     renderMap();
     renderMatrix();
     initSim();
     renderInfo();
     try{ const r5 = await fetch("tariff_sources.json" + q, { cache: "no-store" }); if(r5.ok){ SRC = await r5.json(); renderMatrix(); calcSim(); renderSources(); } }catch(e){ console.error(e); }
-    try{ const r4 = await fetch("cbam.json" + q, { cache: "no-store" }); if(r4.ok){ CBAM = await r4.json(); initCbam(); renderFreq(); } }catch(e){ console.error(e); }
+    try{ const r4 = await fetch("cbam.json" + q, { cache: "no-store" }); if(r4.ok){ CBAM = await r4.json(); applyAutoCbam(); initCbam(); renderFreq(); } }catch(e){ console.error(e); }
   }catch(err){
     console.error(err);
     document.getElementById("sub-meta").textContent = "⚠ 데이터를 불러오지 못했습니다. 새로고침을 눌러 주세요.";
