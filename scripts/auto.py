@@ -480,7 +480,12 @@ def check_watch(get, watch, prev, today, head=last_modified, wait=8):
             item = {"status": "changed" if diff else "ok", "detail": diff}
         except Exception as e:
             print(f"  {cc} 원문 확인 실패: {e}", flush=True)
-            item = {"status": "failed", "detail": []}
+            old = prev.get(cc) or {}
+            fails = old.get("fails", 1 if old.get("status") == "failed" else 0) + 1
+            # 이미 감지한 변경은 접속 실패로 지우지 않는다
+            item = ({"status": "changed", "detail": old.get("detail", [])} if old.get("status") == "changed"
+                    else {"status": "failed", "detail": []})
+            item["fails"] = fails
         item.update(url=entry.get("page") or entry["url"], checked_at=today)
         if item["status"] == "changed":
             item["first_seen"] = (prev.get(cc) or {}).get("first_seen") or today

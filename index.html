@@ -794,6 +794,12 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
 #alert-list div{padding:3px 0;word-break:keep-all;overflow-wrap:anywhere}
 #alert-list a{color:var(--link);font-weight:700;white-space:nowrap}
 #docs-box{font-size:12px}
+#docs-box .dchip{display:inline-block;font-size:10px;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px;white-space:nowrap}
+#docs-box .dchip.auto{color:#15803d}
+#docs-box .dchip.watch{color:#b45309}
+[data-theme="dark"] #docs-box .dchip.auto{color:#4ade80}
+[data-theme="dark"] #docs-box .dchip.watch{color:#fbbf24}
+#docs-box .dnote{margin:0 0 6px;color:var(--muted);line-height:1.8}
 #docs-box summary{cursor:pointer;padding:5px 0;border-bottom:1px solid var(--line)}
 #docs-box ul{margin:4px 0 8px;padding-left:18px}
 #docs-box li{padding:3px 0;word-break:keep-all;overflow-wrap:anywhere}
@@ -979,7 +985,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           </div>
           <div class="matrix-scroll sticky-pool" id="products-container"></div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.2 (R.55)</span></div>
       </div>
     </section>
 
@@ -1041,7 +1047,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             </div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.2 (R.55)</span></div>
       </div>
     </section>
 
@@ -1079,7 +1085,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
           <div class="table-scroll" id="cbam-ef"></div>
           <div class="chip-note" style="margin-top:6px">8708 하류제품의 기본값은 확인되지 않아 표에 없습니다.</div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.2 (R.55)</span></div>
       </div>
     </section>
 
@@ -1118,7 +1124,7 @@ html[data-theme="dark"]{--warn-tx:#fcd34d;--warn-bg:rgba(217,119,6,.22);--warn-b
             <div id="extra-api-box" style="margin-top:10px"></div>
           </div>
         </div>
-        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>
+        <div class="cp-mark">Copyright © YMK <span class="ver">| R.11.2 (R.55)</span></div>
       </div>
     </section>
   <div id="privacy-note" hidden><svg viewBox="0 0 400 14" width="100%" style="display:block;margin:0 auto;max-width:400px" role="img" aria-label="접속통계: IP·위치·통신사·기기·시각·유입경로 수집, IP 1년 후 삭제 (Cloudflare)"><text x="0" y="10.5" font-size="10" fill="currentColor">접속통계: IP·위치·통신사·기기·시각·유입경로 수집, IP 1년 후 삭제 (Cloudflare)</text></svg></div>
@@ -1335,7 +1341,7 @@ function renderMapList(){
         const st = rateStyle(r.status);
         return `<button type="button" class="ml-chip" data-imp="${code}" data-exp="${ex}"><svg viewBox="0 0 40 27"><use href="#flag-${ex}" width="40" height="27"/></svg><span>${esc(DATA.countries[ex].name)}</span><span class="ml-rate" style="background:${st.bg};color:${st.tx};border-color:${st.bd};${st.dash ? "border-style:dashed" : ""}">${esc(r.short_rate || r.display_rate)}</span>${r.trade_flag ? `<span class="ml-flag">${esc(r.trade_flag.label)}</span>` : ""}</button>`;
       }).join("") + `</div></div>`;
-  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.11.1 (R.54)</span></div>`;
+  }).join("") + `<div class="ml-tools"><button type="button" id="ml-sim">관세 시뮬레이션</button><button type="button" id="ml-cbam">CBAM 비용 요약</button></div><div class="ml-copy">Copyright © YMK <span class="ver">| R.11.2 (R.55)</span></div>`;
   box.querySelectorAll("[data-imp]").forEach(el => el.addEventListener("click", () => openModal(el.dataset.imp, el.dataset.exp, "fta")));
   document.getElementById("ml-sim").addEventListener("click", () => switchTab("sim"));
   document.getElementById("ml-cbam").addEventListener("click", openCbamPop);
@@ -1509,7 +1515,7 @@ function renderMap(){
       <text x="22" y="614" font-size="9.8" font-weight="600" fill="${dk ? "#94a3b8" : "#64748b"}" data-fit="144">${T("역내산 충족·미충족 비교")}</text>
       <text x="22" y="631" font-size="10" font-weight="800" fill="${dk ? "#e2e8f0" : "#0f172a"}" data-fit="144">${T("실시간 환율 계산기 열기 ›")}</text>
     </g>
-    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.11.1 (R.54)</tspan></text>
+    <text x="14" y="652" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="${dk ? "#94a3b8" : "#475569"}">Copyright © YMK<tspan dx="5" font-size="9" font-weight="500">| R.11.2 (R.55)</tspan></text>
   `);
 
   svg.innerHTML = `
@@ -1861,7 +1867,9 @@ function srcCheck(imp, exp, hs6, shown, kind){
 function renderDocs(){
   const list = (SRC?.documents || []).concat((CBAM?.sources || []).map(s => ({ group: /CBAM|가격/.test(s.group) ? s.group : "CBAM · " + s.group, title: s.title, url: s.url })));
   const groups = [...new Set(list.map(d => d.group))];
-  document.getElementById("docs-box").innerHTML = groups.map(g => `<details><summary><b>${esc(g)}</b> (${list.filter(d => d.group === g).length})</summary><ul>` +
+  const chip = g => ["미국", "EU(폴란드)", "중국", "CBAM"].includes(g) ? ' <span class="dchip auto">자동 반영</span>'
+    : ["멕시코", "인도", "한국"].includes(g) ? ' <span class="dchip watch">변경 감지</span>' : "";
+  document.getElementById("docs-box").innerHTML = '<p class="dnote"><span class="dchip auto">자동 반영</span> 일반관세·CBAM 배출계수·벤치마크 (일부 예외는 확인 후 반영) <span class="dchip watch">변경 감지</span> 원문이 바뀌면 안내</p>' + groups.map(g => `<details><summary><b>${esc(g)}</b>${chip(g)} (${list.filter(d => d.group === g).length})</summary><ul>` +
     list.filter(d => d.group === g).map(d => `<li>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>` : esc(d.title)}${d.kind ? ` <small>[${esc(d.kind)}]</small>` : ""}</li>`).join("") + `</ul></details>`).join("");
 }
 function renderSources(){
@@ -2723,7 +2731,7 @@ function buildAlerts(){
   });
   Object.entries(a.watch || {}).forEach(([k, w]) => {
     if(w.status === "changed") out.push({ title: `${country(k)} 관세정보 변경 확인 · 반영 예정`, detail: w.detail || [], url: w.url });
-    if(w.status === "failed") out.push({ title: `${country(k)} 관세 확인 (API 출처 참고)`, detail: [], url: w.url });
+    if(w.status === "failed" && (k !== "KR" || w.fails >= 2)) out.push({ title: `${country(k)} 관세 확인 (API 출처 참고)`, detail: [], url: w.url });
   });
   const euUrl = "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en";
   const act = x => `(EU) ${x.celex.slice(1, 5)}/${+x.celex.slice(6, 10)} · 적용일 ${x.applies || x.date}`;
